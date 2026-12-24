@@ -1,0 +1,34 @@
+{
+	"name": "easy-fields",
+	"private": true,
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "rm -rf build */build && wp-scripts build --experimental-modules && sass --no-source-map --style=compressed src:build",
+		"start": "wp-scripts start --experimental-modules",
+		"format": "wp-scripts format src */src",
+		"lint": "wp-scripts lint-js src library/src",
+		"env": "wp-env"
+	},
+	"devDependencies": {
+		"@playwright/test": "^1.65.0",
+		"@wordpress/env": "^12.1.0",
+		"@wordpress/scripts": "^37.3.0",
+		"jsdom": "^31.3.0",
+		"sass": "^1.109.0"
+	},
+	"overrides": {
+		"cross-spawn": "^7.1.1",
+		"fast-xml-parser": "^5.12.1",
+		"isomorphic-git": "^1.38.8",
+		"smol-toml": "^1.9.0",
+		"katex": "^0.18.2",
+		"qs": "^6.16.1",
+		"ws@>=8.0.0 <8.23.0": "^8.23.0",
+		"js-yaml@>=5.0.0 <5.4.1": "^5.4.1",
+		"css-select": "^7.0.0",
+		"css-what": "^8.1.0",
+		"domutils": "^4.1.0",
+		"rimraf@>=5.0.0 <6.0.0": "^6.1.6",
+		"markdownlint-cli@<0.50.1": "^0.50.1"
+	}
+}

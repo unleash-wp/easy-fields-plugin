@@ -1,0 +1,43 @@
+// Core's own markup on this page. Its form stays but is never sent; what it draws is replaced by our screen.
+@use "settings" as *;
+
+.wrap > h1.wp-heading-inline,
+.wrap > .page-title-action,
+#titlediv,
+#submitdiv,
+#slugdiv,
+#wpfooter {
+	display: none;
+}
+
+// Core keeps it at 763px, which reaches under our sidebar.
+#poststuff {
+	min-width: 0;
+	padding-block-start: 0;
+
+	// Core styles every h2 on this screen as the title of a box.
+	.easy-fields-screen h2 {
+		margin: 0;
+		padding: 0;
+		line-height: 1.5;
+	}
+}
+
+// White and with a header, as the block editor.
+#wpwrap {
+	background: $surface;
+}
+
+#wpcontent {
+	@include docked {
+
+		.wrap {
+			margin-inline-end: 18.75rem;
+		}
+	}
+
+	// On a phone core's bar scrolls away, and core leaves its space above the content below ours.
+	@include phone {
+		padding-block-start: 2.875rem;
+	}
+}

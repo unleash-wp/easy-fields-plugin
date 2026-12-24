@@ -1,0 +1,40 @@
+// Settings: what the parts share. Colors as core's admin and block editor use them.
+
+$accent: var(--wp-admin-theme-color, #3858e9);
+$accent-soft: color-mix(in srgb, $accent 4%, transparent);
+$text: #1e1e1e;
+$text-muted: #757575;
+$text-quiet: #646970;
+$surface: #fff;
+$surface-open: #f6f7f7;
+$edge: #ddd;
+$line: #e0e0e0;
+$line-soft: #f0f0f0;
+$control: #949494;
+$error: #cc1818;
+$error-text: #b32d2e;
+$error-surface: #fcebea;
+
+@mixin docked {
+	@media (min-width: 1200px) {
+		@content;
+	}
+}
+
+@mixin stacked {
+	@media (max-width: 1199px) {
+		@content;
+	}
+}
+
+@mixin tablet {
+	@media (max-width: 782px) {
+		@content;
+	}
+}
+
+@mixin phone {
+	@media (max-width: 600px) {
+		@content;
+	}
+}

@@ -1,0 +1,26 @@
+@use "settings" as *;
+
+.easy-fields-type {
+	width: 100%;
+
+	&__toggle {
+
+		&.components-button {
+			gap: 0.5rem;
+			width: 100%;
+			padding-inline: 0.75rem 0.5rem;
+			border: 1px solid $control;
+			border-radius: 0.125rem;
+			font-weight: 400;
+
+			&[aria-disabled="true"] {
+				border-color: $edge;
+			}
+		}
+
+		> span:not(.dashicon) {
+			flex: 1;
+			text-align: start;
+		}
+	}
+}

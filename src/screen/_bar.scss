@@ -1,0 +1,50 @@
+@use "patterns" as *;
+@use "settings" as *;
+
+#easy-fields-bar {
+	position: sticky;
+	inset-block-start: 2rem;
+	z-index: 20;
+	margin-inline-start: -1.25rem;
+	background: $surface;
+	border-block-end: 1px solid $edge;
+
+	@include tablet {
+		inset-block-start: 2.875rem;
+		margin-inline-start: -0.625rem;
+	}
+
+	@include phone {
+		inset-block-start: 0;
+
+		+ #wpbody {
+			padding-block-start: 0;
+		}
+	}
+
+	// Behind an open window core fixes the page below its own bar on phones and tablets.
+	body.mobile.modal-open & {
+		inset-block-start: 0;
+	}
+}
+
+.easy-fields-bar {
+	@include line-up(1rem);
+
+	justify-content: space-between;
+	height: 4rem;
+	padding-inline: 0.75rem;
+
+	@include tablet {
+		padding-inline: 0.625rem;
+	}
+
+	&__back svg:dir(rtl) {
+		transform: scaleX(-1);
+	}
+
+	&__save.components-button {
+		justify-content: center;
+		min-width: 10rem;
+	}
+}

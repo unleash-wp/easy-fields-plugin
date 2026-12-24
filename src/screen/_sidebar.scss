@@ -1,0 +1,38 @@
+@use "patterns" as *;
+@use "settings" as *;
+
+.easy-fields-sidebar {
+	background: $surface;
+
+	// Docked as the editor's sidebar; on narrow screens it follows the fields.
+	@include docked {
+		position: fixed;
+		inset-block: 6rem 0;
+		inset-inline-end: 0;
+		z-index: 10;
+		width: 17.5rem;
+		overflow-y: auto;
+		border-inline-start: 1px solid $edge;
+	}
+
+	@include stacked {
+		border: 1px solid $edge;
+		border-radius: 0.5rem;
+	}
+
+	&__head {
+		display: flex;
+		align-items: center;
+		min-height: 3rem;
+		padding-inline: 1rem;
+		border-block-end: 1px solid $line;
+	}
+
+	&__body {
+		padding: 1rem;
+
+		& + & {
+			border-block-start: 1px solid $line;
+		}
+	}
+}

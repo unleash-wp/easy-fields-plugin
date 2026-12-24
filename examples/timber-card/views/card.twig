@@ -1,0 +1,9 @@
+{# Text is clean, not escaped: Timber's esc_html filter (2.1 or newer). The html form is ready to print. #}
+{% set title = easy_fields_get( 'title', block ) %}
+{% set url = easy_fields_get( 'url', block ) %}
+<div {{ wrapper|raw }}>
+	{{ easy_fields_get( 'image', block, { html: true } ) }}
+	{% if title != '' %}
+		<h3>{% if url %}<a href="{{ url|e }}">{{ title|esc_html }}</a>{% else %}{{ title|esc_html }}{% endif %}</h3>
+	{% endif %}
+</div>

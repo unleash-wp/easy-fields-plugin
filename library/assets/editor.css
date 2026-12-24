@@ -1,0 +1,53 @@
+/* Editor only (enqueue_block_assets behind is_admin()): the look of the edit modes. A block with Easy Fields has no
+ * frame or name of its own; core marks it on hover and selection as any block. */
+
+.unleashwp-fields-block {
+	--unleashwp-fields-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	--unleashwp-fields-radius: var(--wp-components-border-radius, 2px);
+	--unleashwp-fields-background: var(--wp-components-color-background, #fff);
+	--unleashwp-fields-color: var(--wp-components-color-foreground, #1e1e1e);
+	/* The frame of the inline fields, and core's UI size for their heading. */
+	--unleashwp-fields-frame: var(--wp-components-color-gray-300, #ddd);
+	--unleashwp-fields-ui-size: var(--wpds-typography-font-size-md);
+}
+
+/* Edit modes: the inline fields read as a form inside the block; live text shows where it can be typed. */
+.unleashwp-fields-inline {
+	background: var(--unleashwp-fields-background);
+	border: 1px solid var(--unleashwp-fields-frame);
+	border-radius: var(--unleashwp-fields-radius);
+	color: var(--unleashwp-fields-color);
+	font-family: var(--unleashwp-fields-font);
+}
+
+/* Core's panel padding around the inline fields. */
+.unleashwp-fields-inline__body {
+	padding: 1rem;
+}
+
+/* The block's name in core's UI size and weight, not the theme's h2. */
+.unleashwp-fields-inline__title {
+	font-family: var(--unleashwp-fields-font);
+	font-size: var(--unleashwp-fields-ui-size);
+	font-weight: 600;
+	line-height: 1.4;
+	margin: 0;
+}
+
+.unleashwp-fields-placeholder .components-placeholder__instructions {
+	text-wrap: pretty;
+}
+
+/* Always set while live, so focusing a spot moves no text: the focus ring sits 0.25rem inside the block's
+ * frame and keeps 0.25rem of air to the text. */
+[data-uwpf-live] {
+	cursor: text;
+	padding: 0.5rem;
+	white-space: pre-wrap;
+}
+
+/* Like core's rich text, a typing spot shows no frame until it takes the typing; then one thin ring marks it. */
+[data-uwpf-live]:focus {
+	outline: 1px solid var(--wp-admin-theme-color);
+	outline-offset: -0.25rem;
+}

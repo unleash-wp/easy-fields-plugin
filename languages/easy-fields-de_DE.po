@@ -1,0 +1,2360 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Easy Fields 1.0.0\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: easy-fields\n"
+
+#. Plugin Name of the plugin
+msgid "Easy Fields"
+msgstr "Easy Fields"
+
+#. Description of the plugin
+msgid "Create custom fields for posts and pages without code. Built on WordPress core, quick to set up and easy to adapt."
+msgstr "Erstelle eigene Felder für Beiträge und Seiten, ganz ohne Code. Das Plugin baut auf dem WordPress-Core auf, ist schnell eingerichtet und leicht anzupassen."
+
+#: easy-fields.php
+msgid "This field is not available on this site."
+msgstr "Dieses Feld ist auf dieser Website nicht verfügbar."
+
+#. translators: %s: field type name
+#: core.php
+msgid "No active plugin adds the field type \"%s\", so only the plain value is shown. Activate the plugin it comes from."
+msgstr "Kein aktives Plugin liefert den Feldtyp „%s“, deshalb siehst du nur den einfachen Wert. Aktiviere das Plugin, aus dem der Feldtyp stammt."
+
+#: build/media.js
+msgid "Choose image"
+msgstr "Bild wählen"
+
+#: build/media.js
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+#: build/media.js
+msgid "Choose file"
+msgstr "Datei wählen"
+
+#: build/media.js
+msgid "Replace"
+msgstr "Ersetzen"
+
+#: build/media.js build/link.js
+msgid "Remove"
+msgstr "Entfernen"
+
+#: build/media.js
+msgid "You cannot choose files here."
+msgstr "Du kannst hier keine Dateien wählen."
+
+#: build/media.js
+msgid "Loading"
+msgstr "Wird geladen"
+
+#: build/media.js
+msgid "Not available"
+msgstr "Nicht verfügbar"
+
+#: build/media.js
+msgid "Not an image"
+msgstr "Kein Bild"
+
+#: build/media.js
+msgid "This field's file types are not set up correctly."
+msgstr "Die Dateitypen dieses Felds sind nicht richtig eingerichtet."
+
+#: build/choice.js
+msgid "Select"
+msgstr "Auswählen"
+
+#: build/choice.js
+msgid "None"
+msgstr "Keine"
+
+#: build/date.js
+msgid "Choose a date"
+msgstr "Datum wählen"
+
+#: build/color.js
+#: build/date.js
+#: build/time.js
+msgid "Clear"
+msgstr "Leeren"
+
+#. translators: %s: the field's label.
+#: build/color.js
+#: build/date.js
+#: build/time.js
+msgid "Clear %s"
+msgstr "%s leeren"
+
+#: build/oembed.js
+msgid "This address cannot be embedded. The page shows it as a link."
+msgstr "Nicht einbettbar. Die Seite zeigt die Adresse als Link."
+
+#: build/oembed.js
+msgid "Enter a full address that starts with https:// or http://."
+msgstr "Gib eine vollständige Adresse ein, die mit https:// oder http:// beginnt."
+
+#. translators: %s: what was typed
+#: build/oembed.js
+#, js-format
+msgid "\"%s\" was not kept because it is not a full address."
+msgstr "„%s“ wurde nicht übernommen, weil es keine vollständige Adresse ist."
+
+#: build/wysiwyg.js
+msgid "Edit HTML"
+msgstr "HTML bearbeiten"
+
+#: build/wysiwyg.js
+msgid "Edit visually"
+msgstr "Visuell bearbeiten"
+
+#: build/wysiwyg.js
+msgid "Add Media"
+msgstr "Dateien hinzufügen"
+
+#: build/wysiwyg.js
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: build/wysiwyg.js
+msgid "Update"
+msgstr "Aktualisieren"
+
+#: build/oembed.js
+msgid "The page shows this address embedded."
+msgstr "Die Seite zeigt diese Adresse eingebettet."
+
+#: core.php
+msgid "Save Changes"
+msgstr "Änderungen speichern"
+
+#: core.php
+msgid "Dismiss this notice."
+msgstr "Diese Meldung ausblenden."
+
+#: core.php
+msgid "Settings saved."
+msgstr "Einstellungen gespeichert."
+
+#: core.php
+msgid "You have unsaved changes."
+msgstr "Du hast ungespeicherte Änderungen."
+
+#: core.php
+msgid "Your changes were not saved. Check the fields and try again."
+msgstr "Deine Änderungen wurden nicht gespeichert. Prüfe die Felder und versuche es noch einmal."
+
+#. translators: %s: the field's label
+#: core.php
+#, php-format
+msgid "Your changes were not saved: \"%s\" does not hold a valid value. Correct it and save again."
+msgstr "Deine Änderungen wurden nicht gespeichert: „%s“ enthält keinen gültigen Wert. Korrigiere ihn und speichere noch einmal."
+
+#: core.php
+msgid "The settings could not be loaded. Reload the page to try again."
+msgstr "Die Einstellungen konnten nicht geladen werden. Lade die Seite neu und versuche es noch einmal."
+
+#. translators: %s: the field's label
+#: core.php
+#, php-format
+msgid "Your changes were not saved: WordPress or another plugin already keeps a value where \"%s\" would be stored."
+msgstr "Deine Änderungen wurden nicht gespeichert: WordPress oder ein anderes Plugin speichert schon einen Wert dort, wo „%s“ gespeichert würde."
+
+#: core.php
+msgid "WordPress or another plugin manages this value, so there is nothing for you to do here."
+msgstr "Diesen Wert verwaltet WordPress oder ein anderes Plugin, du musst hier nichts tun."
+
+#: core.php
+msgid "This value is not valid."
+msgstr "Dieser Wert ist nicht gültig."
+
+#. translators: %s: the names of the fields that are not shown
+#: easy-fields.php
+#, php-format
+msgid "Rename %s so Easy Fields can show it here: another field already stores values under this name."
+msgstr "Benenne %s um, damit Easy Fields das Feld hier zeigt: Ein anderes Feld speichert schon Werte unter diesem Namen."
+
+#: build/time.js
+msgid "Choose a date and time"
+msgstr "Datum und Uhrzeit wählen"
+
+#: build/time.js
+msgid "Choose a time"
+msgstr "Uhrzeit wählen"
+
+#: fields/abilities/abilities.php
+msgid "Find the custom fields of posts and options pages, read their values and change them."
+msgstr "Finde die eigenen Felder von Beiträgen und Optionsseiten, lies ihre Werte und ändere sie."
+
+#: fields/abilities/abilities.php
+msgid "The ID of the post, page or custom post."
+msgstr "Die ID des Beitrags, der Seite oder des eigenen Beitragstyps."
+
+#: fields/abilities/abilities.php
+msgid "The slug of the options page, as list-fields names it."
+msgstr "Der Slug der Optionsseite, wie list-fields ihn nennt."
+
+#: fields/abilities/abilities.php
+msgid "Only these field keys. Leave it out for every field."
+msgstr "Nur diese Feldschlüssel. Lass es weg für alle Felder."
+
+#: fields/abilities/abilities.php
+msgid "Field key and new value. Only the keys you send change. Send null to clear a field."
+msgstr "Feldschlüssel und neuer Wert. Nur die Schlüssel, die du sendest, ändern sich. Sende null, um ein Feld zu leeren."
+
+#: fields/abilities/abilities.php
+msgid "Field key and value, in the form the REST API gives the editor."
+msgstr "Feldschlüssel und Wert, in der Form, die die REST-API dem Editor gibt."
+
+#: fields/abilities/abilities.php
+msgid "Fields left out because the reply grew too large. Ask for them with keys."
+msgstr "Felder, die fehlen, weil die Antwort zu groß wurde. Frag sie mit keys einzeln ab."
+
+#: fields/abilities/abilities.php
+msgid "The fields that were saved."
+msgstr "Die Felder, die gespeichert wurden."
+
+#: fields/abilities/abilities.php
+msgid "The fields that were not saved, each with the reason."
+msgstr "Die Felder, die nicht gespeichert wurden, jeweils mit dem Grund."
+
+#: fields/abilities/abilities.php
+msgid "The saved fields as they are stored now."
+msgstr "Die gespeicherten Felder, wie sie jetzt abgelegt sind."
+
+#: fields/abilities/abilities.php
+msgid "The JSON type of the value."
+msgstr "Der JSON-Typ des Werts."
+
+#: fields/abilities/abilities.php
+msgid "The field type, such as text, select or image. Empty for a plain value."
+msgstr "Der Feldtyp, etwa text, select oder image. Leer bei einem einfachen Wert."
+
+#: fields/abilities/abilities.php
+msgid "False when the field type is off on this site: the value can be read, not changed."
+msgstr "False, wenn der Feldtyp auf dieser Website aus ist: Der Wert lässt sich lesen, aber nicht ändern."
+
+#: fields/abilities/abilities.php
+msgid "The settings of the field type, such as its choices."
+msgstr "Die Einstellungen des Feldtyps, etwa seine Auswahlmöglichkeiten."
+
+#: fields/abilities/abilities.php
+msgid "List custom fields"
+msgstr "Eigene Felder auflisten"
+
+#: fields/abilities/abilities.php
+msgid "Lists the field groups of each post type and options page you may edit, with each field's key, label, type, settings and whether it is required. Use the keys with get-field-values and update-field-values."
+msgstr "Listet die Feldgruppen jedes Beitragstyps und jeder Optionsseite, die du bearbeiten darfst, mit Schlüssel, Beschriftung, Typ, Einstellungen und Pflichtangabe jedes Felds. Nutze die Schlüssel mit get-field-values und update-field-values."
+
+#: fields/abilities/abilities.php
+msgid "Only this post type. Leave it out for all."
+msgstr "Nur dieser Beitragstyp. Lass es weg für alle."
+
+#: fields/abilities/abilities.php
+msgid "Get field values of a post"
+msgstr "Feldwerte eines Beitrags lesen"
+
+#: fields/abilities/abilities.php
+msgid "Returns the custom field values of one post. You need the right to read the post; fields not marked public also need the right to edit it, otherwise they are left out."
+msgstr "Gibt die Feldwerte eines Beitrags zurück. Du brauchst das Recht, den Beitrag zu lesen. Felder, die nicht öffentlich sind, brauchen zusätzlich das Recht, ihn zu bearbeiten, sonst fehlen sie."
+
+#: fields/abilities/abilities.php
+msgid "edit when you may edit the post and see every field, view when you see public fields only."
+msgstr "edit, wenn du den Beitrag bearbeiten darfst und jedes Feld siehst, view, wenn du nur öffentliche Felder siehst."
+
+#: fields/abilities/abilities.php
+msgid "Update field values of a post"
+msgstr "Feldwerte eines Beitrags ändern"
+
+#: fields/abilities/abilities.php
+msgid "Saves custom field values of one post as the editor does. Only the fields you send change; the others keep their values. Each value is checked and cleaned like a save in the editor. The reply names what was saved and, with a reason, what was not."
+msgstr "Speichert Feldwerte eines Beitrags wie der Editor. Nur die Felder, die du sendest, ändern sich, die anderen behalten ihre Werte. Jeder Wert wird geprüft und bereinigt wie beim Speichern im Editor. Die Antwort nennt, was gespeichert wurde, und mit Grund, was nicht."
+
+#: fields/abilities/abilities.php
+msgid "Get options page values"
+msgstr "Werte einer Optionsseite lesen"
+
+#: fields/abilities/abilities.php
+msgid "Returns the field values of one options page. You need the capability the page asks for."
+msgstr "Gibt die Feldwerte einer Optionsseite zurück. Du brauchst das Recht, das die Seite verlangt."
+
+#: fields/abilities/abilities.php
+msgid "Fields whose option WordPress or another plugin keeps, or whose owner the database did not tell (unread). They read as null and cannot be changed here."
+msgstr "Felder, deren Option WordPress oder ein anderes Plugin verwaltet oder deren Besitzer die Datenbank nicht genannt hat (unread). Sie lesen sich als null und lassen sich hier nicht ändern."
+
+#: fields/abilities/abilities.php
+msgid "Fields hidden in the editor by their conditions. Their saved value is kept."
+msgstr "Felder, die wegen ihrer Bedingungen im Editor ausgeblendet sind. Ihr gespeicherter Wert bleibt erhalten."
+
+#: fields/abilities/abilities.php
+msgid "Update options page values"
+msgstr "Werte einer Optionsseite ändern"
+
+#: fields/abilities/abilities.php
+msgid "Saves field values of one options page as its form does. Only the fields you send change. The reply names what was saved and, with a reason, what was not."
+msgstr "Speichert Feldwerte einer Optionsseite wie ihr Formular. Nur die Felder, die du sendest, ändern sich. Die Antwort nennt, was gespeichert wurde, und mit Grund, was nicht."
+
+#: fields/abilities/abilities.php
+msgid "There is no post with this ID."
+msgstr "Es gibt keinen Beitrag mit dieser ID."
+
+#: fields/abilities/abilities.php
+msgid "There is no options page with this slug. list-fields names the pages you may use."
+msgstr "Es gibt keine Optionsseite mit diesem Slug. list-fields nennt die Seiten, die du nutzen darfst."
+
+#: fields/abilities/abilities.php
+msgid "No post fields or options page fields are registered. list-blocks names the blocks that have fields. If you have just saved new field folders, restart the connection and ask again."
+msgstr "Es sind keine Beitragsfelder und keine Felder auf Optionsseiten registriert. Blöcke mit Feldern nennt list-blocks. Wenn du gerade neue Feldordner gespeichert hast, starte die Verbindung neu und frag noch einmal."
+
+#: fields/abilities/abilities.php
+msgid "This post type is not available in the REST API, so its fields cannot be read here."
+msgstr "Dieser Beitragstyp ist nicht in der REST-API verfügbar, daher lassen sich seine Felder hier nicht lesen."
+
+#: fields/abilities/abilities.php
+msgid "This post type is not available in the REST API, so its fields cannot be changed here."
+msgstr "Dieser Beitragstyp ist nicht in der REST-API verfügbar, daher lassen sich seine Felder hier nicht ändern."
+
+#: fields/abilities/abilities.php
+msgid "There is no such field here."
+msgstr "Dieses Feld gibt es hier nicht."
+
+#: fields/abilities/abilities.php
+msgid "The type of this field is off on this site, so it can be read but not changed."
+msgstr "Der Typ dieses Felds ist auf dieser Website aus, daher lässt es sich lesen, aber nicht ändern."
+
+#: fields/abilities/abilities.php
+msgid "The conditions of this field hide it and the value is not valid, so it was not saved."
+msgstr "Die Bedingungen dieses Felds blenden es aus und der Wert ist ungültig, daher wurde er nicht gespeichert."
+
+#. translators: %s: the field's name
+#: library/options.php
+#, php-format
+msgid "WordPress could not store %s. Try again."
+msgstr "WordPress konnte %s nicht speichern. Versuche es erneut."
+
+#: fields/abilities/abilities.php
+msgid "The field type does not accept this value on this site."
+msgstr "Der Feldtyp nimmt diesen Wert auf dieser Website nicht an."
+
+#: fields/abilities/abilities.php
+msgid "WordPress or another plugin keeps a value under this name."
+msgstr "WordPress oder ein anderes Plugin verwaltet unter diesem Namen einen Wert."
+
+#: fields/abilities/abilities.php
+msgid "Only this options page. Leave it out for all."
+msgstr "Nur diese Optionsseite. Lass es weg für alle."
+
+#: fields/abilities/abilities.php
+msgid "Post types and options pages left out because the reply grew too large. Ask for each with post_type or page."
+msgstr "Beitragstypen und Optionsseiten, die fehlen, weil die Antwort zu groß wurde. Frag sie einzeln mit post_type oder page ab."
+
+#: fields/abilities/abilities.php
+#. translators: %d: the most keys one call takes
+msgid "Send at most %d fields per call, each key at most 64 characters."
+msgstr "Sende höchstens %d Felder je Aufruf, jeden Schlüssel mit höchstens 64 Zeichen."
+
+#: fields/abilities/abilities.php
+msgid "Ask for a post type or an options page, not both."
+msgstr "Frag nach einem Beitragstyp oder einer Optionsseite, nicht nach beidem."
+
+#: fields/abilities/abilities.php
+msgid "True when a list in this reply was cut to fit its size. Ask again with fewer keys."
+msgstr "True, wenn eine Liste in dieser Antwort gekürzt wurde, damit sie passt. Frag erneut mit weniger Schlüsseln."
+
+#: fields/abilities/abilities.php
+msgid "The reply would be too large. Ask for fewer fields."
+msgstr "Die Antwort wäre zu groß. Frag nach weniger Feldern."
+
+#: fields/abilities/abilities.php
+msgid "The reply would be too large. Ask with post_type or page."
+msgstr "Die Antwort wäre zu groß. Frag mit post_type oder page."
+
+#. translators: %s: the saved address, shown as text
+#: build/link.js
+msgid "The saved link %s is not a valid address, so it is not linked. Enter a new link."
+msgstr "Der gespeicherte Link %s ist keine gültige Adresse und wird nicht verlinkt. Gib einen neuen Link ein."
+
+#: library/folders.php
+msgid "Fields"
+msgstr "Felder"
+
+#: fields/abilities/abilities.php
+msgid "Option name and its JSON Schema (type, enum, default, minimum, maximum, items, properties, required). {} takes any value."
+msgstr "Name der Option und ihr JSON Schema (type, enum, default, minimum, maximum, items, properties, required). {} nimmt jeden Wert."
+
+#: fields/abilities/abilities.php
+msgid "core: WordPress draws the field itself. layout: a tab, accordion or message that stores nothing. field: a field type of Easy Fields or another plugin."
+msgstr "core: WordPress zeichnet das Feld selbst. layout: ein Tab, Akkordeon oder Hinweis, der nichts speichert. field: ein Feldtyp von Easy Fields oder einem anderen Plugin."
+
+#: fields/abilities/abilities.php
+msgid "The JSON type the value is stored as."
+msgstr "Der JSON-Typ, als den der Wert gespeichert wird."
+
+#: fields/abilities/abilities.php
+msgid "Every JSON type the field can store, when there is more than one (a select with \"multiple\" stores a list)."
+msgstr "Jeder JSON-Typ, den das Feld speichern kann, wenn es mehr als einer ist (eine Auswahl mit \"multiple\" speichert eine Liste)."
+
+#: fields/abilities/abilities.php
+msgid "False when the type is switched off on this site; WordPress then keeps its own field."
+msgstr "False, wenn der Typ auf dieser Website ausgeschaltet ist; WordPress behält dann sein eigenes Feld."
+
+#: fields/abilities/abilities.php
+msgid "Where in the definition, such as easy_fields.link.target or button.conditions[0][0].field."
+msgstr "Wo in der Definition, etwa easy_fields.link.target oder button.conditions[0][0].field."
+
+#: fields/abilities/abilities.php
+msgid "List field types"
+msgstr "Feldtypen auflisten"
+
+#: fields/abilities/abilities.php
+msgid "Lists every type a field can have on this site, WordPress's own types first. By default each with its name and kind; detail \"full\" adds the JSON type it stores and its options as JSON Schema, fields picks keys. Use get-field-schema for one type in full, with an example."
+msgstr "Listet jeden Typ, den ein Feld auf dieser Website haben kann, die Typen von WordPress zuerst. Ohne Angabe mit Name und Art; detail \"full\" fügt den JSON-Typ, den er speichert, und seine Optionen als JSON Schema hinzu, fields wählt Schlüssel aus. Nutze get-field-schema für einen Typ vollständig, mit Beispiel."
+
+#: fields/abilities/abilities.php
+msgid "Types left out because the reply grew too large. Ask for each with get-field-schema."
+msgstr "Typen, die ausgelassen wurden, weil die Antwort zu groß wurde. Frage jeden mit get-field-schema ab."
+
+#: fields/abilities/abilities.php
+msgid "Get the schema of a field type"
+msgstr "Schema eines Feldtyps abrufen"
+
+#: fields/abilities/abilities.php
+msgid "Returns one field type in full: the JSON Schema of a field of this type in the field array, and an example field array that checks out clean."
+msgstr "Gibt einen Feldtyp vollständig zurück: das JSON Schema eines Felds dieses Typs im Feld-Array und ein Beispiel-Feld-Array, das die Prüfung ohne Fehler besteht."
+
+#: fields/abilities/abilities.php
+msgid "The type name, as list-field-types names it."
+msgstr "Der Name des Typs, wie list-field-types ihn nennt."
+
+#: fields/abilities/abilities.php
+msgid "JSON Schema of one field of this type in the field array."
+msgstr "JSON Schema eines Felds dieses Typs im Feld-Array."
+
+#: fields/abilities/abilities.php
+msgid "A field array with a field of this type, as easy_fields of a block or the fields of a group take it."
+msgstr "Ein Feld-Array mit einem Feld dieses Typs, wie easy_fields eines Blocks oder die Felder einer Gruppe es nehmen."
+
+#: fields/abilities/abilities.php
+msgid "Check a field definition"
+msgstr "Felddefinition prüfen"
+
+#: fields/abilities/abilities.php
+msgid "Check stored content"
+msgstr "Gespeicherte Inhalte prüfen"
+
+#: fields/abilities/abilities.php
+msgid "Compares stored values with the field definitions of today: blocks in posts, post meta of field groups and, on the first page, options pages. Returns each problem with its file (post:<id> or options:<post_id>), path, code (field_renamed, type_changed, value_invalid, required_empty, link_no_target, media_missing, image_no_alt, block_unregistered), message and hint. Each message names the page, the block and the field. Nothing is changed. Pages through the posts: send next as after until next is 0."
+msgstr "Vergleicht gespeicherte Werte mit den heutigen Felddefinitionen: Blöcke in Beiträgen, Post-Meta von Feldgruppen und, auf der ersten Seite, Optionsseiten. Gibt jedes Problem mit file (post:<id> oder options:<post_id>), Pfad, Code (field_renamed, type_changed, value_invalid, required_empty, link_no_target, media_missing, image_no_alt, block_unregistered), Meldung und Hinweis zurück. Jede Meldung nennt Seite, Block und Feld. Nichts wird geändert. Geht seitenweise durch die Beiträge: Sende next als after, bis next 0 ist."
+
+#: fields/abilities/abilities.php
+msgid "Only these posts. Leave it out for every post."
+msgstr "Nur diese Beiträge. Lass es weg für alle Beiträge."
+
+#: fields/abilities/abilities.php
+msgid "Start after this post ID: next of the previous page."
+msgstr "Beginne nach dieser Beitrags-ID: next der vorigen Seite."
+
+#: fields/abilities/abilities.php
+msgid "Posts per page."
+msgstr "Beiträge je Seite."
+
+#: fields/abilities/abilities.php
+msgid "The after of the next page, 0 when this was the last."
+msgstr "after für die nächste Seite, 0 nach der letzten."
+
+#. translators: %d: the most posts one call takes
+#: fields/abilities/abilities.php
+#, php-format
+msgid "Send at most %d posts per call."
+msgstr "Sende höchstens %d Beiträge je Aufruf."
+
+#: fields/abilities/abilities.php
+msgid "Checks the fields of a block or of a field group as registration would, and returns each problem with its path, a code, a message and a hint. Nothing is registered or saved. Send block (the block args with easy_fields) or fields (the field array of a group or an options page), as JSON or as JSON text."
+msgstr "Prüft die Felder eines Blocks oder einer Feldgruppe wie die Registrierung und gibt jedes Problem mit Pfad, Code, Meldung und Hinweis zurück. Nichts wird registriert oder gespeichert. Sende block (die Block-Argumente mit easy_fields) oder fields (das Feld-Array einer Gruppe oder Optionsseite), als JSON oder als JSON-Text."
+
+#: fields/abilities/abilities.php
+msgid "False when the block has neither a render_callback nor a render.php."
+msgstr "False, wenn der Block weder einen render_callback noch eine render.php hat."
+
+#: fields/abilities/abilities.php
+msgid "The block args, with easy_fields."
+msgstr "Die Block-Argumente, mit easy_fields."
+
+#: fields/abilities/abilities.php
+msgid "The field array of a field group or an options page."
+msgstr "Das Feld-Array einer Feldgruppe oder Optionsseite."
+
+#: fields/abilities/abilities.php
+msgid "The definition is too large to check. Check fewer fields at a time."
+msgstr "Die Definition ist zu groß für die Prüfung. Prüfe weniger Felder auf einmal."
+
+#: fields/abilities/abilities.php
+msgid "Send the definition as a JSON object."
+msgstr "Sende die Definition als JSON-Objekt."
+
+#: fields/abilities/abilities.php
+msgid "Send either block or fields."
+msgstr "Sende entweder block oder fields."
+
+#: fields/abilities/abilities.php
+#, php-format
+msgid "Check at most %d fields at a time."
+msgstr "Prüfe höchstens %d Felder auf einmal."
+
+#: fields/abilities/abilities.php
+msgid "Checking the fields failed. Register them and read the notices."
+msgstr "Die Prüfung der Felder ist fehlgeschlagen. Registriere sie und lies die Hinweise."
+
+#: fields/abilities/abilities.php
+msgid "names: name and kind of each type. full: every key."
+msgstr "names: Name und Art jedes Typs. full: jeder Schlüssel."
+
+#: fields/abilities/abilities.php
+msgid "Only these keys of each type; name always comes. Takes the place of detail."
+msgstr "Nur diese Schlüssel jedes Typs; name kommt immer mit. Ersetzt detail."
+
+#: fields/abilities/abilities.php
+msgid "Only these keys of each field; key always comes. Leave it out for all."
+msgstr "Nur diese Schlüssel jedes Felds; key kommt immer mit. Lass es weg für alle."
+
+#: fields/abilities/abilities.php
+msgid "Make a block folder"
+msgstr "Blockordner erstellen"
+
+#: fields/abilities/abilities.php
+msgid "Returns the files of a block folder, blocks/<slug>/block.php, render.php and style.css, for a name, a title and a list of fields. render.php prints each field as its type needs it (an image as img, a link as a button, a colour as a CSS variable); style.css uses the presets of theme.json, in rem, and block.php loads it. The fields are checked as registration would; with a problem no files come back. Nothing is written: save the files in the theme or plugin yourself, then run wp easy-fields check."
+msgstr "Gibt die Dateien eines Blockordners zurück, blocks/<slug>/block.php, render.php und style.css, für einen Namen, einen Titel und eine Liste von Feldern. render.php gibt jedes Feld so aus, wie sein Typ es braucht (ein Bild als img, einen Link als Button, eine Farbe als CSS-Variable); style.css nutzt die Presets aus theme.json, in rem, und block.php lädt sie. Die Felder werden wie bei der Registrierung geprüft; bei einem Problem kommen keine Dateien zurück. Nichts wird geschrieben: Speichere die Dateien selbst im Theme oder Plugin und führe dann wp easy-fields check aus."
+
+#: fields/abilities/abilities.php
+msgid "The block name, \"namespace/slug\", or the slug alone to take the folder's namespace."
+msgstr "Der Blockname, \"namespace/slug\", oder nur der Slug, um den Namespace des Ordners zu nehmen."
+
+#: fields/abilities/abilities.php
+msgid "A type as list-field-types names it."
+msgstr "Ein Typ, wie list-field-types ihn nennt."
+
+#: fields/abilities/abilities.php
+msgid "Make a field type"
+msgstr "Feldtyp erstellen"
+
+#: fields/abilities/abilities.php
+msgid "Returns the two files of a small plugin that adds a field type: <slug>/<slug>.php registers the type and its script, <slug>/<slug>.js draws it with a core control, no build step. A name this site already has is refused; extend that type instead. Nothing is written: save the files as a plugin and activate it."
+msgstr "Gibt die zwei Dateien eines kleinen Plugins zurück, das einen Feldtyp hinzufügt: <slug>/<slug>.php registriert den Typ und sein Skript, <slug>/<slug>.js zeichnet ihn mit einem Core-Steuerelement, ohne Build-Schritt. Ein Name, den diese Website schon hat, wird abgelehnt; erweitere stattdessen diesen Typ. Nichts wird geschrieben: Speichere die Dateien als Plugin und aktiviere es."
+
+#: fields/abilities/abilities.php
+msgid "The type name, \"vendor/name\", such as \"acme/stars\"."
+msgstr "Der Typname, \"vendor/name\", etwa \"acme/stars\"."
+
+#: fields/abilities/abilities.php
+msgid "What the block attribute stores."
+msgstr "Was das Blockattribut speichert."
+
+#: fields/abilities/abilities.php
+msgid "Names of the options a field of this type takes, such as \"max\"."
+msgstr "Namen der Optionen, die ein Feld dieses Typs annimmt, etwa \"max\"."
+
+#: fields/abilities/abilities.php
+msgid "The block would be too large to send. Make it with fewer fields, or with shorter labels."
+msgstr "Der Block wäre zu groß zum Senden. Erstelle ihn mit weniger Feldern oder kürzeren Beschriftungen."
+
+#: fields/abilities/abilities.php
+msgid "List blocks with fields"
+msgstr "Blöcke mit Feldern auflisten"
+
+#: fields/abilities/abilities.php
+msgid "Lists the blocks with fields on this site, each with its name and fields, and the names of the field groups and options pages. path, the block.php below the theme, comes only for those who may edit the theme. fields picks keys of each field. Use render-preview to see a block."
+msgstr "Listet die Blöcke mit Feldern auf dieser Website, jeden mit Namen und Feldern, dazu die Namen der Feldgruppen und Optionsseiten. path, die block.php unterhalb des Themes, kommt nur für alle, die das Theme bearbeiten dürfen. fields wählt Schlüssel jedes Felds aus. Nutze render-preview, um einen Block zu sehen."
+
+#: fields/abilities/abilities.php
+msgid "The block.php of a block from a folder, below the theme, or below wp-content for a plugin."
+msgstr "Die block.php eines Blocks aus einem Ordner, unterhalb des Themes oder bei einem Plugin unterhalb von wp-content."
+
+#: fields/abilities/abilities.php
+msgid "Preview a block"
+msgstr "Vorschau eines Blocks"
+
+#: fields/abilities/abilities.php
+msgid "Returns the HTML of a registered block with fields, drawn with the values you send. A field you leave out shows its default or a sample. While it draws, the database is only read, transients and new cache entries are not stored, and mail and web requests are blocked. A cache entry the block changes with wp_cache_set() is not held back."
+msgstr "Gibt das HTML eines registrierten Blocks mit Feldern zurück, gezeichnet mit den Werten, die du sendest. Ein Feld, das du weglässt, zeigt seinen Standardwert oder ein Beispiel. Während er gezeichnet wird, wird die Datenbank nur gelesen, Transients und neue Cache-Einträge werden nicht gespeichert, E-Mails und Webanfragen sind gesperrt. Einen Cache-Eintrag, den der Block mit wp_cache_set() ändert, hält die Vorschau nicht zurück."
+
+#: fields/abilities/abilities.php
+msgid "The block name, as list-blocks names it."
+msgstr "Der Blockname, wie list-blocks ihn nennt."
+
+#: fields/abilities/abilities.php
+msgid "Field key and value to show."
+msgstr "Feldschlüssel und der Wert, der gezeigt werden soll."
+
+#: fields/abilities/abilities.php
+msgid "The reply would be too large. Ask with fewer keys in fields."
+msgstr "Die Antwort wäre zu groß. Frage mit weniger Schlüsseln in fields."
+
+#. translators: %s: the block name asked for
+#: fields/abilities/abilities.php
+msgid "There is no block \"%s\" with fields. Ask list-blocks for the names."
+msgstr "Es gibt keinen Block \"%s\" mit Feldern. Frage list-blocks nach den Namen."
+
+#. translators: %s: a field key the block does not have
+#: fields/abilities/abilities.php
+msgid "The block has no field \"%s\". Ask list-blocks for its fields."
+msgstr "Der Block hat kein Feld \"%s\". Frage list-blocks nach seinen Feldern."
+
+#: fields/abilities/abilities.php
+msgid "Drawing the block failed. Run wp easy-fields check and read the notices."
+msgstr "Der Block konnte nicht gezeichnet werden. Führe wp easy-fields check aus und lies die Hinweise."
+
+#: fields/abilities/abilities.php
+msgid "The preview would be too large to send. Send shorter values."
+msgstr "Die Vorschau wäre zu groß zum Senden. Sende kürzere Werte."
+
+#: fields/abilities/abilities.php
+msgid "Nothing is saved or sent in a preview."
+msgstr "In einer Vorschau wird nichts gespeichert oder gesendet."
+
+#: core.php
+msgid "Edit fields"
+msgstr "Felder bearbeiten"
+
+#: core.php build/link.js
+msgid "Edit"
+msgstr "Bearbeiten"
+
+#: core.php
+msgid "Fill in the fields to show this block."
+msgstr "Fülle die Felder aus, damit der Block erscheint."
+
+#: library/post-fields.php
+msgid "(not set)"
+msgstr "(nicht festgelegt)"
+
+#: fields/abilities/abilities.php
+msgid "Where editors fill the fields: \"sidebar\" (the default), \"inline\" in the block, \"panel\" beside it, or \"live\" in the preview."
+msgstr "Wo Redakteure die Felder ausfüllen: \"sidebar\" (Standard), \"inline\" im Block, \"panel\" daneben oder \"live\" in der Vorschau."
+
+#: core.php
+msgid "Escape discards the change."
+msgstr "Esc verwirft deine Änderung."
+
+#: core.php
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: core.php build/wysiwyg.js
+msgid "Done"
+msgstr "Fertig"
+
+#: core.php
+msgid "Search"
+msgstr "Suchen"
+
+#: core.php
+msgid "Load more"
+msgstr "Mehr laden"
+
+#: core.php library/build/options.js
+msgid "Loading…"
+msgstr "Wird geladen …"
+
+#: fields/link/link.php
+msgid "(opens in a new tab)"
+msgstr "(öffnet in einem neuen Tab)"
+
+#. translators: 1: file name, 2: file type and size, such as "PDF, 2 MB"
+#: fields/media/media.php
+msgid "%1$s (%2$s)"
+msgstr "%1$s (%2$s)"
+
+#: build/media.js
+msgid "This image has no alternative text. Describe it for people who cannot see it."
+msgstr "Dieses Bild hat keinen Alternativtext. Beschreibe es für Menschen, die es nicht sehen können."
+
+#: build/media.js
+msgid "Alternative text"
+msgstr "Alternativtext"
+
+#: build/media.js
+msgid "The alternative text could not be saved. Try again, or add it in the media library."
+msgstr "Der Alternativtext konnte nicht gespeichert werden. Versuche es erneut oder ergänze ihn in der Mediathek."
+
+#: build/media.js
+msgid "Save alternative text"
+msgstr "Alternativtext speichern"
+
+#: build/media.js
+msgid "Alternative text saved."
+msgstr "Alternativtext gespeichert."
+
+#: build/media.js
+msgid "Only someone who may edit this image can add its alternative text."
+msgstr "Den Alternativtext kann nur ergänzen, wer dieses Bild bearbeiten darf."
+
+#: fields/abilities/abilities.php
+msgid "Every JSON type the value can have, when there is more than one."
+msgstr "Jeder JSON-Typ, den der Wert haben kann, wenn es mehr als einer ist."
+
+#: library/cli.php
+msgid "render.php is never used: a block that adds fields to another block keeps that block's output"
+msgstr "render.php wird nie genutzt: Ein Block, der einem anderen Block Felder hinzufügt, behält dessen Ausgabe"
+
+#: library/cli.php
+msgid "remove render.php, or read the fields in a render_block filter"
+msgstr "entferne render.php oder lies die Felder in einem render_block-Filter"
+
+#: core.php
+#, php-format
+msgid "Saving is paused. Fill in the required fields: %s."
+msgstr "Speichern ist pausiert. Fülle die Pflichtfelder aus: %s."
+
+#: core.php
+#, php-format
+msgid "Your changes were not saved. Fill in the required fields: %s."
+msgstr "Deine Änderungen wurden nicht gespeichert. Fülle die Pflichtfelder aus: %s."
+
+#: library/value-check.php
+#, php-format
+msgid "%s does not hold a valid value. Correct it and save again."
+msgstr "%s enthält keinen gültigen Wert. Korrigiere ihn und speichere noch einmal."
+
+#: library/value-check.php
+#, php-format
+msgid "%s is required. Fill it in and save again."
+msgstr "%s ist ein Pflichtfeld. Fülle es aus und speichere noch einmal."
+
+#: library/value-check.php
+#, php-format
+msgid "%s could not be checked. Try again, and tell the site owner if it keeps failing."
+msgstr "%s konnte nicht geprüft werden. Versuche es noch einmal und melde dich bei der Website-Betreuung, wenn es weiter fehlschlägt."
+
+#. translators: 1: a field's label, 2: what a button does
+#: library/build/fields.js
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"
+
+#. translators: %s: the field's name
+#: library/options.php
+#, php-format
+msgid "%s is no field of this page."
+msgstr "%s ist kein Feld dieser Seite."
+
+#. translators: %s: the field's name
+#: library/options.php
+#, php-format
+msgid "%s is stored where WordPress or another plugin keeps a value."
+msgstr "%s wird dort gespeichert, wo WordPress oder ein anderes Plugin einen Wert verwaltet."
+
+#. translators: %s: the field's name
+#: library/options.php
+#, php-format
+msgid "%s does not hold a valid value."
+msgstr "%s enthält keinen gültigen Wert."
+
+#: build/link.js
+msgid "Edit link"
+msgstr "Link bearbeiten"
+
+#: build/link.js
+msgid "Remove link"
+msgstr "Link entfernen"
+
+#: build/link.js
+msgid "Add link"
+msgstr "Link hinzufügen"
+
+#: build/media.js
+msgid "The image could not be uploaded."
+msgstr "Das Bild konnte nicht hochgeladen werden."
+
+#. translators: %s: The title of the media item.
+#: build/media.js
+msgid "Replace %s"
+msgstr "%s ersetzen"
+
+#: build/color.js
+msgid "No color selected"
+msgstr "Keine Farbe ausgewählt"
+
+#: build/color.js
+msgid "Your theme offers no colors."
+msgstr "Dein Theme bietet keine Farben an."
+
+#: library/build/fields.js
+msgid "Required"
+msgstr "Erforderlich"
+
+#. translators: %s: file name of the script's dependency list
+#: core.php
+msgid "Easy Fields: %s is missing; run npm run build."
+msgstr "Easy Fields: %s fehlt; führe npm run build aus."
+
+#. translators: 1: the type that was asked for, 2: a hint in English naming the known types
+#: fields/abilities/abilities.php
+msgid "\"%1$s\" is no field type this site knows; %2$s"
+msgstr "\"%1$s\" ist kein Feldtyp, den diese Website kennt; %2$s"
+
+#. translators: %s: the names of the fields a restored revision does not change
+#: core.php
+#, php-format
+msgid "Restoring this revision keeps the current value of: %s. Its own value is not valid now."
+msgstr "Beim Wiederherstellen dieser Revision bleibt der aktuelle Wert erhalten bei: %s. Ihr eigener Wert ist jetzt nicht mehr gültig."
+
+#. translators: %s: the names of the hidden fields that were not saved
+#: core.php
+#, php-format
+msgid "Saved, except for hidden fields whose value is not valid: %s. Show them to correct the value."
+msgstr "Gespeichert, außer ausgeblendeten Feldern mit ungültigem Wert: %s. Blende sie ein, um den Wert zu korrigieren."
+
+#: core.php
+msgid "This value could not be loaded from the database. Reload the page to try again."
+msgstr "Dieser Wert konnte nicht aus der Datenbank geladen werden. Lade die Seite neu und versuche es noch einmal."
+
+#: core.php
+msgid "Your changes were not saved because of a database error. Save again."
+msgstr "Deine Änderungen wurden wegen eines Datenbankfehlers nicht gespeichert. Speichere noch einmal."
+
+#. translators: %s: the field's label
+#: core.php
+#, php-format
+msgid "\"%s\" could not be stored. Save again."
+msgstr "„%s“ konnte nicht gespeichert werden. Speichere noch einmal."
+
+#. translators: 1: the field's label, 2: the names of the fields saved before it
+#: core.php
+#, php-format
+msgid "\"%1$s\" could not be stored. These fields were saved: %2$s. Save again."
+msgstr "„%1$s“ konnte nicht gespeichert werden. Diese Felder wurden gespeichert: %2$s. Speichere noch einmal."
+
+#: fields/abilities/abilities.php library/options.php
+msgid "Nothing was saved because of a database error. Try again."
+msgstr "Wegen eines Datenbankfehlers wurde nichts gespeichert. Versuche es noch einmal."
+
+#: fields/abilities/abilities.php
+msgid "Why the type cannot be used here and where to fix it: message, and url with its link text when there is a way out."
+msgstr "Warum der Typ hier nicht nutzbar ist und wo du das behebst: message, dazu url mit dem Linktext, wenn es einen Ausweg gibt."
+
+#: fields/abilities/abilities.php
+msgid "Types switched off, and types a field may ask for that no active plugin brings, each with why and the way out."
+msgstr "Abgeschaltete Typen und Typen, die ein Feld verlangen kann, aber kein aktives Plugin mitbringt, jeweils mit Grund und Ausweg."
+
+#. translators: 1: the type that was asked for, 2: why it is missing and what to do, from the plugin behind it
+#: fields/abilities/abilities.php
+#, php-format
+msgid "No active plugin brings the field type \"%1$s\". %2$s"
+msgstr "Kein aktives Plugin bringt den Feldtyp „%1$s“ mit. %2$s"
+
+#. translators: 1: the field's name, 2: the option's name
+#: library/options.php
+#, php-format
+msgid "%1$s is not written: the option %2$s exists without the reference Easy Fields keeps for its fields, so it may belong to another plugin. Seed values with easy_fields_update_option() instead of update_option(); to keep this one, delete the option and write it again that way. Delete it only if you are certain no other plugin uses it, and back it up first."
+msgstr "%1$s wurde nicht geschrieben: Die Option %2$s existiert ohne die Referenz, die Easy Fields für seine Felder anlegt, sie kann also einem anderen Plugin gehören. Lege Werte mit easy_fields_update_option() statt update_option() an; um diesen zu behalten, lösche die Option und schreibe sie auf diesem Weg neu. Lösche sie nur, wenn du sicher bist, dass kein anderes Plugin sie nutzt, und sichere sie vorher."
+
+#. translators: %s: the field's name
+#: library/options.php
+#, php-format
+msgid "%s is no field of an options page."
+msgstr "%s ist kein Feld einer Optionenseite."
+
+#. translators: %s: the field's name
+#: library/options.php
+#, php-format
+msgid "%s was not written: its type cannot be written or the value is not valid."
+msgstr "%s wurde nicht geschrieben: Der Typ lässt sich nicht schreiben oder der Wert ist ungültig."
+
+#: core.php
+msgid "This option was stored without Easy Fields and may belong to another plugin, so it stays as it is. If it is yours, note its value, delete it and store the value with easy_fields_update_option(). If not, give this field another name."
+msgstr "Diese Option wurde ohne Easy Fields gespeichert und gehört vielleicht zu einem anderen Plugin, deshalb bleibt sie unverändert. Wenn sie dir gehört, notiere ihren Wert, lösche sie und speichere den Wert mit easy_fields_update_option(). Wenn nicht, gib diesem Feld einen anderen Namen."
+
+#: fields/abilities/abilities.php
+msgid "A block name, such as acme/card or core/paragraph."
+msgstr "Ein Blockname, etwa acme/card oder core/paragraph."
+
+#: fields/abilities/abilities.php
+msgid "Check the theme"
+msgstr "Theme prüfen"
+
+#: fields/abilities/abilities.php
+msgid "Checks the active theme as files, without a browser: a block folder without render.php, a stylesheet no page loads (style.css of a block theme, a CSS file block.php never names), a block without CSS, px where rem would scale and colours written out where theme.json has a token. Returns each with its file below the theme, line as path, code, message and hint. block_no_css, px_not_rem and color_not_token are hints. You need the right to edit the theme."
+msgstr "Prüft das aktive Theme als Dateien, ohne Browser: einen Blockordner ohne render.php, ein Stylesheet, das keine Seite lädt (style.css eines Block-Themes, eine CSS-Datei, die block.php nie nennt), einen Block ohne CSS, px, wo rem mitwachsen würde, und ausgeschriebene Farben, wo theme.json ein Token hat. Gibt jedes mit seiner Datei unter dem Theme, der Zeile als path, Code, Meldung und Hinweis zurück. block_no_css, px_not_rem und color_not_token sind Hinweise. Du brauchst das Recht, das Theme zu bearbeiten."
+
+#: fields/abilities/abilities.php
+msgid "Describe the site"
+msgstr "Website beschreiben"
+
+#: fields/abilities/abilities.php
+msgid "Draws the content of one post or page as a visitor sees it, without the theme's header and footer, and returns its structure: headings, links and buttons with their text, images with src and alt, and elements left empty. problems names what a reader would miss, such as a button without text, an image without alt or an empty heading, each with a hint. You need the right to edit the post. While it draws, database writes, mail and HTTP requests through WordPress are blocked."
+msgstr "Zeichnet den Inhalt eines Beitrags oder einer Seite, wie ein Besucher ihn sieht, ohne Kopf und Fuß des Themes, und gibt seine Struktur zurück: Überschriften, Links und Buttons mit ihrem Text, Bilder mit src und alt und leer gebliebene Elemente. problems nennt, was einem Leser fehlen würde, etwa einen Button ohne Text, ein Bild ohne alt oder eine leere Überschrift, jeweils mit Hinweis. Du brauchst das Recht, den Beitrag zu bearbeiten. Während des Zeichnens sind Schreibzugriffe auf die Datenbank, E-Mails und Webanfragen über WordPress gesperrt."
+
+#: fields/abilities/abilities.php
+msgid "Find where a block or field is used"
+msgstr "Finden, wo ein Block oder Feld verwendet wird"
+
+#: fields/abilities/abilities.php
+msgid "For an image or file field with a value: its id, url and, for an image, alt text."
+msgstr "Für ein Bild- oder Dateifeld mit Wert: seine id, url und, bei einem Bild, den Alternativtext."
+
+#: fields/abilities/abilities.php
+msgid "How to use the type: definition (the shortest field that checks clean), stored (a value as it is saved), returns (what easy_fields_get() gives), render (a line for render.php)."
+msgstr "So wird der Typ verwendet: definition (das kürzeste Feld, das sauber prüft), stored (ein Wert, wie er gespeichert wird), returns (was easy_fields_get() liefert), render (eine Zeile für render.php)."
+
+#: fields/abilities/abilities.php
+msgid "In page order: h1 to h6 and a, button with text, img with src and alt (null when it has none), and p, li or a heading with empty true when it holds nothing."
+msgstr "In Seitenreihenfolge: h1 bis h6 sowie a, button mit Text, img mit src und alt (null, wenn es keinen hat) und p, li oder eine Überschrift mit empty true, wenn sie nichts enthält."
+
+#: fields/abilities/abilities.php
+msgid "Lists the posts that hold a block (block, as list-blocks names it) or a stored value of a post field (field, a key from list-fields), with ID, title, post type, status and how often the block occurs. Only posts you may edit are listed. Pages through the posts: send next as after until next is 0."
+msgstr "Listet die Beiträge, die einen Block (block, wie list-blocks ihn nennt) oder einen gespeicherten Wert eines Beitragsfelds (field, ein Schlüssel aus list-fields) enthalten, mit ID, Titel, Beitragstyp, Status und wie oft der Block vorkommt. Nur Beiträge, die du bearbeiten darfst, werden gelistet. Geht seitenweise durch die Beiträge: Sende next als after, bis next 0 ist."
+
+#: fields/abilities/abilities.php
+msgid "Location slug and its name."
+msgstr "Slug des Ortes und sein Name."
+
+#: fields/abilities/abilities.php
+msgid "Only when the block drew nothing: the fields without a value."
+msgstr "Nur wenn der Block nichts gezeichnet hat: die Felder ohne Wert."
+
+#: fields/abilities/abilities.php
+msgid "Only when the block drew nothing: why, and what to send."
+msgstr "Nur wenn der Block nichts gezeichnet hat: warum, und was zu senden ist."
+
+#: fields/abilities/abilities.php
+msgid "Preview a page as its structure"
+msgstr "Seite als Struktur ansehen"
+
+#: fields/abilities/abilities.php
+msgid "Read the guide"
+msgstr "Anleitung lesen"
+
+#: fields/abilities/abilities.php
+msgid "Returns a short guide to Easy Fields for assistants (at most 800 words): which ability to call in which order, how a block and a field look, and one example call per ability. Read it first."
+msgstr "Gibt eine kurze Anleitung zu Easy Fields für Assistenten zurück (höchstens 800 Wörter): welche Ability in welcher Reihenfolge, wie ein Block und ein Feld aussehen, und je Ability einen Beispielaufruf. Lies sie zuerst."
+
+#: fields/abilities/abilities.php
+msgid "Returns what a block or a page on this site can use: post types you may edit, field groups and options pages by name, menu locations, the colour palette and gradients of theme.json with their CSS variables, and the image sizes. Use these slugs instead of inventing them."
+msgstr "Gibt zurück, was ein Block oder eine Seite auf dieser Website nutzen kann: Beitragstypen, die du bearbeiten darfst, Feldgruppen und Optionsseiten nach Namen, Menüpositionen, die Farbpalette und Verläufe aus theme.json mit ihren CSS-Variablen und die Bildgrößen. Nutze diese Slugs, statt welche zu erfinden."
+
+#: fields/abilities/abilities.php
+msgid "Send either block or field, not both."
+msgstr "Sende entweder block oder field, nicht beides."
+
+#: fields/abilities/abilities.php
+msgid "Size name and its width, height and whether it is cropped."
+msgstr "Name der Größe mit Breite, Höhe und ob sie zugeschnitten wird."
+
+#: fields/abilities/abilities.php
+msgid "The block drew nothing with these values. Its render may print only under a condition: read its render.php, or run wp easy-fields check."
+msgstr "Der Block hat mit diesen Werten nichts gezeichnet. Seine Ausgabe erscheint vielleicht nur unter einer Bedingung: Lies seine render.php oder führe wp easy-fields check aus."
+
+#: fields/abilities/abilities.php
+#, php-format
+msgid "The block drew nothing. These fields have no value: %s. Send values for them."
+msgstr "Der Block hat nichts gezeichnet. Diese Felder haben keinen Wert: %s. Sende Werte für sie."
+
+#: fields/abilities/abilities.php
+msgid "The key of a post field."
+msgstr "Der Schlüssel eines Beitragsfelds."
+
+#: fields/abilities/abilities.php
+msgid "The structure would be too large to send."
+msgstr "Die Struktur wäre zu groß zum Senden."
+
+#: fields/abilities/abilities.php
+#, php-format
+msgid "There is no post field \"%s\". Ask list-fields for the keys."
+msgstr "Es gibt kein Beitragsfeld „%s“. Frage list-fields nach den Schlüsseln."
+
+#: fields/abilities/abilities.php
+msgid "What the block is for, when its registration says so."
+msgstr "Wofür der Block da ist, wenn seine Registrierung es sagt."
+
+#: fields/abilities/abilities.php
+msgid "What the field is for, from its help text."
+msgstr "Wofür das Feld da ist, aus seinem Hilfetext."
+
+#: fields/abilities/abilities.php
+msgid "list-blocks only: a value the field takes, as a preview shows it."
+msgstr "Nur list-blocks: ein Wert, den das Feld annimmt, wie eine Vorschau ihn zeigt."
+
+#: fields/abilities/abilities.php
+msgid "Make field folders"
+msgstr "Feldordner erstellen"
+
+#: fields/abilities/abilities.php
+msgid "Returns field folders for a post type, fields/<post-type>/<name>/field.php each, for a list of fields. The fields are checked as registration would; with a problem no files come back. Nothing is written: save the files in the theme yourself."
+msgstr "Gibt Feldordner für einen Beitragstyp zurück, je fields/<post-type>/<name>/field.php, für eine Liste von Feldern. Die Felder werden wie bei der Registrierung geprüft; bei einem Problem kommen keine Dateien zurück. Nichts wird geschrieben: Speichere die Dateien selbst im Theme."
+
+#: fields/abilities/abilities.php
+msgid "A post type, as describe-site names it."
+msgstr "Ein Beitragstyp, wie describe-site ihn nennt."
+
+#: fields/abilities/abilities.php
+msgid "Make an options page"
+msgstr "Optionsseite erstellen"
+
+#: fields/abilities/abilities.php
+msgid "Returns one PHP file that registers an options page and its fields on init, for a menu slug, a page title and a list of fields. The fields are checked as registration would; with a problem no file comes back. Nothing is written: save the file in the theme and require it from functions.php."
+msgstr "Gibt eine PHP-Datei zurück, die eine Optionsseite und ihre Felder auf init registriert, für einen Menü-Slug, einen Seitentitel und eine Liste von Feldern. Die Felder werden wie bei der Registrierung geprüft; bei einem Problem kommt keine Datei zurück. Nichts wird geschrieben: Speichere die Datei im Theme und binde sie aus functions.php ein."
+
+#: fields/abilities/abilities.php
+msgid "The files would be too large to send. Make them with fewer fields, or with shorter labels."
+msgstr "Die Dateien wären zu groß zum Senden. Erstelle sie mit weniger Feldern oder kürzeren Beschriftungen."
+
+msgid "True when this was a dry run: nothing was saved."
+msgstr "Wahr bei einem Probelauf: Es wurde nichts gespeichert."
+
+msgid "In a dry run, the fields that passed the check and would be saved."
+msgstr "Bei einem Probelauf die Felder, die die Prüfung bestanden haben und gespeichert würden."
+
+msgid "Check the values the same way and save nothing. The reply names what would be saved and what not."
+msgstr "Die Werte genauso prüfen und nichts speichern. Die Antwort nennt, was gespeichert würde und was nicht."
+
+msgid "True for an attribute a block support adds, such as align or fontSize: styling, set in the editor, not content."
+msgstr "Wahr für ein Attribut, das eine Block-Unterstützung hinzufügt, etwa align oder fontSize: Gestaltung, die im Editor gesetzt wird, kein Inhalt."
+
+msgid "You may not change this field."
+msgstr "Du darfst dieses Feld nicht ändern."
+
+#: build/contact.js
+msgid "Enter an email address in the form name@example.com."
+msgstr "Gib eine E-Mail-Adresse in der Form name@example.com ein."
+
+#: build/contact.js
+msgid "Enter a full address that starts with https://, http://, mailto: or tel:."
+msgstr "Gib eine vollständige Adresse ein, die mit https://, http://, mailto: oder tel: beginnt."
+
+#: build/contact.js
+msgid "Enter a phone number with digits and the characters + ( ) - / and spaces, a plus only at the start."
+msgstr "Gib eine Telefonnummer aus Ziffern und den Zeichen + ( ) - / sowie Leerzeichen ein, ein Plus nur am Anfang."
+
+#. translators: %s: the field's label
+#: fields/contact/contact.php
+#, php-format
+msgid "%s needs an email address in the form name@example.com. Correct it and save again."
+msgstr "%s braucht eine E-Mail-Adresse in der Form name@example.com. Korrigiere sie und speichere noch einmal."
+
+#. translators: %s: the field's label
+#: fields/contact/contact.php
+#, php-format
+msgid "%s needs a full address that starts with https://, http://, mailto: or tel:. Correct it and save again."
+msgstr "%s braucht eine vollständige Adresse, die mit https://, http://, mailto: oder tel: beginnt. Korrigiere sie und speichere noch einmal."
+
+#. translators: %s: the field's label
+#: fields/contact/contact.php
+#, php-format
+msgid "%s needs a phone number with digits and the characters + ( ) - / and spaces, a plus only at the start. Correct it and save again."
+msgstr "%s braucht eine Telefonnummer aus Ziffern und den Zeichen + ( ) - / sowie Leerzeichen, ein Plus nur am Anfang. Korrigiere sie und speichere noch einmal."
+
+#: fields/abilities/abilities.php
+msgid "A field you just made exists only after its files are saved in the theme."
+msgstr "Ein Feld, das du gerade gemacht hast, gibt es erst, wenn seine Dateien im Theme gespeichert sind."
+
+#: fields/abilities/abilities.php
+msgid "A block you just made exists only after its files are saved in the theme."
+msgstr "Einen Block, den du gerade gemacht hast, gibt es erst, wenn seine Dateien im Theme gespeichert sind."
+
+#: fields/abilities/abilities.php
+msgid "A list, not a map keyed by field name: [ { \"name\": \"title\", \"type\": \"string\", \"label\": \"Title\", \"required\": true } ]. A field also takes the options of its type under the names validate-definition uses, such as choices or with_title; a type that holds fields takes them as such a list."
+msgstr "Eine Liste, keine Zuordnung nach Feldname: [ { \"name\": \"title\", \"type\": \"string\", \"label\": \"Title\", \"required\": true } ]. Ein Feld nimmt auch die Optionen seines Typs unter den Namen, die validate-definition nutzt, etwa choices oder with_title; ein Typ, der Felder enthält, nimmt sie als solche Liste."
+
+#. translators: %s: field names with the options in brackets
+#: fields/abilities/abilities.php
+msgid "A sample was put in for options you did not send: %s. A list of fields gets one sample field. Replace it in the files, or send the option."
+msgstr "Für Optionen, die du nicht gesendet hast, wurde ein Beispiel eingesetzt: %s. Eine Liste von Feldern bekommt ein Beispielfeld. Ersetze es in den Dateien oder sende die Option."
+
+#: fields/abilities/abilities.php
+msgid "True when the field must be filled before the post can be saved."
+msgstr "Wahr, wenn das Feld ausgefüllt sein muss, bevor der Beitrag gespeichert werden kann."
+
+#: fields/abilities/abilities.php
+msgid "Where to save it, from the WordPress root."
+msgstr "Wo die Datei gespeichert wird, ab dem WordPress-Stamm."
+
+#: fields/abilities/abilities.php
+msgid "What to do with the files."
+msgstr "Was mit den Dateien zu tun ist."
+
+#: fields/abilities/abilities.php
+msgid "The active theme: name, folder (stylesheet), the parent theme (template) of a child theme, and its folder from the WordPress root. Blocks go to <path>/blocks/<name>/, post fields to <path>/fields/<post-type>/<field>/."
+msgstr "Das aktive Theme: Name, Ordner (stylesheet), das Eltern-Theme (template) eines Child-Themes und sein Ordner ab dem WordPress-Stamm. Blöcke kommen nach <path>/blocks/<name>/, Beitragsfelder nach <path>/fields/<post-type>/<field>/."
+
+#: fields/abilities/abilities.php
+msgid "The plugin does not write these files: save each at its target."
+msgstr "Das Plugin schreibt diese Dateien nicht: Speichere jede an ihrem Ziel."
+
+#: fields/abilities/abilities.php
+msgid "The plugin does not write these files: save each at its target in the active theme."
+msgstr "Das Plugin schreibt diese Dateien nicht: Speichere jede an ihrem Ziel im aktiven Theme."
+
+#: fields/abilities/abilities.php
+msgid "The block exists once the files are saved."
+msgstr "Den Block gibt es, sobald die Dateien gespeichert sind."
+
+#: fields/abilities/abilities.php
+msgid "The fields exist once the folders are saved; a field group is made by these files or by easy_fields_register_group() in PHP."
+msgstr "Die Felder gibt es, sobald die Ordner gespeichert sind; eine Feldgruppe entsteht durch diese Dateien oder durch easy_fields_register_group() in PHP."
+
+#: fields/abilities/abilities.php
+msgid "Require the file from functions.php; the page exists after that."
+msgstr "Binde die Datei in functions.php ein; danach gibt es die Seite."
+
+#: fields/abilities/abilities.php
+msgid "Activate the plugin; the type exists after that."
+msgstr "Aktiviere das Plugin; danach gibt es den Typ."
+
+#: fields/abilities/abilities.php
+msgid "Only when a value was not used: the field and why, as update-field-values says it. The preview drew the field with the value the type kept."
+msgstr "Nur wenn ein Wert nicht verwendet wurde: das Feld und der Grund, wie update-field-values ihn nennt. Die Vorschau zeichnete das Feld mit dem Wert, den der Typ behalten hat."
+
+#: fields/abilities/abilities.php
+msgid "Only when there are some: what the check does not count as wrong yet, such as a default the field type would refuse. The definition stays valid."
+msgstr "Nur wenn es welche gibt: was die Prüfung noch nicht als Fehler zählt, etwa ein Standardwert, den der Feldtyp ablehnen würde. Die Definition bleibt gültig."
+
+#: fields/abilities/abilities.php
+msgid "The plugins folder lies outside the WordPress root: save each path in it."
+msgstr "Der Plugin-Ordner liegt außerhalb des WordPress-Stamms: Speichere jeden Pfad darin."
+
+#: fields/abilities/abilities.php
+msgid "The theme lies outside the WordPress root: save each path in the active theme's folder."
+msgstr "Das Theme liegt außerhalb des WordPress-Stamms: Speichere jeden Pfad im Ordner des aktiven Themes."
+
+#: fields/abilities/pages.php
+msgid "Check everything the same way and store nothing, no picture either."
+msgstr "Prüft alles genauso und speichert nichts, auch kein Bild."
+
+#: fields/abilities/pages.php
+msgid "The ID of the post or page."
+msgstr "Die ID des Beitrags oder der Seite."
+
+#: fields/abilities/pages.php
+msgid "The post type, as describe-site names it. Pages by default."
+msgstr "Der Beitragstyp, wie describe-site ihn nennt. Standard sind Seiten."
+
+#: fields/abilities/pages.php
+msgid "The block name, such as core/heading or acme/card."
+msgstr "Der Blockname, zum Beispiel core/heading oder acme/card."
+
+#: fields/abilities/pages.php
+msgid "Blocks inside this one, with the same keys. For core/group, core/columns, core/column, core/buttons and blocks that take inner blocks."
+msgstr "Blöcke in diesem Block, mit denselben Schlüsseln. Für core/group, core/columns, core/column, core/buttons und Blöcke, die innere Blöcke aufnehmen."
+
+#: fields/abilities/pages.php
+msgid "Build a page"
+msgstr "Seite bauen"
+
+#: fields/abilities/pages.php
+msgid "Make this page the start page of the site. Needs a page with status publish and the right to manage options."
+msgstr "Macht diese Seite zur Startseite der Website. Braucht eine Seite mit Status publish und das Recht, Einstellungen zu verwalten."
+
+#: fields/abilities/pages.php
+msgid "Make this page the one that lists the latest posts. Needs a page with status publish and the right to manage options."
+msgstr "Macht diese Seite zu der Seite, die die neuesten Beiträge zeigt. Braucht eine Seite mit Status publish und das Recht, Einstellungen zu verwalten."
+
+#: fields/abilities/pages.php
+msgid "You may not change the reading settings. Ask an administrator, or leave front_page and posts_page out."
+msgstr "Du darfst die Leseeinstellungen nicht ändern. Bitte eine Administratorin oder einen Administrator darum, oder lass front_page und posts_page weg."
+
+#: fields/abilities/pages.php
+msgid "One page cannot be both the start page and the posts page. Send only one of them."
+msgstr "Eine Seite kann nicht zugleich Startseite und Beitragsseite sein. Sende nur eines von beiden."
+
+#: fields/abilities/pages.php
+msgid "Only a page can be the start page or the posts page. Send post_type page."
+msgstr "Nur eine Seite kann Startseite oder Beitragsseite sein. Sende post_type page."
+
+#: fields/abilities/pages.php
+msgid "The start page and the posts page must be published. Send status publish."
+msgstr "Startseite und Beitragsseite müssen veröffentlicht sein. Sende status publish."
+
+#: fields/abilities/pages.php
+msgid "The reading settings before this call changed them: show_on_front and page_on_front or page_for_posts."
+msgstr "Die Leseeinstellungen, bevor dieser Aufruf sie geändert hat: show_on_front und page_on_front oder page_for_posts."
+
+#: fields/abilities/pages.php
+msgid "The last part of the address. Leave it out and WordPress makes one from the title."
+msgstr "Der letzte Teil der Adresse. Lässt du ihn weg, bildet WordPress ihn aus dem Titel."
+
+#: fields/abilities/pages.php
+msgid "The ID of the parent page."
+msgstr "Die ID der übergeordneten Seite."
+
+#: fields/abilities/pages.php
+msgid "Field key and value, as update-field-values takes them."
+msgstr "Feldschlüssel und Wert, wie update-field-values sie nimmt."
+
+#: fields/abilities/pages.php
+msgid "Change the values of one block"
+msgstr "Werte eines Blocks ändern"
+
+#: fields/abilities/pages.php
+msgid "Changes the values of one block on an existing post, found by its name and position. Everything else in the content stays byte for byte as it was. Only the keys you send change; null clears one. A core block saved as markup (paragraph, heading, list, image, button) is written again from its current values and the ones you send; one with an anchor, link, caption or class is refused. problems says when an image block keeps its old alt text next to another picture. A revision is made as when you save in the editor. Refused while someone else has the post open in the editor; your own open editor is not noticed."
+msgstr "Ändert die Werte eines Blocks in einem vorhandenen Beitrag, gefunden über Name und Position. Alles andere im Inhalt bleibt Byte für Byte, wie es war. Nur die gesendeten Schlüssel ändern sich; null leert einen. Ein Core-Block, der als Markup gespeichert wird (Absatz, Überschrift, Liste, Bild, Button), wird aus seinen aktuellen Werten und den gesendeten neu geschrieben; einer mit Anker, Link, Bildunterschrift oder Klasse wird abgelehnt. problems sagt, wenn ein Bild-Block neben einem anderen Bild seinen alten Alt-Text behält. Eine Revision entsteht wie beim Speichern im Editor. Wird abgelehnt, solange jemand anderes den Beitrag im Editor geöffnet hat; dein eigener offener Editor wird nicht bemerkt."
+
+#: fields/abilities/pages.php
+msgid "The block name, such as acme/card."
+msgstr "Der Blockname, zum Beispiel acme/card."
+
+#: fields/abilities/pages.php
+msgid "Which block of that name: 1 is the first in the content, counting inner blocks in the order they are written."
+msgstr "Welcher Block dieses Namens: 1 ist der erste im Inhalt, innere Blöcke zählen in der Reihenfolge, in der sie stehen."
+
+#: fields/abilities/pages.php
+msgid "Attribute key and new value, as build-page takes them."
+msgstr "Attributschlüssel und neuer Wert, wie build-page sie nimmt."
+
+#: fields/abilities/pages.php
+msgid "Set a menu"
+msgstr "Menü setzen"
+
+#: fields/abilities/pages.php
+msgid "Makes a menu with its sub items in one call and, when you name a location, puts it there. A block theme keeps its menu as a navigation post that the Navigation block shows (a Navigation block with no menu chosen shows the newest one); send no location for it. A menu that already has this name is never changed unless you send replace."
+msgstr "Legt ein Menü mit seinen Unterpunkten in einem Aufruf an und setzt es, wenn du einen Ort nennst, dorthin. Ein Block-Theme hält sein Menü als Navigationsbeitrag, den der Navigationsblock zeigt (ein Navigationsblock ohne gewähltes Menü zeigt das neueste); sende dafür keinen Ort. Ein Menü, das den Namen schon hat, wird nie geändert, außer du sendest replace."
+
+#: fields/abilities/pages.php
+msgid "A menu location of the theme, as describe-site names them. Block themes have none: leave it out."
+msgstr "Ein Menüort des Themes, wie describe-site ihn nennt. Block-Themes haben keinen: lass ihn weg."
+
+#: fields/abilities/pages.php
+msgid "A link to anywhere: https://, a path such as /contact/, #anchor, mailto: or tel:."
+msgstr "Ein Link irgendwohin: https://, ein Pfad wie /contact/, #anker, mailto: oder tel:."
+
+#: fields/abilities/pages.php
+msgid "Instead of url: the ID of a page or post to link to."
+msgstr "Statt url: die ID einer Seite oder eines Beitrags, auf den verlinkt wird."
+
+#: fields/abilities/pages.php
+msgid "Sub items, with the same keys, nested up to 4 deep."
+msgstr "Unterpunkte mit denselben Schlüsseln, bis zu 4 Ebenen tief."
+
+#: fields/abilities/pages.php
+msgid "Only with replace a menu of this name is rebuilt, or a location that holds another menu is taken over. The other menu is not deleted."
+msgstr "Nur mit replace wird ein Menü dieses Namens neu aufgebaut oder ein Ort übernommen, der ein anderes Menü hält. Das andere Menü wird nicht gelöscht."
+
+#: fields/abilities/pages.php
+msgid "Import a picture"
+msgstr "Bild importieren"
+
+#: fields/abilities/pages.php
+msgid "Puts a picture into the media library from a URL or from base64 data and returns its ID. Only the file types WordPress allows, only public addresses. The same URL is not imported twice; an empty alt text of that picture is filled with the one sent, an existing one stays. Use the ID in an image field or block."
+msgstr "Legt ein Bild von einer URL oder aus Base64-Daten in die Mediathek und gibt seine ID zurück. Nur Dateitypen, die WordPress erlaubt, nur öffentliche Adressen. Dieselbe URL wird nicht doppelt importiert. Nimm die ID in einem Bildfeld oder Block."
+
+#: fields/abilities/pages.php
+msgid "A public http or https address of the picture."
+msgstr "Eine öffentliche http- oder https-Adresse des Bildes."
+
+#: fields/abilities/pages.php
+msgid "The picture as base64, instead of url. Needs filename."
+msgstr "Das Bild als Base64, statt url. Braucht filename."
+
+#: fields/abilities/pages.php
+msgid "The file name for data, with its extension, such as hero.png."
+msgstr "Der Dateiname für data, mit Endung, zum Beispiel hero.png."
+
+#: fields/abilities/pages.php
+msgid "The alt text. Describe what the picture shows."
+msgstr "Der Alt-Text. Beschreibe, was das Bild zeigt."
+
+#: fields/abilities/pages.php
+msgid "The picture could not be downloaded. Check the address and that the picture is public."
+msgstr "Das Bild konnte nicht geladen werden. Prüfe die Adresse und ob das Bild öffentlich ist."
+
+#: fields/abilities/pages.php
+msgid "The data is not valid base64."
+msgstr "Die Daten sind kein gültiges Base64."
+
+#: fields/abilities/pages.php
+msgid "The picture is larger than this site accepts."
+msgstr "Das Bild ist größer, als diese Website annimmt."
+
+#: fields/abilities/pages.php
+msgid "The picture could not be stored."
+msgstr "Das Bild konnte nicht gespeichert werden."
+
+#: fields/abilities/pages.php
+msgid "Send either url, or data together with filename."
+msgstr "Sende entweder url oder data zusammen mit filename."
+
+#: fields/abilities/pages.php
+msgid "This address cannot be used. Send a public http or https address without a login in it."
+msgstr "Diese Adresse kann nicht verwendet werden. Sende eine öffentliche http- oder https-Adresse ohne Anmeldedaten darin."
+
+#: fields/abilities/pages.php
+msgid "Send inline HTML only (a, strong, em, br, span, code); one block holds one paragraph or heading."
+msgstr "Sende nur Inline-HTML (a, strong, em, br, span, code); ein Block enthält einen Absatz oder eine Überschrift."
+
+#: fields/abilities/pages.php
+msgid "A closing tag does not match its opening tag."
+msgstr "Ein schließendes Tag passt nicht zu seinem öffnenden Tag."
+
+#: fields/abilities/pages.php
+msgid "A tag is left open. Close every tag you open."
+msgstr "Ein Tag ist offen geblieben. Schließe jedes Tag, das du öffnest."
+
+#: fields/abilities/pages.php
+msgid "This block is not registered."
+msgstr "Dieser Block ist nicht registriert."
+
+#: fields/abilities/pages.php
+msgid "This block is saved as markup that only the editor can write. Use one of the allowed blocks."
+msgstr "Dieser Block wird als Markup gespeichert, das nur der Editor schreiben kann. Nimm einen der erlaubten Blöcke."
+
+#: fields/abilities/pages.php
+msgid "This block has no such value."
+msgstr "Dieser Block hat keinen solchen Wert."
+
+msgid "This block is bound to a field. Change its binding in the editor."
+msgstr "Dieser Block ist an ein Feld gebunden. Ändere die Bindung im Editor."
+
+msgid "This value is bound to a field. Leave it out."
+msgstr "Dieser Wert ist an ein Feld gebunden. Lass ihn weg."
+
+msgid "This block has no such key here."
+msgstr "Dieser Block hat hier keinen solchen Schlüssel."
+
+#: fields/abilities/pages.php
+msgid "Send the ID of a picture in the library, or a public http or https address."
+msgstr "Sende die ID eines Bildes aus der Mediathek oder eine öffentliche http- oder https-Adresse."
+
+#: fields/abilities/pages.php
+msgid "This address is not valid."
+msgstr "Diese Adresse ist nicht gültig."
+
+#: fields/abilities/pages.php
+msgid "This ID is not a picture in the library."
+msgstr "Diese ID ist kein Bild in der Mediathek."
+
+#: fields/abilities/pages.php
+msgid "This image size does not exist."
+msgstr "Diese Bildgröße gibt es nicht."
+
+#: fields/abilities/pages.php
+msgid "This value is needed."
+msgstr "Dieser Wert wird gebraucht."
+
+#: fields/abilities/pages.php
+msgid "Send id or url."
+msgstr "Sende id oder url."
+
+#: fields/abilities/pages.php
+msgid "Send at most 300 blocks in all, nested at most 8 deep, each with a name."
+msgstr "Sende höchstens 300 Blöcke insgesamt, höchstens 8 Ebenen tief, jeden mit einem Namen."
+
+#: fields/abilities/pages.php
+msgid "The template of this block is locked. Send its blocks in the order named, or no inner blocks."
+msgstr "Die Vorlage dieses Blocks ist gesperrt. Sende seine Blöcke in der genannten Reihenfolge oder keine inneren Blöcke."
+
+#: fields/abilities/pages.php
+msgid "This block holds no inner blocks."
+msgstr "Dieser Block hat keine inneren Blöcke."
+
+#: fields/abilities/pages.php
+msgid "There is no such parent page of this type that you may use."
+msgstr "Es gibt keine solche übergeordnete Seite dieses Typs, die du verwenden darfst."
+
+#: fields/abilities/pages.php
+msgid "This post type cannot be built here. Use a public post type, such as page or post."
+msgstr "Dieser Beitragstyp kann hier nicht gebaut werden. Nimm einen öffentlichen Beitragstyp, etwa Seite oder Beitrag."
+
+#: fields/abilities/pages.php
+msgid "The call is too large. Build the page in two steps."
+msgstr "Der Aufruf ist zu groß. Baue die Seite in zwei Schritten."
+
+#: fields/abilities/pages.php
+msgid "You may not publish. Send status draft or pending."
+msgstr "Du darfst nicht veröffentlichen. Sende den Status draft oder pending."
+
+#: fields/abilities/pages.php
+msgid "You may not upload pictures, so a picture address cannot be used. Send picture IDs."
+msgstr "Du darfst keine Bilder hochladen, eine Bildadresse kann also nicht verwendet werden. Sende Bild-IDs."
+
+#: fields/abilities/pages.php
+msgid "You may not edit this post."
+msgstr "Du darfst diesen Beitrag nicht bearbeiten."
+
+#: fields/abilities/pages.php
+#, php-format
+msgid "The content has no block %1$s at this position. It has %2$d of that name."
+msgstr "Der Inhalt hat an dieser Position keinen Block %1$s. Er hat %2$d dieses Namens."
+
+#: fields/abilities/pages.php
+msgid "This block has no values of its own. Its inner blocks are changed with build-page or in the editor."
+msgstr "Dieser Block hat keine eigenen Werte. Seine inneren Blöcke änderst du mit build-page oder im Editor."
+
+#. translators: %s: the values a field takes, comma separated
+#: fields/abilities/pages.php
+#, php-format
+msgid "Allowed: %s."
+msgstr "Erlaubt: %s."
+
+#: fields/abilities/pages.php
+msgid "The list of allowed values is cut, there are more."
+msgstr "Die Liste der erlaubten Werte ist gekürzt, es gibt noch mehr."
+
+#: fields/abilities/pages.php
+msgid "Nothing was saved: a value is not valid. Fix it and send the call again."
+msgstr "Es wurde nichts gespeichert: Ein Wert ist nicht gültig. Korrigiere ihn und sende den Aufruf erneut."
+
+#: fields/abilities/pages.php
+msgid "Nest sub items at most 4 deep."
+msgstr "Verschachtele Unterpunkte höchstens 4 Ebenen tief."
+
+#: fields/abilities/pages.php
+msgid "Send at most 100 items in all, each with a title."
+msgstr "Sende höchstens 100 Punkte insgesamt, jeden mit einem Titel."
+
+#: fields/abilities/pages.php
+msgid "Send either url or post_id."
+msgstr "Sende entweder url oder post_id."
+
+#: fields/abilities/pages.php
+msgid "There is no such post that you may link to."
+msgstr "Es gibt keinen solchen Beitrag, auf den du verlinken darfst."
+
+#: fields/abilities/pages.php
+msgid "This address is not valid. Use https://, a path such as /contact/, #anchor, mailto: or tel:."
+msgstr "Diese Adresse ist nicht gültig. Nimm https://, einen Pfad wie /contact/, #anker, mailto: oder tel:."
+
+#: fields/abilities/pages.php
+msgid "You may not change menus."
+msgstr "Du darfst Menüs nicht ändern."
+
+#: fields/abilities/pages.php
+msgid "The theme has no such menu location."
+msgstr "Das Theme hat keinen solchen Menüort."
+
+#: fields/abilities/pages.php
+msgid "A menu with this name already exists. Send replace to rebuild it, or choose another name."
+msgstr "Ein Menü mit diesem Namen gibt es schon. Sende replace, um es neu aufzubauen, oder wähle einen anderen Namen."
+
+#: fields/abilities/pages.php
+msgid "This location already shows another menu. Send replace to put this menu there, or choose another location."
+msgstr "Dieser Ort zeigt schon ein anderes Menü. Sende replace, um dieses Menü dorthin zu setzen, oder wähle einen anderen Ort."
+
+#: fields/abilities/pages.php
+#, php-format
+msgid "Nothing was saved: %d value is not valid. Fix it and send the call again."
+msgid_plural "Nothing was saved: %d values are not valid. Fix them and send the call again."
+msgstr[0] "Es wurde nichts gespeichert: %d Wert ist nicht gültig. Korrigiere ihn und sende den Aufruf erneut."
+msgstr[1] "Es wurde nichts gespeichert: %d Werte sind nicht gültig. Korrigiere sie und sende den Aufruf erneut."
+
+#: fields/abilities/pages.php
+msgid "Send at most 20 different picture addresses in one call."
+msgstr "Sende höchstens 20 verschiedene Bildadressen in einem Aufruf."
+
+#: fields/abilities/pages.php
+msgid "This picture was imported before, so the alt text was not changed."
+msgstr "Dieses Bild wurde schon einmal importiert, deshalb wurde der Alternativtext nicht geändert."
+
+#: fields/abilities/pages.php
+msgid "Only pictures can be imported: jpeg, png, gif, webp or avif."
+msgstr "Es können nur Bilder importiert werden: jpeg, png, gif, webp oder avif."
+
+#: fields/abilities/pages.php
+msgid "Send no HTML comments."
+msgstr "Sende keine HTML-Kommentare."
+
+#: fields/abilities/pages.php
+msgid "This value is read from the saved markup, which only the editor writes."
+msgstr "Dieser Wert wird aus dem gespeicherten Markup gelesen, das nur der Editor schreibt."
+
+#: fields/abilities/pages.php
+msgid "This block cannot be placed here: its type needs another block around it, or the block around it does not take it."
+msgstr "Dieser Block kann hier nicht stehen: Sein Typ braucht einen anderen Block um sich herum, oder der umgebende Block nimmt ihn nicht auf."
+
+#: fields/abilities/pages.php
+msgid "A revision or an autosave cannot be changed. Change the post itself."
+msgstr "Eine Revision oder ein Autosave kann nicht geändert werden. Ändere den Beitrag selbst."
+
+#: fields/abilities/pages.php
+msgid "Someone else has this post open in the editor. Try again when they are done."
+msgstr "Jemand anderes hat diesen Beitrag im Editor geöffnet. Versuche es erneut, wenn die Person fertig ist."
+
+#: fields/abilities/pages.php
+msgid "This block has markup or settings that would be lost, such as an anchor, a link, a class or a caption. Change it in the editor."
+msgstr "Dieser Block hat Markup oder Einstellungen, die verloren gingen, etwa einen Anker, einen Link, eine Klasse oder eine Bildunterschrift. Ändere ihn im Editor."
+
+#: fields/abilities/pages.php
+msgid "This block saves HTML of its own, which this call would not keep valid. Change it in the editor."
+msgstr "Dieser Block speichert eigenes HTML, das dieser Aufruf nicht gültig halten könnte. Ändere ihn im Editor."
+
+#: fields/abilities/pages.php
+#. translators: %s: the name of a block value
+msgid "%s must be a list."
+msgstr "%s muss eine Liste sein."
+
+#: screen/abilities.php
+msgid "The ID of the field group, from list-field-groups."
+msgstr "Die ID der Feldgruppe, aus list-field-groups."
+
+#: screen/abilities.php
+msgid "The name of the field group."
+msgstr "Der Name der Feldgruppe."
+
+#: screen/abilities.php
+msgid "Post types whose posts get the fields."
+msgstr "Inhaltstypen, deren Beiträge die Felder bekommen."
+
+#: screen/abilities.php
+msgid "In the sidebar or below the content."
+msgstr "In der Seitenleiste oder unter dem Inhalt."
+
+#: screen/abilities.php
+msgid "True hides the whole group in the editor only. Its values stay, and the site shows them as before."
+msgstr "True blendet die ganze Gruppe nur im Editor aus. Ihre Werte bleiben, und die Website zeigt sie wie bisher."
+
+#: screen/abilities.php
+msgid "The field ID, which is the post meta key. A new ID makes a new field, so keep it for a field that exists."
+msgstr "Die Feld-ID, zugleich der Post-Meta-Schlüssel. Eine neue ID ergibt ein neues Feld, behalte sie also bei vorhandenen Feldern."
+
+#: screen/abilities.php
+msgid "A field type from list-field-groups. It can change only while the field has no content, or from string to textarea."
+msgstr "Ein Feldtyp aus list-field-groups. Er lässt sich nur ändern, solange das Feld keine Inhalte hat, oder von string zu textarea."
+
+#: screen/abilities.php screen/edit.php
+msgid "Shown below the field."
+msgstr "Steht unter dem Feld."
+
+#: screen/abilities.php
+msgid "True lets blocks show the value, and anyone can read it; a new text field starts with it. It is not on a page by itself: a block or the theme has to show it. Set it to false for internal notes."
+msgstr "True lässt Blöcke den Wert anzeigen, und jeder kann ihn lesen; ein neues Textfeld beginnt so. Von selbst steht er auf keiner Seite: Ein Block oder das Theme muss ihn anzeigen. Für interne Notizen auf false setzen."
+
+#: screen/abilities.php
+msgid "The choices of select, radio, button_group and checkbox. \"red : Dark red\" stores red and shows Dark red; \"Red\" does both."
+msgstr "Die Optionen von select, radio, button_group und checkbox. „red : Dark red“ speichert red und zeigt Dark red, „Red“ macht beides."
+
+#: screen/abilities.php
+msgid "True hides the field in the editor only. Its value stays, and the site shows it as before."
+msgstr "True blendet das Feld nur im Editor aus. Sein Wert bleibt, und die Website zeigt ihn wie bisher."
+
+#: screen/abilities.php
+msgid "All fields in their order. A field you leave out is removed from the group; its values stay in the database. For a field that exists, the name and what changes are enough; a new one needs label and type."
+msgstr "Alle Felder in ihrer Reihenfolge. Ein weggelassenes Feld wird aus der Gruppe entfernt, seine Werte bleiben in der Datenbank. Bei einem vorhandenen Feld reichen der Name und was sich ändert, ein neues braucht label und type."
+
+#: screen/abilities.php
+msgid "List field groups"
+msgstr "Feldgruppen auflisten"
+
+#: screen/abilities.php
+msgid "The field groups made in the admin with all their fields, and the field types and post types a group can use. Groups from the theme or a plugin are not in the list. Call it before save-field-group."
+msgstr "Die im Backend angelegten Feldgruppen mit allen Feldern, dazu die Feldtypen und Inhaltstypen, die eine Gruppe nutzen kann. Gruppen aus dem Theme oder einem Plugin stehen nicht in der Liste. Vor save-field-group aufrufen."
+
+#: screen/abilities.php
+msgid "Use trash for the groups in the Trash."
+msgstr "Mit trash kommen die Gruppen im Papierkorb."
+
+#: screen/abilities.php
+msgid "The field groups."
+msgstr "Die Feldgruppen."
+
+#: screen/abilities.php
+msgid "More options of the field. The settings in the answer of list-field-groups name them all with the field types that take them. What you leave out stays as it is; null removes it."
+msgstr "Weitere Optionen des Felds. Die Antwort von list-field-groups nennt sie alle unter settings, mit den passenden Feldtypen. Was du weglässt, bleibt, wie es ist; null entfernt es."
+
+#: screen/abilities.php
+msgid "The settings a field can have, by their ID: the field types that take it, its label and, for a list, the keys of a row. A field in such a row has its settings beside its other keys."
+msgstr "Die Einstellungen, die ein Feld haben kann, nach ihrer ID: die passenden Feldtypen, die Bezeichnung und bei einer Liste die Schlüssel einer Zeile. Ein Feld in so einer Zeile hat seine Einstellungen neben seinen anderen Schlüsseln."
+
+#: screen/abilities.php
+msgid "What you sent and the group did not take, such as \"price.settings.minimum\": the field type does not have it, or it is not available on this site."
+msgstr "Was du gesendet hast und die Gruppe nicht übernommen hat, zum Beispiel „price.settings.minimum“: Der Feldtyp kennt es nicht, oder es ist auf dieser Website nicht verfügbar."
+
+#: screen/abilities.php
+msgid "Save a field group"
+msgstr "Feldgruppe speichern"
+
+#: screen/abilities.php
+msgid "Makes a field group, or changes one when you send its id. What you leave out stays as it is; fields replaces the whole list. The same checks as in the form apply."
+msgstr "Legt eine Feldgruppe an oder ändert eine, wenn du ihre id sendest. Was du weglässt, bleibt; fields ersetzt die ganze Liste. Es gelten dieselben Prüfungen wie im Formular."
+
+#: screen/abilities.php
+msgid "Check only and save nothing."
+msgstr "Nur prüfen und nichts speichern."
+
+#: screen/abilities.php
+msgid "Move a field group to the Trash"
+msgstr "Feldgruppe in den Papierkorb verschieben"
+
+#: screen/abilities.php
+msgid "Moves a field group to the Trash. The values of its fields stay, and restore-field-group brings it back."
+msgstr "Verschiebt eine Feldgruppe in den Papierkorb. Die Werte ihrer Felder bleiben, und restore-field-group holt sie zurück."
+
+#: screen/abilities.php
+msgid "Restore a field group from the Trash"
+msgstr "Feldgruppe aus dem Papierkorb wiederherstellen"
+
+#: screen/abilities.php
+msgid "Takes a field group out of the Trash with all its fields. What it shows on the site is there again. Get the ID from list-field-groups with the status trash."
+msgstr "Holt eine Feldgruppe mit allen Feldern aus dem Papierkorb. Was sie auf der Website zeigt, ist wieder da. Die ID steht in list-field-groups mit dem Status trash."
+
+#: screen/abilities.php
+msgid "There is no field group with this ID. Get the IDs with list-field-groups."
+msgstr "Es gibt keine Feldgruppe mit dieser ID. Die IDs bekommst du mit list-field-groups."
+
+#: screen/abilities.php
+msgid "The Trash is off on this site, so the field group would be gone for good. Delete it in the admin."
+msgstr "Der Papierkorb ist auf dieser Website aus, die Feldgruppe wäre also endgültig weg. Lösche sie im Backend."
+
+#: screen/abilities.php
+msgid "There is no field group with this ID in the Trash. Get the IDs from list-field-groups with the status trash."
+msgstr "Im Papierkorb gibt es keine Feldgruppe mit dieser ID. Die IDs stehen in list-field-groups mit dem Status trash."
+
+#: screen/check.php
+msgid "This field group no longer exists."
+msgstr "Diese Feldgruppe gibt es nicht mehr."
+
+#: screen/check.php
+msgid "This field group was changed somewhere else in the meantime, so your changes were not saved. Reload the page and make them again."
+msgstr "Diese Feldgruppe wurde inzwischen an anderer Stelle geändert, deshalb wurden deine Änderungen nicht gespeichert. Lade die Seite neu und nimm sie noch einmal vor."
+
+#: screen/check.php
+#. translators: 1: the place of a field in its group, 2: what is wrong with it
+msgid "Field %1$d: %2$s"
+msgstr "Feld %1$d: %2$s"
+
+#: screen/check.php
+msgid "Add a name."
+msgstr "Gib einen Namen ein."
+
+#: screen/check.php
+msgid "Add at least one field."
+msgstr "Füge mindestens ein Feld hinzu."
+
+#: screen/check.php
+#. translators: %d: the highest number of fields
+msgid "A field group holds up to %d fields."
+msgstr "Eine Feldgruppe fasst höchstens %d Felder."
+
+#: screen/check.php
+#. translators: %s: the field's name
+msgid "Two fields are named \"%s\". Rename one."
+msgstr "Zwei Felder heißen „%s“. Benenne eins um."
+
+#: screen/check.php
+msgid "Choose where the fields appear."
+msgstr "Wähle, wo die Felder erscheinen."
+
+#: screen/check.php
+msgid "Add a label."
+msgstr "Gib eine Bezeichnung ein."
+
+#: screen/check.php src/screen.jsx
+msgid "New field"
+msgstr "Neues Feld"
+
+#: screen/check.php
+msgid "Add a field ID."
+msgstr "Gib eine Feld-ID ein."
+
+#: screen/check.php
+#. translators: %s: the field's label
+msgid "Field ID of \"%s\": start with a letter, then only a to z, 0 to 9, _ and -."
+msgstr "Feld-ID von „%s“: erst ein Buchstabe, dann nur a bis z, 0 bis 9, _ und -."
+
+#: screen/check.php
+#. translators: %s: the field's label
+msgid "Choose a type for \"%s\"."
+msgstr "Wähle einen Typ für „%s“."
+
+#: screen/check.php
+#. translators: %s: the field's label
+msgid "\"%s\" has content that does not fit this type. Add a new field."
+msgstr "„%s“ hat Inhalte, die nicht zu diesem Typ passen. Lege ein neues Feld an."
+
+#: screen/check.php
+#. translators: 1: the field's label, 2: the highest number of choices
+msgid "\"%1$s\" holds up to %2$d choices."
+msgstr "„%1$s“ fasst höchstens %2$d Optionen."
+
+#: screen/check.php
+#. translators: %s: the field's label
+msgid "Add a choice to \"%s\"."
+msgstr "Füge „%s“ eine Option hinzu."
+
+#: screen/check.php
+#. translators: %s: the stored value of a choice
+msgid "Two choices have the value \"%s\", so change one of them."
+msgstr "Zwei Optionen haben den Wert „%s“, ändere bitte eine davon."
+
+#: screen/check.php
+#. translators: %s: the field's name
+msgid "\"%s\" already has content that visitors could then see. Turn on \"Internal\" or choose another ID."
+msgstr "„%s“ hat schon Inhalt, den Besucher dann sehen könnten. Schalte „Intern“ ein oder wähle eine andere ID."
+
+#: screen/check.php
+#. translators: %s: the field's name
+msgid "A field group in the Trash uses \"%s\". Restore it or choose another ID."
+msgstr "Eine Feldgruppe im Papierkorb nutzt „%s“. Stelle sie wieder her oder wähle eine andere ID."
+
+#: screen/check.php
+#. translators: 1: the field's name, 2: a post type such as Posts
+msgid "\"%1$s\" is already used in %2$s. Choose another ID."
+msgstr "„%1$s“ ist bei %2$s schon vergeben. Wähle eine andere ID."
+
+#: screen/code.php screen/store.php
+msgid "Field group"
+msgstr "Feldgruppe"
+
+#: screen/code.php
+msgid "Block"
+msgstr "Block"
+
+#: screen/code.php
+msgid "Extended block"
+msgstr "Erweiterter Block"
+
+#: screen/code.php screen/edit.php
+msgid "Name"
+msgstr "Name"
+
+#: screen/code.php
+msgid "Type"
+msgstr "Typ"
+
+#: screen/code.php screen/edit.php
+msgid "Used in"
+msgstr "Verwendet in"
+
+#: screen/code.php
+msgid "Source"
+msgstr "Quelle"
+
+#: screen/code.php screen/store.php
+msgid "Tools"
+msgstr "Werkzeuge"
+
+#: screen/code.php screen/edit.php
+msgid "Registered"
+msgstr "Registriert"
+
+#: screen/code.php
+msgid "Your theme and plugins have not registered any fields."
+msgstr "Dein Theme und deine Plugins haben keine Felder registriert."
+
+#: screen/code.php
+msgid "These fields come from the code of your theme or plugins, so you can view them here but not change them."
+msgstr "Diese Felder stammen aus dem Code deines Themes oder deiner Plugins. Du kannst sie dir hier ansehen, aber nicht ändern."
+
+#: screen/code.php
+msgid "Show more details"
+msgstr "Weitere Details anzeigen"
+
+#: screen/code.php
+msgid "Theme or plugin"
+msgstr "Theme oder Plugin"
+
+#: screen/edit.php
+#. translators: %s: the name of the field group that is copied
+msgid "%s (Copy)"
+msgstr "%s (Kopie)"
+
+#: screen/edit.php
+msgid "Your theme shows this field."
+msgstr "Dieses Feld zeigt dein Theme an."
+
+#: screen/edit.php
+msgid "Cannot be changed after saving."
+msgstr "Nach dem Speichern nicht änderbar."
+
+#: screen/edit.php
+msgid "Locked, as it already has content."
+msgstr "Gesperrt, weil schon Inhalte da sind."
+
+#: screen/edit.php
+msgid "Only text types fit the existing content."
+msgstr "Zu den Inhalten passen nur Texttypen."
+
+#: screen/edit.php
+#. translators: %s: the name of a post type
+msgid "%s (not available)"
+msgstr "%s (nicht verfügbar)"
+
+#: screen/edit.php
+msgid "Post types"
+msgstr "Inhaltstypen"
+
+#: screen/edit.php
+msgid "Position"
+msgstr "Position"
+
+#: screen/edit.php
+msgid "Sidebar"
+msgstr "Seitenleiste"
+
+#: screen/edit.php
+msgid "Meta box"
+msgstr "Metabox"
+
+#: screen/edit.php
+msgid "Active"
+msgstr "Aktiv"
+
+#: screen/edit.php
+msgid "Shows these fields in the editor."
+msgstr "Zeigt diese Felder im Editor."
+
+#: screen/edit.php
+msgid "Field type"
+msgstr "Feldtyp"
+
+#: screen/edit.php
+msgid "Label"
+msgstr "Bezeichnung"
+
+#: screen/edit.php
+msgid "Field ID"
+msgstr "Feld-ID"
+
+#: screen/edit.php
+msgid "Help text"
+msgstr "Hilfetext"
+
+#: screen/edit.php
+msgid "Choices"
+msgstr "Optionen"
+
+#: screen/edit.php
+msgid "One choice per line, such as \"red : Red\". Later, change only the text after the colon."
+msgstr "Eine Option je Zeile, zum Beispiel „rot : Rot“. Ändere später nur den Text nach dem Doppelpunkt."
+
+#: screen/edit.php
+msgid "Required field"
+msgstr "Pflichtfeld"
+
+#: screen/edit.php
+msgid "Internal"
+msgstr "Intern"
+
+#: screen/edit.php
+msgid "Keeps the value private. Otherwise anyone can read it once the post is published."
+msgstr "Hält den Wert privat. Sonst kann ihn jeder lesen, sobald der Beitrag veröffentlicht ist."
+
+#: screen/edit.php
+#. translators: %s: the labels of the fields
+msgid "Not shown, the plugin with the field type is off: %s."
+msgstr "Nicht angezeigt, das Plugin mit dem Feldtyp ist aus: %s."
+
+#: screen/edit.php
+#. translators: %s: the labels of the fields
+msgid "Not shown, name already used: %s."
+msgstr "Nicht angezeigt, Name schon vergeben: %s."
+
+#: screen/edit.php src/screen.jsx
+msgid "Inactive"
+msgstr "Inaktiv"
+
+#: screen/edit.php src/screen.jsx
+msgid "Duplicate"
+msgstr "Duplizieren"
+
+#: screen/number.php
+msgid "Number fields"
+msgstr "Zahlenfelder"
+
+#: screen/store.php
+msgid "Field groups"
+msgstr "Feldgruppen"
+
+#: screen/store.php
+msgid "All groups"
+msgstr "Alle Gruppen"
+
+#: screen/store.php
+msgid "Add group"
+msgstr "Gruppe hinzufügen"
+
+#: screen/store.php
+msgid "New field group"
+msgstr "Neue Feldgruppe"
+
+#: screen/store.php
+msgid "Edit field group"
+msgstr "Feldgruppe bearbeiten"
+
+#: screen/store.php
+msgid "Search field groups"
+msgstr "Feldgruppen suchen"
+
+#: screen/store.php
+msgid "No field groups yet."
+msgstr "Noch keine Feldgruppen."
+
+#: screen/store.php
+msgid "No field groups in the Trash."
+msgstr "Keine Feldgruppen im Papierkorb."
+
+#: screen/store.php
+#. translators: %s: the name of a field group
+msgid "Edit field group: %s"
+msgstr "Feldgruppe bearbeiten: %s"
+
+#: screen/types.php
+msgid "Text"
+msgstr "Text"
+
+#: screen/types.php
+msgid "Text area"
+msgstr "Mehrzeiliger Text"
+
+#: screen/types.php
+msgid "Rich text"
+msgstr "Formatierter Text"
+
+#: screen/types.php
+msgid "Number"
+msgstr "Zahl"
+
+#: screen/types.php
+msgid "Email"
+msgstr "E-Mail"
+
+#: screen/types.php
+msgid "Phone"
+msgstr "Telefon"
+
+#: screen/types.php
+msgid "Choice"
+msgstr "Auswahl"
+
+#: screen/types.php
+msgid "Dropdown"
+msgstr "Auswahl"
+
+#: screen/types.php
+msgid "Radio buttons"
+msgstr "Optionsfelder"
+
+#: screen/types.php
+msgid "Button group"
+msgstr "Button-Gruppe"
+
+#: screen/types.php
+msgid "Checkboxes"
+msgstr "Kontrollkästchen"
+
+#: screen/types.php
+msgid "Yes/No"
+msgstr "Ja/Nein"
+
+#: screen/types.php
+msgid "Media and links"
+msgstr "Medien und Links"
+
+#: screen/types.php
+msgid "Image"
+msgstr "Bild"
+
+#: screen/types.php
+msgid "File"
+msgstr "Datei"
+
+#: screen/types.php
+msgid "Embed"
+msgstr "Einbettung"
+
+#: screen/types.php
+msgid "Link"
+msgstr "Link"
+
+#: screen/types.php
+msgid "URL"
+msgstr "URL"
+
+#: screen/types.php
+msgid "Date and color"
+msgstr "Datum und Farbe"
+
+#: screen/types.php
+msgid "Date"
+msgstr "Datum"
+
+#: screen/types.php
+msgid "Date and time"
+msgstr "Datum und Uhrzeit"
+
+#: screen/types.php
+msgid "Time"
+msgstr "Uhrzeit"
+
+#: screen/types.php
+msgid "Color"
+msgstr "Farbe"
+
+#: screen/types.php
+msgid "More"
+msgstr "Weitere"
+
+#: src/screen.jsx
+msgid "Copied."
+msgstr "Kopiert."
+
+#: src/screen.jsx
+#. translators: %s: the field's ID
+msgid "Copy \"%s\""
+msgstr "„%s“ kopieren"
+
+#: src/screen.jsx
+msgid "To show it, connect \"content\" in a paragraph."
+msgstr "Zum Anzeigen im Absatz „content“ verbinden."
+
+#: src/screen.jsx
+msgid "Something is missing or not right"
+msgstr "Etwas fehlt oder stimmt nicht"
+
+#: src/screen.jsx
+msgid "Hidden"
+msgstr "Ausgeblendet"
+
+#: src/screen.jsx
+#. translators: %s: the field's label
+msgid "Remove \"%s\""
+msgstr "„%s“ entfernen"
+
+#: src/screen.jsx
+#. translators: %s: the field's label
+msgid "Options for \"%s\""
+msgstr "Optionen für „%s“"
+
+#: src/screen.jsx
+msgid "Move up"
+msgstr "Nach oben"
+
+#: src/screen.jsx
+msgid "Move down"
+msgstr "Nach unten"
+
+#: src/screen.jsx
+msgid "Add before"
+msgstr "Davor einfügen"
+
+#: src/screen.jsx
+msgid "Add after"
+msgstr "Danach einfügen"
+
+#: src/screen.jsx
+msgid "Show in the editor"
+msgstr "Im Editor anzeigen"
+
+#: src/screen.jsx
+msgid "Hide in the editor"
+msgstr "Im Editor ausblenden"
+
+#: src/screen.jsx
+msgid "Add field"
+msgstr "Feld hinzufügen"
+
+#: src/screen.jsx
+msgid "Field group saved."
+msgstr "Feldgruppe gespeichert."
+
+#: src/screen.jsx
+msgid "The field group was not saved. Check your connection and try again."
+msgstr "Die Feldgruppe wurde nicht gespeichert. Prüfe deine Verbindung und versuche es noch einmal."
+
+#: src/screen.jsx
+#. translators: 1: the field's label, 2: its new place, 3: the number of fields
+msgid "%1$s moved to position %2$d of %3$d."
+msgstr "%1$s auf Position %2$d von %3$d verschoben."
+
+#: src/screen.jsx
+#. translators: %s: the field's label
+msgid "%s added."
+msgstr "%s hinzugefügt."
+
+#: src/screen.jsx
+#. translators: %s: the field's label
+msgid "%s removed."
+msgstr "%s entfernt."
+
+#: src/screen.jsx
+#. translators: %d: the number of fields
+msgid "%d field removed."
+msgid_plural "%d fields removed."
+msgstr[0] "%d Feld entfernt."
+msgstr[1] "%d Felder entfernt."
+
+#: src/screen.jsx
+#. translators: %d: the number of fields
+msgid "%d field duplicated."
+msgid_plural "%d fields duplicated."
+msgstr[0] "%d Feld dupliziert."
+msgstr[1] "%d Felder dupliziert."
+
+#: src/screen.jsx
+msgid "Shown in the editor."
+msgstr "Wird im Editor angezeigt."
+
+#: src/screen.jsx
+msgid "Hidden in the editor, but the site keeps showing the content."
+msgstr "Im Editor ausgeblendet, auf der Website bleibt der Inhalt aber sichtbar."
+
+#: src/screen.jsx
+msgid "All field groups"
+msgstr "Alle Feldgruppen"
+
+#: src/screen.jsx
+msgid "Save"
+msgstr "Speichern"
+
+#: src/screen.jsx
+#. translators: %s: the field's label
+msgid "Remove \"%s\"?"
+msgstr "„%s“ entfernen?"
+
+#: src/screen.jsx
+#. translators: %d: the number of fields
+msgid "Remove %d field?"
+msgid_plural "Remove %d fields?"
+msgstr[0] "%d Feld entfernen?"
+msgstr[1] "%d Felder entfernen?"
+
+#: src/screen.jsx
+msgid "After saving, what you remove is gone from the editor and from blocks. Content already entered stays stored."
+msgstr "Nach dem Speichern verschwindet das Entfernte aus dem Editor und den Blöcken. Bereits eingetragene Inhalte bleiben gespeichert."
+
+#: src/screen.jsx
+msgid "Not saved yet."
+msgstr "Noch nicht gespeichert."
+
+#: src/screen.jsx
+msgid "The field group was not saved, because something is missing or not right."
+msgstr "Die Feldgruppe wurde nicht gespeichert, weil etwas fehlt oder nicht stimmt."
+
+#: src/screen.jsx
+msgid "Name of the field group"
+msgstr "Name der Feldgruppe"
+
+#: src/screen.jsx
+msgid "Add title"
+msgstr "Titel hinzufügen"
+
+#: src/screen.jsx
+msgid "Exit"
+msgstr "Beenden"
+
+#: src/screen.jsx
+msgid "Select all"
+msgstr "Alle auswählen"
+
+#: src/screen.jsx
+#. translators: %d: the number of selected fields
+msgid "%d selected"
+msgstr "%d ausgewählt"
+
+#: src/screen.jsx
+msgid "Move to Trash"
+msgstr "In den Papierkorb"
+
+#: src/type-picker.jsx
+msgid "No field types found."
+msgstr "Keine Feldtypen gefunden."
+
+#: src/type-picker.jsx
+msgid "Search field types"
+msgstr "Feldtypen durchsuchen"
+
+#: src/type-picker.jsx
+msgid "Field types"
+msgstr "Feldtypen"
+
+#: src/type-picker.jsx
+msgid "Categories"
+msgstr "Kategorien"
+
+#: src/type-picker.jsx
+msgid "All"
+msgstr "Alle"
+
+#: src/type-picker.jsx
+msgid "Browse all"
+msgstr "Alle durchsuchen"
+
+#: fields/abilities/pages.php
+msgid "The values of the block, by attribute key. core/paragraph: content. core/heading: content, level. core/list: items, ordered. core/image: id or url, alt, size. core/button: text, url. A picture field takes an ID or a public URL. core/group, core/columns, core/column and blocks with the support also take align, layout, spacing, backgroundColor, textColor and gradient, as preset slugs."
+msgstr "Die Werte des Blocks, nach Attributschlüssel. core/paragraph: content. core/heading: content, level. core/list: items, ordered. core/image: id oder url, alt, size. core/button: text, url. Ein Bildfeld nimmt eine ID oder eine öffentliche URL. core/group, core/columns, core/column und Blöcke mit dem passenden Support nehmen auch align, layout, spacing, backgroundColor, textColor und gradient, als Preset-Slugs."
+
+#: fields/abilities/pages.php
+msgid "Creates a page, or a post of another type, with its fields and a list of blocks, and no block markup to write. It can set the featured image, terms, excerpt, date, order and template too. With replace and version it builds an existing page anew under its ID; the old one stays a revision, which holds title, blocks and excerpt, but not fields, terms or the featured image. Every value is checked first; when one is wrong nothing is saved and the reply names its path, the reason and what is allowed. A new page is a draft unless you ask for more and may publish. Send dry_run first for a large page."
+msgstr "Legt eine Seite oder einen Beitrag eines anderen Typs mit seinen Feldern und einer Liste von Blöcken an, ohne dass Block-Markup zu schreiben ist. Auch Beitragsbild, Begriffe, Auszug, Datum, Reihenfolge und Vorlage lassen sich setzen. Mit replace und version wird eine vorhandene Seite unter ihrer ID neu aufgebaut; die alte bleibt als Revision, die Titel, Blöcke und Auszug enthält, aber keine Felder, keine Begriffe und kein Beitragsbild. Jeder Wert wird zuerst geprüft; ist einer falsch, wird nichts gespeichert und die Antwort nennt Pfad, Grund und das Erlaubte. Eine neue Seite ist ein Entwurf, es sei denn, du verlangst mehr und darfst veröffentlichen. Sende bei einer großen Seite zuerst dry_run."
+
+#: fields/abilities/pages.php
+msgid "Left out: draft for a new page; a replaced page keeps its status. private and publish need the right to publish."
+msgstr "Ohne Angabe: draft bei einer neuen Seite; eine ersetzte Seite behält ihren Status. private und publish brauchen das Recht zu veröffentlichen."
+
+#: fields/abilities/abilities.php
+#. translators: %s: see the source
+msgid "Not saved, because another value in this call was refused: %s."
+msgstr "Nicht gespeichert, weil ein anderer Wert in diesem Aufruf abgelehnt wurde: %s."
+
+#: fields/abilities/abilities.php
+msgid "Only these blocks, by name, such as acme/card. Leave it out for all."
+msgstr "Nur diese Blöcke, nach Namen, etwa acme/card. Ohne Angabe kommen alle."
+
+#: fields/abilities/pages.php
+msgid "This block cannot be aligned like that."
+msgstr "So lässt sich dieser Block nicht ausrichten."
+
+#: fields/date/date.php
+#. translators: %s: see the source
+msgid "%s needs a date as YYYY-MM-DD, such as 2027-03-01. Correct it and save again."
+msgstr "%s braucht ein Datum als JJJJ-MM-TT, etwa 2027-03-01. Korrigiere es und speichere erneut."
+
+#: fields/time/time.php
+#. translators: %s: see the source
+msgid "%s needs a date and time as YYYY-MM-DD HH:MM:SS, such as 2027-03-01 09:30:00. Correct it and save again."
+msgstr "%s braucht Datum und Uhrzeit als JJJJ-MM-TT HH:MM:SS, etwa 2027-03-01 09:30:00. Korrigiere es und speichere erneut."
+
+#: fields/time/time.php
+#. translators: %s: see the source
+msgid "%s needs a time as HH:MM:SS, such as 09:30:00. Correct it and save again."
+msgstr "%s braucht eine Uhrzeit als HH:MM:SS, etwa 09:30:00. Korrigiere sie und speichere erneut."
+
+#: fields/abilities/abilities.php
+msgid "Whose terms you may set with build-page."
+msgstr "Deren Begriffe du mit build-page setzen darfst."
+
+#: fields/abilities/pages.php
+msgid "The term IDs set, under the same names as sent."
+msgstr "Die gesetzten Begriffs-IDs, je Taxonomie."
+
+#: fields/abilities/post-data.php
+msgid "The ID of a picture in the library. Needs the right to upload, and a post type with a featured image."
+msgstr "Die ID eines Bildes in der Mediathek. Braucht das Recht zum Hochladen und einen Beitragstyp mit Beitragsbild."
+
+#: fields/abilities/post-data.php
+msgid "Under each name in post_types[].taxonomies of describe-site, a list of term names or IDs. A missing name is created when you may create terms."
+msgstr "Je Taxonomie, wie describe-site sie nennt, eine Liste von Begriffsnamen oder IDs. Ein fehlender Name wird angelegt, wenn du Begriffe anlegen darfst."
+
+#: fields/abilities/post-data.php
+msgid "The publish date on the clock of the site, as YYYY-MM-DD HH:MM:SS. Needs the right to publish; a later date schedules the post."
+msgstr "Das Veröffentlichungsdatum nach der Uhr der Website als JJJJ-MM-TT HH:MM:SS. Braucht das Recht zu veröffentlichen; ein späteres Datum plant den Beitrag."
+
+#: fields/abilities/post-data.php
+msgid "A template of the theme for this post type, as describe-site names them."
+msgstr "Eine Vorlage des Themes für diesen Beitragstyp, wie describe-site sie nennt."
+
+#: fields/abilities/post-data.php
+msgid "Several terms have this name. Send the ID."
+msgstr "Mehrere Begriffe haben diesen Namen. Sende die ID."
+
+#: fields/abilities/post-data.php
+msgid "You may not assign this term."
+msgstr "Du darfst diesen Begriff nicht zuweisen."
+
+#: fields/abilities/post-data.php
+msgid "There is no such term. Send a name or the ID of a term of this kind."
+msgstr "Diesen Begriff gibt es nicht. Sende einen Namen oder die ID eines Begriffs dieser Taxonomie."
+
+#: fields/abilities/post-data.php
+msgid "There is no term with this name, and you may not create one. Use one that exists."
+msgstr "Einen Begriff mit diesem Namen gibt es nicht, und du darfst keinen anlegen. Verwende einen vorhandenen."
+
+#: fields/abilities/post-data.php
+msgid "This post type has no such setting."
+msgstr "Dieser Beitragstyp hat diese Einstellung nicht."
+
+#: fields/abilities/post-data.php
+msgid "This ID is not a picture in the library that you may use."
+msgstr "Zu dieser ID gibt es kein Bild in der Mediathek, das du verwenden darfst."
+
+#: fields/abilities/post-data.php
+msgid "You may not set the date. It needs the right to publish."
+msgstr "Du darfst das Datum nicht setzen. Dafür braucht es das Recht zu veröffentlichen."
+
+#: fields/abilities/post-data.php
+msgid "Send the date as YYYY-MM-DD HH:MM:SS, such as 2027-03-01 09:30:00."
+msgstr "Sende das Datum als JJJJ-MM-TT HH:MM:SS, etwa 2027-03-01 09:30:00."
+
+#: fields/abilities/post-data.php
+msgid "The theme has no such template for this post type."
+msgstr "Das Theme hat keine solche Vorlage für diesen Beitragstyp."
+
+#: fields/abilities/post-data.php
+msgid "Send a list of at most 50 terms under a name this post type has and you may assign."
+msgstr "Sende eine Liste von höchstens 50 Begriffen einer Taxonomie dieses Beitragstyps, die du zuweisen darfst."
+
+#: fields/abilities/design.php
+msgid "This setting is off for this block on this site."
+msgstr "Diese Einstellung ist für diesen Block auf dieser Website ausgeschaltet."
+
+#: fields/abilities/design.php
+msgid "Send a layout with a type, and only orientation, justifyContent and flexWrap beside it; widths come from the theme."
+msgstr "Sende ein Layout mit type und daneben nur orientation, justifyContent und flexWrap; die Breiten kommen vom Theme."
+
+#: fields/abilities/design.php
+msgid "Send padding, margin or blockGap with spacing sizes of the theme, as describe-site names them."
+msgstr "Sende padding, margin oder blockGap mit Abstandsgrößen des Themes, wie describe-site sie nennt."
+
+#: fields/abilities/design.php
+msgid "Send a preset of the theme by its slug, as describe-site names them."
+msgstr "Sende eine Vorgabe des Themes mit ihrem Slug, wie describe-site sie nennt."
+
+#: fields/abilities/pages.php
+msgid "Send a background color or a gradient, not both."
+msgstr "Sende eine Hintergrundfarbe oder einen Verlauf, nicht beides."
+
+#: fields/abilities/pages.php
+msgid "This block has no such style."
+msgstr "Diesen Stil hat der Block nicht."
+
+#: fields/abilities/pages.php
+msgid "A registered block style, as describe-site names them."
+msgstr "Ein registrierter Block-Stil, wie describe-site sie nennt."
+
+#: fields/abilities/abilities.php
+msgid "Send it to build-page with replace."
+msgstr "Sende sie mit replace an build-page."
+
+#: fields/abilities/pages.php
+msgid "The ID of an existing page to build anew: its blocks are replaced, ID and address stay. The old version stays a revision with title, blocks and excerpt, but not fields, terms or the featured image: read those first if you send new ones. Needs version, except in a dry run. Refused while someone else has the page open in the editor; your own open editor is not noticed."
+msgstr "Die ID einer vorhandenen Seite, die neu aufgebaut wird: ihre Blöcke werden ersetzt, ID und Adresse bleiben. Die alte Fassung bleibt als Revision mit Titel, Blöcken und Auszug, aber ohne Felder, Begriffe und Beitragsbild: Lies diese zuerst, wenn du neue sendest. Braucht version, außer im Probelauf. Wird abgelehnt, solange jemand anderes die Seite im Editor geöffnet hat; dein eigener offener Editor wird nicht bemerkt."
+
+#: fields/abilities/pages.php
+msgid "With replace: the version of the page as you read it."
+msgstr "Mit replace: die Version der Seite, wie du sie gelesen hast."
+
+#: fields/abilities/pages.php
+msgid "Send it with replace to build this page anew."
+msgstr "Sende sie mit replace, um diese Seite neu aufzubauen."
+
+#: fields/abilities/pages.php
+msgid "With replace: the blocks that go, by name."
+msgstr "Mit replace: die Blöcke, die wegfallen, nach Namen."
+
+#: fields/abilities/pages.php
+msgid "This ID is not a published synced pattern that you may read."
+msgstr "Zu dieser ID gibt es kein veröffentlichtes synchronisiertes Muster, das du lesen darfst."
+
+#: fields/abilities/rebuild.php
+msgid "Send the post_type of the page you replace. One in the trash cannot be replaced."
+msgstr "Sende den post_type der Seite, die du ersetzt. Eine Seite im Papierkorb lässt sich nicht ersetzen."
+
+#: fields/abilities/rebuild.php
+msgid "A replaced page keeps its address: leave slug and parent out."
+msgstr "Eine ersetzte Seite behält ihre Adresse: lass slug und parent weg."
+
+#: fields/abilities/rebuild.php
+msgid "Send the blocks the page has afterwards; replace takes all old ones away."
+msgstr "Sende die Blöcke, die die Seite danach haben soll; replace nimmt alle alten weg."
+
+#: fields/abilities/rebuild.php
+msgid "This page keeps too few revisions, so the old one would be lost. Change single blocks instead."
+msgstr "Diese Seite behält zu wenige Revisionen, die alte ginge also verloren. Ändere stattdessen einzelne Blöcke."
+
+#: fields/abilities/rebuild.php
+msgid "Send the version of the page as you read it, from preview-page or a dry run. It differs when the page was changed since."
+msgstr "Sende die Version der Seite, wie du sie gelesen hast, aus preview-page oder einem Probelauf. Sie weicht ab, wenn die Seite seither geändert wurde."
+
+#: fields/abilities/rebuild.php
+#. translators: %s: see the source
+msgid "The save failed, and this could not be taken back: %s. Check the page before you send the call again."
+msgstr "Das Speichern ist fehlgeschlagen, und das ließ sich nicht rückgängig machen: %s. Prüfe die Seite, bevor du den Aufruf wiederholst."
+
+#: fields/abilities/pages.php
+#. translators: %s: see the source
+msgid "Code of a plugin or the theme stopped this call with an error (%s). Have it fixed before you send the call again."
+msgstr "Code eines Plugins oder des Themes hat diesen Aufruf mit einem Fehler abgebrochen (%s). Lass ihn beheben, bevor du den Aufruf wiederholst."
+
+#: fields/abilities/pages.php
+msgid "Nothing was saved: someone changed, opened or deleted this post while the call ran. Read the post again before you repeat the call."
+msgstr "Es wurde nichts gespeichert: Jemand hat diesen Beitrag geändert, geöffnet oder gelöscht, während der Aufruf lief. Lies den Beitrag neu, bevor du den Aufruf wiederholst."

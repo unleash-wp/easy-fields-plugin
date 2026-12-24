@@ -1,0 +1,10 @@
+// The screen of a field group: settings, core's elements, then one file per part.
+@use "screen/core";
+@use "screen/bar";
+@use "screen/sidebar";
+@use "screen/position";
+@use "screen/type";
+@use "screen/picker";
+@use "screen/row";
+@use "screen/screen";
+@use "screen/form";

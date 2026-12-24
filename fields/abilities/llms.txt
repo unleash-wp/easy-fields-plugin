@@ -1,0 +1,81 @@
+# Easy Fields for assistants
+
+Easy Fields gives blocks and posts field types.
+Abilities are `easy-fields/<name>`. Call in this order.
+
+## 1. Learn the site
+
+- `describe-site`: the theme (`theme.path`: its folder from the WordPress root), post types with taxonomies and templates, field groups, options pages, menu locations, colours, gradients, image and spacing sizes, block styles.
+- `list-field-types`: every field type; `detail: "full"` adds stored types and options.
+- `get-field-schema`: one type in full, with an example.
+- `list-blocks`: blocks with fields, groups, options pages; `names` picks.
+
+## 2. Build a block
+
+A block is `blocks/<slug>/block.php` (block args with `easy_fields`) and `render.php` (prints with `$attributes`,
+`$content`, `$block`). A field is `"<name>": { "type": "<type>", "label": "<label>" }` plus `default`, `help`,
+`required` and its type's options.
+
+- `validate-definition`: send `block` or `fields`; fix each problem until `valid` is true; `warnings` name, say, a default the type refuses.
+- `scaffold-block`: name, title and fields (with `required` and type options such as `choices`) give block.php, render.php, style.css. A name without a namespace gets the theme's name. `scaffold-fields`, `scaffold-options-page`, `scaffold-field-type` make post fields, an options page, a field type plugin.
+- The plugin writes no file. Save each file at its `target`: blocks in `<theme.path>/blocks/<name>/`, post fields in `<theme.path>/fields/<post-type>/<field>/`. Only then the block or field exists; without such files or a PHP registration, there is no field group. Then call `render-preview` or `update-field-values`.
+- In `render.php` read a value with `easy_fields_get( '<field>', $block )` and escape it when printing, or pass `array( 'html' => true )`. A post field: `easy_fields_get( '<field>', get_the_ID() )`.
+- `render-preview`: the block's HTML with your values; fields you do not send show sample values.
+
+## 3. Fill values
+
+- `list-fields`: the field groups you may edit.
+- `get-field-values`, `update-field-values`: one post. Only sent keys change; `null` clears. The reply says what was saved, and why not.
+- `get-options-values`, `update-options-values`: one options page by slug.
+- Every writing ability takes `"dry_run": true`: same check, nothing stored; `rejected` names what would not be saved.
+- A value's form is `stored` in `list-field-types` with `"fields": [ "recipe" ]`: an image or file is an attachment ID, a link a URL, with `with_title` an object `url`, `title`, `opensInNewTab`. If a type here holds rows, it takes a list of objects, one per row, keyed by the names of its inner fields.
+
+## 4. Whole pages
+
+- `build-page` makes a page or post from fields and `blocks`, each `{ "name", "values", "inner" }`; no markup to write. Block key `style` (a registered style), values `align`, `layout`, `spacing`, colors: presets only. Also `featured_image`, `terms`, `excerpt`, `date`, `menu_order`, `template`. One wrong value stores nothing; the reply gives path, reason and what is allowed.
+- To build a page anew under its ID: `replace` with the ID and `version`, from `preview-page` or a `dry_run`.
+- `set-block-values` changes one block by `block` and `position` (1 is the first).
+- `import-media` returns a picture's ID; picture fields and image blocks also take a public URL. `set-menu` sets a menu with sub items; block themes get a navigation (send no `location`); another menu changes only with `replace`.
+
+## 5. Check the result
+
+- `preview-page`: headings, links, buttons and images.
+- `check-content`: stored values against today's fields (empty required, missing alt, gone files, unregistered blocks). Page with `after` until `next` is 0.
+- `check-theme`: block folders without `render.php`, unloaded stylesheets, px instead of rem, colours written out where `theme.json` has a token.
+- `find-usage`: posts that hold a block or a field value.
+
+## Rules
+
+- Use only names the site gave you.
+- A wrong input comes back with the expected input and a valid example: change that.
+- Sizes in rem, colours as `var(--wp--preset--color--<slug>)`.
+- You see and change what your WordPress user may.
+
+## One call each
+
+```
+easy-fields/describe-site         {}
+easy-fields/list-field-types      { "detail": "names" }
+easy-fields/get-field-schema      { "type": "image" }
+easy-fields/list-blocks           {}
+easy-fields/validate-definition   { "fields": { "subtitle": { "type": "string" } } }
+easy-fields/scaffold-block        { "name": "card", "title": "Card", "fields": [ { "name": "title", "type": "string" } ] }
+easy-fields/scaffold-fields       { "post_type": "page", "fields": [ { "name": "subtitle", "type": "string" } ] }
+easy-fields/scaffold-options-page { "menu_slug": "site-settings", "page_title": "Settings", "fields": [ { "name": "a", "type": "string" } ] }
+easy-fields/scaffold-field-type   { "name": "acme/stars", "data_type": "integer" }
+easy-fields/render-preview        { "block": "acme/card", "values": { "title": "Hello" } }
+easy-fields/list-fields           { "post_type": "page" }
+easy-fields/get-field-values      { "post_id": 12 }
+easy-fields/update-field-values   { "post_id": 12, "values": { "subtitle": "Hello" } }
+easy-fields/get-options-values    { "page": "site-settings" }
+easy-fields/update-options-values { "page": "site-settings", "values": { "phone": "1234" } }
+easy-fields/build-page            { "title": "About", "blocks": [ { "name": "core/group", "inner": [ { "name": "core/heading", "values": { "content": "Hello" } } ] } ] }
+easy-fields/set-block-values      { "post_id": 12, "block": "acme/card", "position": 1, "values": { "title": "Hello" } }
+easy-fields/import-media          { "url": "https://example.org/a.jpg" }
+easy-fields/set-menu              { "name": "Main", "items": [ { "title": "Home", "url": "/" } ] }
+easy-fields/preview-page          { "post_id": 12 }
+easy-fields/check-content         { "limit": 50 }
+easy-fields/check-theme           {}
+easy-fields/find-usage            { "block": "acme/card" }
+easy-fields/get-guide             {}
+```

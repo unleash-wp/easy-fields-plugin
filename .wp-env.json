@@ -1,0 +1,7 @@
+{
+  "phpVersion": "8.3",
+  "testsEnvironment": false,
+  "plugins": [
+    "."
+  ]
+}

@@ -1,0 +1,213 @@
+@use "patterns" as *;
+@use "settings" as *;
+
+.easy-fields-row {
+	$row: &;
+
+	position: relative;
+
+	& + & {
+		border-block-start: 1px solid $line;
+	}
+
+	&:is(.is-drop-before, .is-drop-after)::before {
+		@include marker(0.25rem);
+
+		inset-block-start: 0;
+		z-index: 2;
+		pointer-events: none;
+	}
+
+	&.is-drop-after::before {
+		inset-block: auto 0;
+	}
+
+	&__head {
+		@include stack(0.5rem);
+
+		position: relative;
+		grid-template-columns: 1.5rem minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1fr) repeat(3, auto);
+		align-items: center;
+		min-height: 3rem;
+		padding-inline: 0.5rem 1rem;
+
+		@include tablet {
+			grid-template-columns: 1.5rem minmax(0, 1fr) auto auto auto;
+			padding-block: 0.25rem;
+		}
+
+		&[draggable="true"] #{$row}__handle {
+			@include above-cover;
+
+			cursor: move;
+		}
+
+		// Selecting: what works on one field alone steps back.
+		&:has(#{$row}__check) :is(.components-button, #{$row}__chevron) {
+			visibility: hidden;
+		}
+
+		.components-button.has-icon {
+			@include above-cover;
+		}
+	}
+
+	&__handle {
+		display: inline-flex;
+		color: $text-muted;
+	}
+
+	// The whole head ticks the box.
+	&__check {
+		grid-column: 1 / 3;
+		min-width: 0;
+		padding-inline-start: 0.5rem;
+
+		label::after {
+			@include cover;
+		}
+
+		.components-checkbox-control__input-container {
+			@include above-cover;
+		}
+	}
+
+	&__toggle.components-button {
+		justify-content: flex-start;
+		position: static;
+		min-width: 0;
+		padding-inline: 0.25rem;
+
+		// The whole head opens the row; the other buttons lie above it.
+		&::after {
+			@include cover;
+
+			cursor: pointer;
+		}
+
+		// So the focus shows round the whole head, and only for the keyboard.
+		#{$row}__head &:focus {
+			box-shadow: none;
+			outline: none;
+		}
+
+		&:focus-visible::after {
+			box-shadow: inset 0 0 0 0.125rem $accent;
+			// Seen in high contrast mode, which drops shadows.
+			outline: 0.125rem solid transparent;
+			outline-offset: -0.125rem;
+		}
+	}
+
+	&__label,
+	&__type,
+	&__id code {
+		@include truncate;
+	}
+
+	&__type {
+		@include line-up(0.5rem);
+
+		color: $text-quiet;
+
+		@include tablet {
+			display: none;
+		}
+	}
+
+	&__id {
+		@include line-up(0.25rem);
+
+		min-width: 0;
+
+		@include tablet {
+			order: 1;
+			grid-column: 2 / -1;
+			padding-inline-start: 0.25rem;
+
+			&:empty {
+				display: none;
+			}
+		}
+	}
+
+	&__chevron {
+		display: inline-flex;
+		cursor: pointer;
+		transition: transform 200ms ease-out;
+
+		@media (prefers-reduced-motion: reduce) {
+			transition: none;
+		}
+	}
+
+	// The plus on the line between two rows, as Gutenberg's inserter between blocks. Only the middle takes the mouse, so
+	// the rest of both heads still opens its row.
+	&__between {
+		position: absolute;
+		inset-inline: 0;
+		inset-block-start: -0.75rem;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 1.5rem;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 150ms ease-out 100ms;
+
+		&::before {
+			@include marker(0.125rem);
+		}
+
+		.components-button {
+			position: relative;
+			pointer-events: auto;
+		}
+
+		&:hover {
+			opacity: 1;
+		}
+
+		// A finger would add a field without having seen the plus.
+		@media (hover: none) {
+			display: none;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			transition: none;
+		}
+
+		// While a row is dragged, the rows need every event.
+		.is-dragging-components-draggable & {
+			display: none;
+		}
+	}
+
+	&.is-open {
+		> #{$row}__head {
+			background: $surface-open;
+		}
+
+		#{$row}__chevron {
+			transform: rotate(180deg);
+		}
+	}
+
+	&.is-picked > #{$row}__head {
+		background: $accent-soft;
+	}
+
+	&.is-off :is(#{$row}__label, code) {
+		color: $text-quiet;
+		font-weight: 400;
+	}
+
+	&.has-problem :is(#{$row}__label, #{$row}__warning) {
+		color: $error;
+	}
+
+	.easy-fields-badge {
+		margin-inline-start: 0.5rem;
+	}
+}

@@ -1,0 +1,101 @@
+// As core's block inserter.
+@use "patterns" as *;
+@use "settings" as *;
+
+.easy-fields-picker {
+	width: 20rem;
+	padding: 0.5rem;
+
+	&__list {
+		@include stack(0.25rem);
+
+		padding-block: 1rem;
+	}
+
+	&__row {
+		@include stack(0.25rem);
+	}
+
+	&__type.components-button {
+		flex-direction: column;
+		justify-content: center;
+		gap: 0.5rem;
+		height: 5.5rem;
+		padding: 0.5rem;
+		white-space: normal;
+		text-align: center;
+
+		&[aria-selected="true"]:not(:focus) {
+			@include chosen;
+		}
+
+		&:hover,
+		&[aria-selected="true"] {
+			background: $accent-soft;
+			color: $accent;
+		}
+	}
+
+	&__title {
+		padding-block: 1rem 0.5rem;
+		color: $text-muted;
+		font-weight: 500;
+	}
+
+	// The window: the search and the categories stay in place, the types scroll.
+	&__all-types {
+		@include stack(2rem);
+
+		grid-template-columns: 14rem minmax(0, 1fr);
+		align-items: start;
+		min-height: 24rem;
+
+		@include tablet {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0.5rem;
+		}
+	}
+
+	&__side {
+		@include stack(1rem);
+
+		position: sticky;
+		inset-block-start: 0;
+		z-index: 1;
+		padding-block: 0.25rem;
+		background: $surface;
+	}
+
+	&__categories {
+		@include stack(0.25rem);
+
+		@include tablet {
+			display: flex;
+			overflow-x: auto;
+
+			.components-button {
+				flex: none;
+			}
+		}
+	}
+
+	&__results {
+
+		> .easy-fields-picker__list {
+			padding-block-start: 0;
+		}
+
+		[role="group"]:first-child > .easy-fields-picker__title {
+			padding-block-start: 0.75rem;
+		}
+	}
+
+	&__none {
+		text-align: center;
+	}
+
+	&__all.components-button {
+		justify-content: center;
+		width: 100%;
+	}
+}

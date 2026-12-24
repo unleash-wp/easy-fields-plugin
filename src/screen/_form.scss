@@ -1,0 +1,53 @@
+@use "patterns" as *;
+@use "settings" as *;
+
+.easy-fields-form {
+	@include stack(1.5rem);
+
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	padding: 1.5rem;
+	border-block-start: 1px solid $line;
+
+	@include tablet {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	&__item {
+
+		&:is(.is-choices, .is-wide) {
+			grid-column: 1 / -1;
+		}
+
+		// As core marks a required and an invalid control.
+		&.needs-value .components-base-control__label::after {
+			content: " *" / "";
+			color: $error;
+		}
+	}
+
+	&__problem {
+		@include small(1.25rem);
+
+		display: flex;
+		align-items: start;
+		gap: 0.25rem;
+		margin-block: 0.5rem 0;
+		color: $error;
+
+		svg {
+			@include square(1.25rem);
+
+			flex: none;
+		}
+	}
+}
+
+// With the ID, as core's own rules for a control carry several classes.
+#easy-fields-screen .has-problem :is(input, textarea, .easy-fields-type__toggle)[aria-invalid="true"] {
+	border: 1px solid $error;
+	box-shadow: none;
+
+	&:focus {
+		box-shadow: 0 0 0 1px $error;
+	}
+}

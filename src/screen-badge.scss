@@ -1,0 +1,23 @@
+// Core's badge for an error; its component is private.
+@use "screen/patterns" as *;
+@use "screen/settings" as *;
+
+.easy-fields-badge {
+	@include small(1.5rem);
+
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	padding-inline: 0.25rem 0.5rem;
+	border-radius: 0.125rem;
+	background: $error-surface;
+	color: $error-text;
+	font-weight: 500;
+
+	:is(svg, .dashicons) {
+		@include square(1.25rem);
+
+		font-size: 1rem;
+		line-height: 1.25rem;
+	}
+}

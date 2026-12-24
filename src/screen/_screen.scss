@@ -1,0 +1,99 @@
+// The page itself. After the rows, as the bar for selecting is a row's head too.
+@use "patterns" as *;
+@use "settings" as *;
+
+.easy-fields-screen {
+	@include stack(1rem);
+
+	margin-block-start: 1rem;
+
+	.components-notice {
+		margin: 0;
+	}
+
+	&__columns {
+		@include stack(2rem);
+
+		grid-template-columns: minmax(0, 1fr);
+		width: 100%;
+		max-width: 56rem;
+		margin-inline: auto;
+		padding-block: 3rem;
+
+		@include tablet {
+			padding-block: 1rem;
+		}
+	}
+
+	&__head {
+		@include stack(0.5rem);
+
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+		justify-items: start;
+
+		> .is-title {
+			justify-self: stretch;
+		}
+	}
+
+	&__title {
+		width: 100%;
+
+		#easy-fields-screen & {
+
+			.components-text-control__input {
+				height: auto;
+				padding: 0;
+				border: 0;
+				background: none;
+				box-shadow: none;
+				color: $text;
+				font-size: 2.5rem;
+				line-height: 1.25;
+
+				&::placeholder {
+					color: $text-quiet;
+				}
+			}
+
+			[aria-invalid="true"] {
+				padding-inline: 0.5rem;
+			}
+		}
+	}
+
+	// Without a side it stays in line with the page, however wide the admin menu is.
+	&__saved.components-snackbar-list {
+		position: fixed;
+		inset-block-end: 1.5rem;
+		width: auto;
+	}
+
+	&__picked {
+		position: sticky;
+		inset-block-start: 6rem;
+		z-index: 3;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		background: $surface;
+
+		@include tablet {
+			inset-block-start: 6.875rem;
+		}
+
+		@include phone {
+			inset-block-start: 4rem;
+		}
+
+		:is(label, .components-text) {
+			white-space: nowrap;
+		}
+	}
+}
+
+// A Dashicon is smaller than core's icons and would shift the name beside it.
+:is(.easy-fields-row, .easy-fields-picker) .dashicon {
+	inline-size: 1.5rem;
+	text-align: center;
+}

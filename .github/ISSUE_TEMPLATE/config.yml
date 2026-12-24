@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Handbook
+    url: https://support.unleash-wp.com/en/guides/easy-fields/introduction
+    about: How blocks, post fields and options pages work

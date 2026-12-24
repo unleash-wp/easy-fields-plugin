@@ -1,0 +1,498 @@
+/*
+ * The vertical tabs of the library window, as @wordpress/ui draws them in the
+ * Icon block's library: a plugin cannot load @wordpress/ui itself. Only core's
+ * design tokens, no value of our own. Sidebar,
+ * panel and grid carry core's own classes (block-library/editor.css), so their
+ * sizes stay core's. Loaded after wp-components (which brings the tokens,
+ * wp-theme) and wp-edit-blocks.
+ */
+
+.unleashwp-library__tabs {
+	align-items: stretch;
+	display: flex;
+	flex-direction: column;
+	position: relative;
+}
+
+.unleashwp-library__tab {
+	align-items: center;
+	background: transparent;
+	border: none;
+	border-radius: var(--wpds-border-radius-sm);
+	box-shadow: none;
+	color: var(--wpds-color-foreground-interactive-neutral);
+	cursor: var(--wpds-cursor-control);
+	display: flex;
+	font-family: var(--wpds-typography-font-family-body);
+	font-size: var(--wpds-typography-font-size-md);
+	font-weight: var(--wpds-typography-font-weight-default);
+	min-height: var(--wpds-dimension-size-lg);
+	outline: none;
+	padding: var(--wpds-dimension-padding-sm) var(--wpds-dimension-padding-md);
+	position: relative;
+	text-align: start;
+	white-space: nowrap;
+}
+
+.unleashwp-library__tab[aria-selected="true"] {
+	background-color: var(--wpds-color-background-interactive-neutral-weak-active);
+}
+
+.unleashwp-library__tab:is(:hover, :focus-visible) {
+	color: var(--wpds-color-foreground-interactive-neutral-active);
+}
+
+.unleashwp-library__tab:focus-visible {
+	outline: var(--wpds-border-width-focus) solid var(--wpds-color-stroke-focus);
+	outline-offset: calc(var(--wpds-border-width-focus) * -1);
+}
+
+.unleashwp-library__tab-label {
+	flex-grow: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.unleashwp-library__tab-chevron {
+	fill: currentColor;
+	flex-shrink: 0;
+	height: var(--wpds-dimension-size-sm);
+	margin-inline-end: calc(var(--wpds-dimension-gap-xs) * -1);
+	opacity: 0;
+	width: var(--wpds-dimension-size-sm);
+}
+
+.unleashwp-library__tab:is([aria-selected="true"], :focus-visible, :hover) .unleashwp-library__tab-chevron {
+	opacity: 1;
+}
+
+.unleashwp-library__tab-chevron:dir(rtl) {
+	rotate: 180deg;
+}
+
+/* The oembed field's spinner, flush under the address; core's own class too, to outrank core's margin. */
+.components-spinner.unleashwp-oembed__spinner {
+	margin: 0;
+}
+
+/* Tabs at the start (placement "left"): core's vertical TabPanel beside its content; the content drops under
+   the list when there is no room for both, so no breakpoint of ours. Core's TabPanel has no layout for this. */
+.unleashwp-tabs-side {
+	align-items: flex-start;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wpds-dimension-gap-xl);
+}
+
+.unleashwp-tabs-side .components-tab-panel__tab-content {
+	flex: 1 1 var(--wpds-dimension-surface-width-sm);
+	min-inline-size: 0;
+}
+
+/* The link field in a sidebar: core sizes LinkControl for its popover (a minimum width, inset fields), so
+   in a panel it ran past the edge. Here it takes the panel's width and lines up with the other fields. */
+[data-uwpf-link] .block-editor-link-control,
+[data-uwpf-link] .block-editor-url-input {
+	min-width: 0;
+}
+
+[data-uwpf-link] .block-editor-link-control__field,
+[data-uwpf-link] .block-editor-link-control__tools {
+	margin-inline: 0;
+}
+
+[data-uwpf-link] .block-editor-url-input,
+[data-uwpf-link] .block-editor-link-control__preview,
+[data-uwpf-link] .block-editor-link-control__tools {
+	padding-inline: 0;
+}
+
+/* The first row sits under the field's label as in any other field. */
+[data-uwpf-link] .block-editor-link-control__search-input-wrapper:not(.has-text-control) .block-editor-link-control__search-input,
+[data-uwpf-link] .block-editor-link-control__text-content,
+[data-uwpf-link] .block-editor-link-control__preview {
+	margin-block-start: 0;
+	padding-block-start: 0;
+}
+
+/* Without the text row nothing follows the address, so no gap under it. */
+[data-uwpf-link] .block-editor-link-control__search-input-wrapper:not(.has-text-control) {
+	margin-block-end: 0;
+}
+
+/* Open, core's Text row sits under the field's label as far as the next field would; the actions line up. */
+[data-uwpf-link] .block-editor-link-control__text-content {
+	padding-block-start: var(--wpds-dimension-gap-sm);
+}
+
+[data-uwpf-link] .block-editor-link-control__search-actions {
+	padding-inline: 0;
+}
+
+/* A stored link's preview ends where its text ends, so the next field follows at the panel's gap. */
+[data-uwpf-link] .block-editor-link-control__preview {
+	padding-block-end: 0;
+}
+
+/* A stored link sits in a frame as the empty field's input does, so the field keeps its outline in both states.
+   After the rules above, which take core's insets away. */
+[data-uwpf-link] .block-editor-link-control .block-editor-link-control__preview {
+	box-sizing: border-box;
+	border: var(--wpds-border-width-xs) solid var(--wpds-color-stroke-interactive-neutral);
+	border-radius: var(--wpds-border-radius-sm);
+	padding: var(--wpds-dimension-padding-sm) var(--wpds-dimension-padding-md);
+}
+
+/* The label and core's hint can be longer than a sidebar is wide: cut with an ellipsis, as core cuts titles. */
+[data-uwpf-link] .block-editor-url-input input {
+	text-overflow: ellipsis;
+}
+
+/* Core sizes the search suggestions for its wider popover: in a sidebar the long title held its width and
+   pushed the type label past the edge. The title gives way, so a suggestion fits the field. */
+[data-uwpf-link] .block-editor-link-control__search-item .components-menu-item__item {
+	min-width: 0;
+}
+
+/* Core pulls the list up by the field's margin, which the block inspector removes; so the gap is ours, the same everywhere. */
+[data-uwpf-link] .block-editor-link-control__field:has(+ .block-editor-link-control__search-results-wrapper) {
+	margin-block-end: 0;
+}
+
+[data-uwpf-link] .block-editor-link-control__search-results {
+	margin-block-start: 0;
+}
+
+/* Core's media field has no row of buttons under the picture, so the gap to its frame is ours. */
+.media-edit__actions {
+	margin-block-start: var(--wpds-dimension-gap-sm);
+}
+
+/* The alt text prompt of an image field takes the panel's width; its sentences break without a lone last word. */
+.easy-fields-alt-text {
+	align-self: stretch;
+}
+
+.easy-fields-alt-text .components-notice__content,
+.easy-fields-alt-text p {
+	text-wrap: pretty;
+}
+
+/* Tabs as core's sidebar tabs (Post | Block): the row runs from edge to edge of its container over one line in
+   core's divider colour, the active mark from the row's edge. --unleashwp-tabs-inset is the container's side padding. */
+.unleashwp-tabs {
+	--unleashwp-tabs-inset: var(--wpds-dimension-padding-lg);
+	--unleashwp-tabs-pad: var(--wpds-dimension-padding-lg);
+}
+
+.unleashwp-fields-modal .unleashwp-tabs {
+	--unleashwp-tabs-inset: var(--wpds-dimension-padding-2xl);
+}
+
+.unleashwp-tabs .components-tab-panel__tabs {
+	flex-wrap: wrap;
+	margin-inline: calc(var(--unleashwp-tabs-inset) * -1);
+	box-shadow: inset 0 calc(var(--wpds-border-width-xs) * -1) 0 var(--wpds-color-stroke-surface-neutral);
+}
+
+/* No scrollbar, as core's Tabs: a fade on the side with more tabs, the divider line kept whole under it. */
+.unleashwp-tabs .components-tab-panel__tabs {
+	--unleashwp-tabs-fade: calc(var(--wpds-dimension-padding-3xl) * 2);
+	--unleashwp-tabs-end: right;
+	--unleashwp-tabs-start: left;
+	--unleashwp-tabs-first: linear-gradient(currentcolor, currentcolor);
+	--unleashwp-tabs-last: linear-gradient(currentcolor, currentcolor);
+	scrollbar-width: none;
+	mask-image: linear-gradient(currentcolor, currentcolor), var(--unleashwp-tabs-first), var(--unleashwp-tabs-last);
+	mask-size: auto var(--wpds-border-width-xs), auto, auto;
+	mask-position: bottom, 0 0, 0 0;
+	mask-repeat: no-repeat;
+	mask-composite: add, intersect;
+}
+
+.unleashwp-tabs .components-tab-panel__tabs:dir(rtl) {
+	--unleashwp-tabs-end: left;
+	--unleashwp-tabs-start: right;
+}
+
+.unleashwp-tabs .components-tab-panel__tabs::-webkit-scrollbar {
+	display: none;
+}
+
+.unleashwp-tabs .components-tab-panel__tabs.is-overflowing-first {
+	--unleashwp-tabs-first: linear-gradient(to var(--unleashwp-tabs-end), transparent, currentcolor var(--unleashwp-tabs-fade));
+}
+
+.unleashwp-tabs .components-tab-panel__tabs.is-overflowing-last {
+	--unleashwp-tabs-last: linear-gradient(to var(--unleashwp-tabs-start), transparent, currentcolor var(--unleashwp-tabs-fade));
+}
+
+
+/* Tabs first in a stack sit closer to the title above: the tab's own height holds air enough. */
+.unleashwp-fields-stack > .unleashwp-tabs:first-child {
+	margin-block-start: calc(var(--wpds-dimension-padding-sm) * -1);
+}
+
+/* Each tab as wide as its label with core's padding; the first one's text in line with the fields. Only a row
+   without room for it takes the small padding (TabRow sets is-tight); one too long even then wraps, never scrolls. */
+.unleashwp-tabs .components-tab-panel__tabs.is-tight {
+	--unleashwp-tabs-pad: var(--wpds-dimension-padding-sm);
+}
+
+.unleashwp-tabs .components-tab-panel__tabs-item {
+	flex: 0 1 auto;
+	padding-inline: var(--unleashwp-tabs-pad);
+}
+
+.unleashwp-tabs .components-tab-panel__tabs-item:first-child {
+	padding-inline-start: var(--unleashwp-tabs-inset);
+}
+
+/* Core draws focus and hover 12px from the tab's edge, made for its 16px padding: ours stays the same 4px around the label. */
+.unleashwp-tabs .components-tab-panel__tabs-item::before {
+	inset-inline: calc(var(--unleashwp-tabs-pad) - var(--wpds-dimension-padding-xs));
+}
+
+.unleashwp-tabs .components-tab-panel__tabs-item:first-child::before {
+	inset-inline-start: calc(var(--unleashwp-tabs-inset) - var(--wpds-dimension-padding-xs));
+}
+
+/* An accordion among the fields spans the panel's width as core's own sections ("Template"): core's padding and
+   lines, hover and focus across the whole row. */
+.unleashwp-accordion.components-panel__body {
+	margin-inline: calc(var(--wpds-dimension-padding-lg) * -1);
+}
+
+/* Two sections in a row share one line: no gap of the stack between them. */
+.unleashwp-accordion.components-panel__body + .unleashwp-accordion.components-panel__body {
+	margin-block-start: calc(var(--wpds-dimension-padding-lg) * -1 - var(--wpds-border-width-xs));
+}
+
+/* wp-admin resets fieldset, the canvas has the browser's own frame around it. */
+.unleashwp-fields-stack fieldset {
+	border: 0;
+	margin: 0;
+	min-width: 0;
+	padding: 0;
+}
+
+/* In the fields' modal the lines run to the modal's edge; its wider padding keeps title and fields in line. */
+.unleashwp-fields-modal .unleashwp-accordion.components-panel__body {
+	margin-inline: calc(var(--wpds-dimension-padding-2xl) * -1);
+	padding-inline: calc(var(--wpds-dimension-padding-2xl) - var(--wpds-dimension-padding-lg));
+}
+
+.unleashwp-fields-modal .unleashwp-accordion.components-panel__body.is-opened {
+	padding-inline: var(--wpds-dimension-padding-2xl);
+}
+
+/* The wysiwyg field's label and its switch to HTML share one row right above the editor; the field's gap is the
+   label's, and the small button does not make the row taller than the label. */
+.unleashwp-wysiwyg__head .components-base-control__label {
+	margin-block-end: 0;
+}
+
+.unleashwp-wysiwyg__mode.components-button {
+	margin-block: calc(var(--wpds-dimension-padding-xs) * -1);
+	/* The small button's own padding would set its text in from the field's edge. */
+	margin-inline-end: calc(var(--wpds-dimension-padding-sm) * -1);
+}
+
+/* "Edit HTML" as core's Custom HTML block: the code and what it makes side by side, equal columns. */
+.unleashwp-wysiwyg-html {
+	display: grid;
+	/* Room for the focus ring of the code field inside the scrolling modal body. */
+	padding: var(--wpds-dimension-padding-xs);
+	/* Two columns while each has a narrow surface's width, else the preview under the code. */
+	grid-template-columns: repeat(auto-fit, minmax(var(--wpds-dimension-surface-width-sm), 1fr));
+	gap: var(--wpds-dimension-gap-lg);
+}
+
+.unleashwp-wysiwyg-html__code textarea.components-textarea-control__input {
+	font-family: Menlo, Consolas, monaco, monospace;
+}
+
+.unleashwp-wysiwyg-html__frame {
+	display: block;
+	align-self: stretch;
+	justify-self: stretch;
+	border: 0;
+}
+
+/* Both previews, the author's frame and core's SandBox, are at least as high as a narrow surface is wide. */
+.unleashwp-wysiwyg-html__preview iframe {
+	min-block-size: var(--wpds-dimension-surface-width-xs);
+}
+
+/* Core's Add Media: a button of its own width at the start, not stretched across the field. */
+.unleashwp-wysiwyg__media.components-button {
+	align-self: flex-start;
+}
+
+.unleashwp-wysiwyg-html__preview {
+	display: grid;
+	padding: var(--wpds-dimension-padding-lg);
+	border: var(--wpds-border-width-xs) solid var(--wpds-color-stroke-surface-neutral);
+	border-radius: var(--wpds-border-radius-sm);
+	overflow: hidden;
+}
+
+/* TinyMCE framed as core's inputs: one thin line, small radius, no shadow, a white toolbar, icons in the text
+   colour. */
+.unleashwp-wysiwyg .mce-tinymce.mce-panel {
+	border: var(--wpds-border-width-xs) solid var(--wpds-color-stroke-interactive-neutral);
+	box-sizing: border-box;
+	border-radius: var(--wpds-border-radius-sm);
+	box-shadow: none;
+	overflow: hidden;
+}
+
+.unleashwp-wysiwyg .mce-toolbar-grp,
+.unleashwp-wysiwyg .mce-toolbar-grp .mce-panel {
+	background: var(--wpds-color-background-surface-neutral-strong);
+}
+
+.unleashwp-wysiwyg .mce-toolbar-grp {
+	border-block-end: var(--wpds-border-width-xs) solid var(--wpds-color-stroke-surface-neutral);
+}
+
+.unleashwp-wysiwyg .mce-ico {
+	color: var(--wpds-color-foreground-interactive-neutral);
+}
+
+/* Core's inspector spaces controls by their own margin; our stacks space them by the gap already. */
+.unleashwp-fields-stack > *,
+.block-editor-block-inspector .unleashwp-fields-stack > * {
+	margin-block-end: 0;
+}
+
+/* The message of a required field follows its help as closely in the inspector as in the post's sidebar. */
+.block-editor-block-inspector .unleashwp-checked > .components-base-control {
+	margin-block-end: 0;
+}
+
+/* A long options page keeps Save in view: core's submit row stays at the window's foot, with the note of unsaved
+   changes beside the button. Core has no such bar, so this is ours, from core's tokens. */
+#unleashwp-options form > p.submit {
+	align-items: center;
+	background: var(--wpds-color-background-surface-neutral-strong);
+	border-block-start: var(--wpds-border-width-xs) solid var(--wpds-color-stroke-surface-neutral);
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wpds-dimension-gap-lg);
+	inset-block-end: 0;
+	margin-block-end: 0;
+	padding: var(--wpds-dimension-padding-lg);
+	position: sticky;
+}
+
+/* On an options page the message at the field says what is wrong; core's exclamation mark would float beside it. */
+#unleashwp-options .form-table .form-invalid td::after {
+	content: none;
+}
+
+/* The fields' modal as core's modals with actions: the fields scroll in their own area, the foot with Done
+   takes its own room below them; its line shows while there is more to scroll to. */
+.unleashwp-fields-modal .components-modal__content {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	padding-block-end: 0;
+}
+
+.unleashwp-fields-modal .components-modal__children-container {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	min-height: 0;
+}
+
+/* No padding at its end: the foot's own padding is the gap after the last field, as between fields. */
+.unleashwp-fields-modal__body {
+	flex: 1 1 auto;
+	margin-inline: calc(var(--wpds-dimension-padding-2xl) * -1);
+	min-height: 0;
+	overflow-y: auto;
+	padding-inline: var(--wpds-dimension-padding-2xl);
+}
+
+.unleashwp-fields-modal__footer {
+	background: var(--wpds-color-background-surface-neutral-strong);
+	border-block-start: var(--wpds-border-width-xs) solid transparent;
+	flex: none;
+	margin-inline: calc(var(--wpds-dimension-padding-2xl) * -1);
+	padding: var(--wpds-dimension-padding-lg) var(--wpds-dimension-padding-2xl);
+}
+
+.unleashwp-fields-modal__footer.has-more {
+	border-block-start-color: var(--wpds-color-stroke-surface-neutral);
+}
+
+/* A plain group is core's document panel without its head: never collapsed, padded as an open one. */
+.unleashwp-post-group.is-plain > .components-panel__body-title {
+	display: none;
+}
+
+.unleashwp-post-group.is-plain {
+	padding: var(--wpds-dimension-padding-lg);
+}
+
+/* A plain group's title, only when the post type has more than one group; the fields follow at the stack's gap. */
+.unleashwp-post-group__title {
+	margin-block: 0 var(--wpds-dimension-gap-lg);
+}
+
+/* The link field's address input brings core's bottom margin; the stack's gap is the only space between fields. */
+[data-uwpf-link] .block-editor-url-input {
+	margin-block-end: 0;
+}
+
+/* A summary row's long label wraps as core's own, balanced so no word stands alone; whole words, never split
+   at a hyphen core's hyphens: auto would add. */
+.unleashwp-rows .editor-post-summary .dataforms-layouts-panel__field-label--label-position-side {
+	hyphens: manual;
+	text-wrap: balance;
+}
+
+/* The sidebar's Edit fields button (panel and live modes) fills the row. */
+.unleashwp-fields-edit-button {
+	display: flex;
+	justify-content: center;
+}
+
+/* Core's token field and combobox have no fill of their own, as the editor panel behind them is white; the grey options
+   page shows through, so the frame gets the fill of the other inputs. */
+#unleashwp-options .components-form-token-field__input-container,
+#unleashwp-options .components-combobox-control__suggestions-container {
+	background: var(--wpds-color-background-surface-neutral-strong);
+}
+
+/* Core narrows its own inputs of this class on a phone, not a box around one; a fixed table keeps to the screen. */
+#unleashwp-options .form-table {
+	table-layout: fixed;
+}
+
+#unleashwp-options .form-table th {
+	overflow-wrap: break-word;
+}
+
+#unleashwp-options .regular-text {
+	max-width: 100%;
+}
+
+/* Core's form table restyles every label in it (14px up to 782px, a margin and a taller line in a fieldset). Core's
+   controls keep their own: 11px field names, 13px choices, a box level with its text as in the editor. */
+#unleashwp-options .form-table label.components-base-control__label,
+#unleashwp-options .form-table label.components-form-token-field__label {
+	font-size: var(--wpds-typography-font-size-xs);
+}
+
+#unleashwp-options .form-table .components-checkbox-control__label,
+#unleashwp-options .form-table .components-radio-control__label {
+	line-height: var(--wpds-typography-line-height-xs);
+	margin: 0 !important;
+}
+
+#unleashwp-options .form-table :is(.components-checkbox-control__label, .components-radio-control__label, .components-toggle-control__label) {
+	font-size: var(--wpds-typography-font-size-md);
+}
