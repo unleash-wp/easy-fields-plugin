@@ -1596,9 +1596,18 @@ function PostGroupPlain( props ) {
 	);
 }
 
-function PostGroupMain( props ) {
+function PostGroupMainFields( props ) {
 	const fields = usePostGroupFields( props );
 	return fields || null;
+}
+
+// The meta box mounts before the editor holds the post, and a control like LinkControl opens as a form for good when first drawn empty.
+function PostGroupMain( props ) {
+	const loaded = useSelect(
+		( store ) => !! store( 'core/editor' ).getCurrentPost().id,
+		[]
+	);
+	return loaded ? <PostGroupMainFields { ...props } /> : null;
 }
 
 // The meta box's mount point is printed with the page, but a slow editor may place it later.
@@ -1810,6 +1819,12 @@ function EmptyBlock( props ) {
 
 const ServerSideRender =
 	serverRender && ( serverRender.ServerSideRender || serverRender.default );
+
+// A render.php that returns early prints nothing, and core then writes a note of its own. An empty preview instead, so
+// it counts as blank like markup without a word in it.
+function NoOutput( { className } ) {
+	return <div className={ className } />;
+}
 
 function previewArgs( context, name ) {
 	const postId = ( context || {} ).postId;
@@ -2047,6 +2062,9 @@ function OwnPreview( props ) {
 			// By GET the attributes ride in the URL, and a long text gets a 414 from the server.
 			httpMethod="POST"
 			urlQueryArgs={ previewArgs( props.context, props.name ) }
+			{ ...( props.whenBlank || holds
+				? { EmptyResponsePlaceholder: NoOutput }
+				: {} ) }
 		/>
 	);
 	// A render that shows nothing would leave a block of no height to click, so the empty block's placeholder stands in.
@@ -2878,9 +2896,9 @@ root.fields.mirrored = ( name, attributes, change ) => {
 	if ( ! keys.length ) {
 		return change;
 	}
-	const { [ COPY_KEY ]: before, ...rest } =
-		change.metadata || attributes.metadata || {};
-	const copy = { ...before };
+	const now = change.metadata || attributes.metadata;
+	const next = { ...now };
+	const copy = { ...next[ COPY_KEY ] };
 	keys.forEach( ( key ) => {
 		if ( unset( change[ key ], added[ key ] ) ) {
 			delete copy[ key ];
@@ -2888,11 +2906,13 @@ root.fields.mirrored = ( name, attributes, change ) => {
 			copy[ key ] = change[ key ];
 		}
 	} );
-	const next = Object.keys( copy ).length
-		? { ...rest, [ COPY_KEY ]: copy }
-		: rest;
+	// The copy keeps its place: a mere reorder would be a second write of metadata, and core then leaves the first unsaved.
+	if ( Object.keys( copy ).length ) {
+		next[ COPY_KEY ] = copy;
+	} else {
+		delete next[ COPY_KEY ];
+	}
 	const metadata = Object.keys( next ).length ? next : undefined;
-	const now = change.metadata || attributes.metadata;
 	if ( JSON.stringify( metadata ) === JSON.stringify( now ) ) {
 		return change;
 	}
@@ -3182,11 +3202,12 @@ root.fields.keepCopies = () => {
 			valuesOf( name, attributes )
 		);
 		if ( 'metadata' in change ) {
-			// Not its own undo step: it only follows a change already made.
+			// Not its own undo step, but only as quiet as the change it follows: core saves by the last one.
 			const store = dispatch( 'core/block-editor' );
 			if (
+				! editor.isLastBlockChangePersistent() &&
 				'function' ===
-				typeof store.__unstableMarkNextChangeAsNotPersistent
+					typeof store.__unstableMarkNextChangeAsNotPersistent
 			) {
 				store.__unstableMarkNextChangeAsNotPersistent();
 			}
@@ -3271,8 +3292,24 @@ function extensionGroups( name, taken ) {
 const withFieldPanels = createHigherOrderComponent( ( BlockEdit ) => {
 	return ( props ) => {
 		const taken = blocks[ props.name ];
+		// Value and copy in one change, so typing stays one undo step. Only alone: core writes a change into every selected block.
+		const setAttributes =
+			copied[ props.name ] && props.isSelected
+				? ( change ) =>
+						props.setAttributes(
+							root.fields.mirrored(
+								props.name,
+								// Read now: an upload that ends later holds the setter of an old render.
+								select(
+									'core/block-editor'
+								).getBlockAttributes( props.clientId ) ||
+									props.attributes,
+								change
+							)
+						)
+				: props.setAttributes;
 		if ( ! taken ) {
-			return <BlockEdit { ...props } />;
+			return <BlockEdit { ...props } setAttributes={ setAttributes } />;
 		}
 		if ( extended[ props.name ] ) {
 			const groups = props.isSelected
@@ -3280,7 +3317,14 @@ const withFieldPanels = createHigherOrderComponent( ( BlockEdit ) => {
 				: [];
 			return (
 				<Fragment>
-					<BlockEdit { ...props } />
+					<BlockEdit
+						{ ...props }
+						setAttributes={
+							( data.copies || {} )[ props.name ]
+								? setAttributes
+								: props.setAttributes
+						}
+					/>
 					{ groups.map( ( group ) => (
 						<FieldPanels
 							key={ group.tab + group.title }
@@ -3296,15 +3340,7 @@ const withFieldPanels = createHigherOrderComponent( ( BlockEdit ) => {
 									: undefined
 							}
 							attributes={ props.attributes }
-							setAttributes={ ( change ) =>
-								props.setAttributes(
-									root.fields.mirrored(
-										props.name,
-										props.attributes,
-										change
-									)
-								)
-							}
+							setAttributes={ setAttributes }
 							clientId={ props.clientId }
 						/>
 					) ) }
@@ -3314,12 +3350,12 @@ const withFieldPanels = createHigherOrderComponent( ( BlockEdit ) => {
 		return (
 			<FieldsEdit
 				BlockEdit={ BlockEdit }
-				blockProps={ props }
+				blockProps={ { ...props, setAttributes } }
 				taken={ taken }
 				name={ props.name }
 				clientId={ props.clientId }
 				attributes={ props.attributes }
-				setAttributes={ props.setAttributes }
+				setAttributes={ setAttributes }
 				isSelected={ props.isSelected }
 			/>
 		);

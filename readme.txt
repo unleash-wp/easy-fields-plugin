@@ -4,7 +4,7 @@ Tags: blocks, custom fields, block editor, options page, fields
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.0
+Stable tag: 1.0.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -190,6 +190,14 @@ The abilities `import-media`, `build-page` and `set-block-values` can take the p
 6. An options page with the tabs on the left and an image field.
 
 == Changelog ==
+
+= 1.0.2 =
+* Field values are saved again in blocks that use `autoRegister` of WordPress and also have Easy Fields fields. The Save button turns on as soon as you change such a field.
+* You can rename a block that holds a field value again and save it.
+* A saved link in a meta box below the content now shows its preview, as it does in the sidebar.
+* The list for connecting a block to a field offers only fields that visitors see. Connections you made before stay.
+* A block that shows nothing yet now tells you in the editor to fill in its fields, with a button to edit them. Before, some blocks showed only "Block rendered as empty."
+* Security: rich text that another plugin writes into an autosave by its entry ID is cleaned like every other save.
 
 = 1.0.0 =
 * Initial release.

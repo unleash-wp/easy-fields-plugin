@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EASY_FIELDS_VERSION', '1.0.0' );
+define( 'EASY_FIELDS_VERSION', '1.0.2' );
 
 // Another plugin's newer copy may be the one that loads.
 require_once __DIR__ . '/library/bootstrap.php';

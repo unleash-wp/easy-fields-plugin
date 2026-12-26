@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Easy Fields
  * Description:       Create custom fields for posts and pages without code. Built on WordPress core, quick to set up and easy to adapt.
- * Version:           1.0.0
+ * Version:           1.0.2
  * Requires at least: 7.2
  * Requires PHP:      8.1
  * Author:            UnleashWP

@@ -12,11 +12,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 const NUMBER_SOURCE = 'easy-fields/number';
 const NUMBER_SCRIPT = 'easy-fields-screen-number';
 
-/** @return array<string,array<string,string>> post type => name => label */
+/** @return array<string,array<string,string>> post type => name => label, only of numbers a visitor sees */
 function numbers(): array {
 	$out = array();
 	foreach ( groups() as $group ) {
-		$fields = array_column( array_filter( $group['fields'], static fn( $field ): bool => is_array( $field ) && 'number' === ( $field['type'] ?? null ) ), 'label', 'name' );
+		$fields = array_column( array_filter( $group['fields'], static fn( $field ): bool => is_array( $field ) && 'number' === ( $field['type'] ?? null ) && true === ( $field['public'] ?? false ) ), 'label', 'name' );
 		foreach ( array() === $fields ? array() : array_filter( $group['post_types'], 'is_string' ) as $post_type ) {
 			$out[ $post_type ] = ( $out[ $post_type ] ?? array() ) + $fields;
 		}

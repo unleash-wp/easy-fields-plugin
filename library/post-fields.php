@@ -665,6 +665,21 @@ function clean_revision_meta( $check, $object_id = 0, $meta_key = '', $meta_valu
 	return $clean === $meta_value ? $check : rewrite_revision_meta( __FUNCTION__, $object_id, $meta_key, $clean, $extra );
 }
 
+// The same for a write that names the entry by its ID. Core's own routes refuse it on a revision, another plugin's need not.
+function clean_revision_meta_by_mid( mixed $check, int $meta_id, int $revision, string $key, mixed $value ): mixed {
+	$target = revision_target( $revision, $key, $value );
+	$clean  = null === $target ? $value : revision_clean( $value, $target[1] );
+	if ( $clean === $value ) {
+		return $check;
+	}
+	$hook = 'update_post_metadata_by_mid';
+	remove_filter( $hook, __NAMESPACE__ . '\\keep_stored_by_mid', 10 );
+	// Unlike a write by key, core takes this value unslashed.
+	$done = update_metadata_by_mid( 'post', $meta_id, $clean, $key );
+	add_filter( $hook, __NAMESPACE__ . '\\keep_stored_by_mid', 10, 4 );
+	return $done;
+}
+
 // A sanitize that threw writes nothing and reports success, so the post still saves.
 /**
  * @param mixed $check
@@ -718,6 +733,9 @@ function keep_stored_by_mid( $check, $meta_id = 0, $meta_value = null, $meta_key
 	}
 	$key       = is_string( $meta_key ) ? $meta_key : (string) $meta->meta_key;
 	$post_type = function_exists( 'get_post_type' ) ? get_post_type( (int) $meta->post_id ) : false;
+	if ( 'revision' === $post_type ) {
+		return clean_revision_meta_by_mid( $check, (int) $meta_id, (int) $meta->post_id, $key, $meta_value );
+	}
 	$field     = is_string( $post_type ) ? group_field( $post_type, $key ) : null;
 	if ( null === $field ) {
 		return $check;
@@ -847,6 +865,27 @@ function bound_meta( mixed $value, mixed $source = '', mixed $args = array(), mi
 		return $value;
 	}
 	return function_exists( 'current_user_can' ) && current_user_can( 'edit_post', $post_id ) ? $value : null;
+}
+
+// The editor lists what a block can connect to (core/post-meta) from OPTIONS ?context=edit. A visitor gets nothing of a
+// field without "public", so it is not named there; reading and writing its value stay as they are.
+function connectable_meta( mixed $response, mixed $server = null, mixed $request = null ): mixed {
+	if ( ! is_object( $request ) || 'OPTIONS' !== $request->get_method() || 'edit' !== $request->get_param( 'context' ) ) {
+		return $response;
+	}
+	$type = rest_post_type( (string) $request->get_route() );
+	$data = '' === $type ? null : $response->get_data();
+	if ( ! isset( $data['schema']['properties']['meta']['properties'] ) ) {
+		return $response;
+	}
+	foreach ( array_keys( $data['schema']['properties']['meta']['properties'] ) as $key ) {
+		$field = group_field( $type, (string) $key );
+		if ( null !== $field && true !== ( $field['public'] ?? false ) ) {
+			unset( $data['schema']['properties']['meta']['properties'][ $key ] );
+		}
+	}
+	$response->set_data( $data );
+	return $response;
 }
 
 /**
@@ -1567,6 +1606,7 @@ function post_fields_hooks(): void {
 	add_filter( 'add_post_metadata', __NAMESPACE__ . '\\store_nothing', 11, 4 );
 	add_filter( 'is_protected_meta', __NAMESPACE__ . '\\protect_meta', 10, 3 );
 	add_filter( 'block_bindings_source_value', __NAMESPACE__ . '\\bound_meta', 10, 4 );
+	add_filter( 'rest_post_dispatch', __NAMESPACE__ . '\\connectable_meta', 10, 3 );
 	add_filter( 'rest_request_before_callbacks', __NAMESPACE__ . '\\drop_empty_numbers', 10, 3 );
 	// After the empty numbers are dropped, so a left-out key is not a write.
 	add_filter( 'rest_request_before_callbacks', __NAMESPACE__ . '\\check_meta_write', 11, 3 );
