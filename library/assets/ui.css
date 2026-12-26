@@ -14,6 +14,22 @@
 	position: relative;
 }
 
+/* Core lets the children of a column shrink: many tabs squeezed the search field. */
+.unleashwp-library__sidebar > * {
+	flex-shrink: 0;
+}
+
+/* Many tabs scroll in their own list, so the search stays in view above them. */
+.unleashwp-library__sidebar > .unleashwp-library__tabs {
+	flex-shrink: 1;
+	overflow-y: auto;
+}
+
+/* Above the items the list is short, so the items stay in view too. Half a tab shows there is more. */
+.unleashwp-library__tabs.is-stacked {
+	max-block-size: calc(var(--wpds-dimension-size-lg) * 4.5);
+}
+
 .unleashwp-library__tab {
 	align-items: center;
 	background: transparent;
@@ -364,6 +380,34 @@
 .unleashwp-fields-stack > *,
 .block-editor-block-inspector .unleashwp-fields-stack > * {
 	margin-block-end: 0;
+}
+
+/* Fields with a width ("field_width") side by side. Each cell gives up its share of the gap, so that 100 percent fill
+   one row. In a row narrower than the token, as in the sidebar, the second term is huge and every cell takes a line. */
+.unleashwp-fields-row__cells {
+	align-items: flex-start;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wpds-dimension-gap-lg);
+}
+
+.unleashwp-fields-row__cell {
+	box-sizing: border-box;
+	flex: 0 0 max(calc(100% * var(--unleashwp-field-width) / 100 - var(--wpds-dimension-gap-lg) * (100 - var(--unleashwp-field-width)) / 100), calc((var(--wpds-dimension-surface-width-md) - 100%) * 999));
+	max-inline-size: 100%;
+	min-inline-size: 0;
+}
+
+/* On an options page a narrow cell has no room for core's label column, so the label sits above, as on a phone. */
+.unleashwp-fields-row .form-table :is(th, td) {
+	box-sizing: border-box;
+	display: block;
+	padding-inline: 0;
+	width: 100%;
+}
+
+.unleashwp-fields-row .form-table th {
+	padding-block-end: 0;
 }
 
 /* The message of a required field follows its help as closely in the inspector as in the post's sidebar. */

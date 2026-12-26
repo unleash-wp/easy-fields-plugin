@@ -121,6 +121,7 @@ function Setting( { spec, id, value, locked, onChange } ) {
 const AREAS = {
 	sidebar: { x: 39, y: 11, width: 14, height: 26 },
 	main: { x: 3, y: 27, width: 33, height: 10 },
+	modal: { x: 13, y: 12, width: 30, height: 20 },
 };
 
 function PositionPicker( { spec, id, value, onChange } ) {
@@ -479,9 +480,18 @@ function FieldRow( {
 		specOf( specs, 'internal' ).conditions,
 		field
 	);
-	const how = inBlocks
-		? __( 'To show it, connect "content" in a paragraph.', 'easy-fields' )
-		: theme;
+	let how = theme;
+	if ( inBlocks && [ 'image', 'file' ].includes( field.type ) ) {
+		how = __(
+			'To show it, connect "url" in an image or a button.',
+			'easy-fields'
+		);
+	} else if ( inBlocks ) {
+		how = __(
+			'To show it, connect "content" in a paragraph.',
+			'easy-fields'
+		);
+	}
 	const hint = inBlocks && field.internal ? undefined : how;
 	const describeSpec = ( spec ) => {
 		if ( 'type' === spec.name ) {

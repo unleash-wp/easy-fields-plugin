@@ -161,7 +161,7 @@ function register_group( string $post_type, array $fields, array $args = array()
 	}
 	$position = $args['position'] ?? null;
 	if ( null !== $position && ! in_array( $position, GROUP_POSITIONS, true ) ) {
-		report_group( $post_type, '', array( validate\problem( 'position', 'bad_position', '"position" must be "sidebar" or "main"', 'the group goes where its post type puts it' ) ) );
+		report_group( $post_type, '', array( validate\problem( 'position', 'bad_position', '"position" must be "sidebar", "main" or "modal"', 'the group goes where its post type puts it' ) ) );
 		$position = null;
 	}
 	post_groups(
@@ -187,7 +187,7 @@ function register_group( string $post_type, array $fields, array $args = array()
 
 const GROUP_STYLES = array( 'plain', 'panel', 'rows' );
 
-const GROUP_POSITIONS = array( 'sidebar', 'main' );
+const GROUP_POSITIONS = array( 'sidebar', 'main', 'modal' );
 
 /**
  * Where a group is drawn. Unset, a post type without body text has no canvas to put fields beside, so they go below it;
@@ -231,7 +231,7 @@ function resolve_field( array $field ): array {
 // "validate" stays out: these options go to the editor as they are.
 /**
  * @param array<string,mixed> $field a field of one of core's types, which carries its options itself
- * @return array{help?:string,required?:true,tab?:string,edit_in?:string}
+ * @return array{help?:string,required?:true,tab?:string,edit_in?:string,field_width?:int,global?:string}
  */
 function native_options( array $field ): array {
 	return array_filter(
@@ -240,6 +240,8 @@ function native_options( array $field ): array {
 			'required' => true === ( $field['required'] ?? null ),
 			'tab'      => in_array( $field['tab'] ?? null, TAB_VALUES, true ) ? $field['tab'] : '',
 			'edit_in'  => 'sidebar' === ( $field['edit_in'] ?? null ) ? 'sidebar' : '',
+			WIDTH_OPTION => valid_width( $field[ WIDTH_OPTION ] ?? null ) ? $field[ WIDTH_OPTION ] : 0,
+			GLOBAL_OPTION => is_string( $field[ GLOBAL_OPTION ] ?? null ) ? $field[ GLOBAL_OPTION ] : '',
 		)
 	);
 }
@@ -1444,6 +1446,7 @@ function group_view( array $group ): array {
 				'attribute_type' => $field['type'],
 				'enum'           => is_array( $field['enum'] ?? null ) ? array_values( $field['enum'] ) : null,
 				'required'       => true === ( $resolved['options']['required'] ?? false ),
+				WIDTH_OPTION     => $resolved['options'][ WIDTH_OPTION ] ?? 0,
 			);
 		}
 	}
@@ -1472,7 +1475,8 @@ function main_meta_boxes( string $post_type ): void {
 		$id = group_id( (string) $name );
 		add_meta_box(
 			$id,
-			'' !== $group['title'] ? $group['title'] : ( function_exists( '__' ) ? __( 'Fields', 'easy-fields' ) : 'Fields' ),
+			// Core prints it as HTML, and in Preferences as text, where a full escape would show "&amp;".
+			'' !== $group['title'] ? str_replace( '<', '&lt;', $group['title'] ) : ( function_exists( '__' ) ? __( 'Fields', 'easy-fields' ) : 'Fields' ),
 			static function () use ( $id ): void {
 				echo '<div class="unleashwp-post-main" id="' . esc_attr( $id . '-main' ) . '"></div>';
 			},
@@ -1543,8 +1547,10 @@ function refused_note(): void {
 	if ( array() === $refused || ! wp_script_is( SCRIPT, 'enqueued' ) ) {
 		return;
 	}
+	/* translators: %s: the names of the fields that are not shown */
+	$text  = __( 'Rename %s so it can be shown here: another field already stores values under this name.', 'easy-fields' );
 	$names = wp_json_encode( implode( ', ', $refused ), JSON_HEX_TAG | JSON_HEX_AMP );
-	wp_add_inline_script( SCRIPT, '( function ( wp, root ) { var text = ( root.texts || {} ).keyClash; text && wp.data && wp.data.dispatch( "core/notices" ).createNotice( "warning", wp.i18n.sprintf( text, ' . $names . ' ), { id: "unleashwp-row-clash" } ); }( window.wp, window.unleashwp || {} ) );' );
+	wp_add_inline_script( SCRIPT, '( function ( wp, root ) { var text = ( root.texts || {} ).keyClash || ' . wp_json_encode( $text, JSON_HEX_TAG | JSON_HEX_AMP ) . '; text && wp.data && wp.data.dispatch( "core/notices" ).createNotice( "warning", wp.i18n.sprintf( text, ' . $names . ' ), { id: "unleashwp-row-clash" } ); }( window.wp, window.unleashwp || {} ) );' );
 }
 
 /**

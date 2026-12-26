@@ -20,7 +20,9 @@ const MENU_DEPTH   = 4;
 // Names an error lists as the allowed ones.
 const LISTED = 50;
 // Core blocks whose editor saves no markup of their own, so a comment is a whole block. Other core blocks are saved as markup.
-const CORE_COMMENT_BLOCKS = array( 'core/latest-posts', 'core/latest-comments', 'core/archives', 'core/categories', 'core/tag-cloud', 'core/page-list', 'core/calendar', 'core/search', 'core/navigation', 'core/navigation-link', 'core/navigation-submenu', 'core/site-title', 'core/site-tagline', 'core/site-logo' );
+const CORE_COMMENT_BLOCKS = array( 'core/latest-posts', 'core/latest-comments', 'core/archives', 'core/categories', 'core/tag-cloud', 'core/page-list', 'core/calendar', 'core/search', 'core/navigation', 'core/navigation-link', 'core/navigation-submenu', 'core/site-title', 'core/site-tagline', 'core/site-logo', 'core/post-template', 'core/query-no-results', 'core/query-pagination', 'core/query-pagination-previous', 'core/query-pagination-numbers', 'core/query-pagination-next', 'core/post-title', 'core/post-excerpt', 'core/post-featured-image', 'core/post-date', 'core/post-terms', 'core/post-author-name', 'core/read-more' );
+// The two halves of an accordion item, in the order core's own template has them.
+const ACCORDION_ITEM = array( 'core/accordion-heading', 'core/accordion-panel' );
 
 /** @return array<string,array<string,mixed>> */
 function pages_definitions(): array {
@@ -53,7 +55,7 @@ function pages_definitions(): array {
 			'values' => array(
 				'type'          => 'object',
 				'maxProperties' => KEYS_MAX,
-				'description'   => __( 'The values of the block, by attribute key. core/paragraph: content. core/heading: content, level. core/list: items, ordered. core/image: id or url, alt, size. core/button: text, url. A picture field takes an ID or a public URL. core/group, core/columns, core/column and blocks with the support also take align, layout, spacing, backgroundColor, textColor and gradient, as preset slugs.', 'easy-fields' ),
+				'description'   => __( 'The values of the block, by attribute key. core/paragraph: content. core/heading: content, level. core/list: items, ordered. core/image: id or url, alt, size. core/button: text, url. core/accordion: autoclose; inside it core/accordion-item: openByDefault, with core/accordion-heading: title, level and core/accordion-panel, which holds the blocks. core/query: post_type, per_page, offset, order, order_by; inside it core/post-template with core/post-title, core/post-excerpt and the like. core/block: ref, the ID of a synced pattern. Most blocks take anchor. A picture field takes an ID or a public URL. core/group, core/columns, core/column and blocks with the support also take align, layout, spacing, backgroundColor, textColor and gradient, as preset slugs.', 'easy-fields' ),
 			),
 			'style'  => array(
 				'type'        => 'string',
@@ -64,7 +66,7 @@ function pages_definitions(): array {
 				'type'        => 'array',
 				'maxItems'    => PAGE_BLOCKS,
 				'items'       => array( 'type' => 'object' ),
-				'description' => __( 'Blocks inside this one, with the same keys. For core/group, core/columns, core/column, core/buttons and blocks that take inner blocks.', 'easy-fields' ),
+				'description' => __( 'Blocks inside this one, with the same keys. For core/group, core/columns, core/column, core/buttons, core/accordion, core/query and blocks that take inner blocks.', 'easy-fields' ),
 			),
 		),
 		'required'             => array( 'name' ),
@@ -757,6 +759,50 @@ function static_blocks(): array {
 			'rich'     => array(),
 			'make'     => static fn( array $v ): array => array( array( 'ref' => (int) $v['ref'] ), '', '' ),
 		),
+		'core/accordion' => array( 'values' => array( 'autoclose' => array( 'type' => 'boolean' ) ) ) + $none + array( 'make' => static fn( array $v ): array => array( empty( $v['autoclose'] ) ? array() : array( 'autoclose' => true ), '<div role="group" class="wp-block-accordion">', '</div>' ) ),
+		'core/accordion-item' => array( 'values' => array( 'openByDefault' => array( 'type' => 'boolean' ) ) ) + $none + array( 'make' => static fn( array $v ): array => empty( $v['openByDefault'] ) ? array( array(), '<div class="wp-block-accordion-item">', '</div>' ) : array( array( 'openByDefault' => true ), '<div class="wp-block-accordion-item is-open">', '</div>' ) ),
+		'core/accordion-heading' => array(
+			'values'   => array( 'title' => $text, 'level' => array( 'type' => 'integer', 'minimum' => 1, 'maximum' => 6 ) ),
+			'required' => array( 'title' ),
+			'rich'     => array( 'title' ),
+			'make'     => static function ( array $v ): array {
+				$level = (int) ( $v['level'] ?? 3 );
+				return array( 3 === $level ? array() : array( 'level' => $level ), '<h' . $level . ' class="wp-block-accordion-heading has-icon has-icon-right"><button type="button" class="wp-block-accordion-heading__toggle"><span class="wp-block-accordion-heading__toggle-title">' . $v['title'] . '</span><span class="wp-block-accordion-heading__toggle-icon" aria-hidden="true">+</span></button></h' . $level . '>', '' );
+			},
+		),
+		'core/accordion-panel' => $none + array( 'make' => static fn(): array => array( array(), '<div role="region" class="wp-block-accordion-panel">', '</div>' ) ),
+		'core/query'     => array(
+			'values'   => array(
+				'post_type' => array( 'type' => 'string', 'maxLength' => 20 ),
+				'per_page'  => array( 'type' => 'integer', 'minimum' => 1, 'maximum' => 100 ),
+				'offset'    => array( 'type' => 'integer', 'minimum' => 0, 'maximum' => 1000 ),
+				'order'     => array( 'type' => 'string', 'enum' => array( 'asc', 'desc' ) ),
+				'order_by'  => array( 'type' => 'string', 'enum' => array( 'date', 'title' ) ),
+			),
+			'required' => array(),
+			'rich'     => array(),
+			'make'     => static fn( array $v ): array => array(
+				array(
+					'queryId' => (int) $v['queryId'],
+					'query'   => array(
+						'perPage'  => (int) ( $v['per_page'] ?? 3 ),
+						'pages'    => 0,
+						'offset'   => (int) ( $v['offset'] ?? 0 ),
+						'postType' => (string) ( $v['post_type'] ?? 'post' ),
+						'order'    => (string) ( $v['order'] ?? 'desc' ),
+						'orderBy'  => (string) ( $v['order_by'] ?? 'date' ),
+						'author'   => '',
+						'search'   => '',
+						// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- an attribute of core's block, no query.
+						'exclude'  => array(),
+						'sticky'   => '',
+						'inherit'  => false,
+					),
+				),
+				'<div class="wp-block-query">',
+				'</div>',
+			),
+		),
 		'core/separator' => $none + array( 'make' => static fn(): array => array( array(), '<hr class="wp-block-separator has-alpha-channel-opacity"/>', '' ) ),
 	);
 }
@@ -864,6 +910,15 @@ function check_values( string $name, array $values, string $path, array &$errors
 			}
 			continue;
 		}
+		// Core writes the anchor as the id of the block's element.
+		if ( 'anchor' === $key && null !== $type && ! own_field( $name, $key, $spec ) && ! empty( $type->supports['anchor'] ) ) {
+			if ( is_string( $value ) && 1 === preg_match( '/^[^\s#"\'<>&]{1,100}$/Du', $value ) ) {
+				$out[ $key ] = $value;
+			} else {
+				$errors[] = problem_at( $at, 'invalid', __( 'An anchor is one word without spaces and without #.', 'easy-fields' ) );
+			}
+			continue;
+		}
 		if ( in_array( $key, $bound, true ) ) {
 			$errors[] = problem_at( $at, 'bound', __( 'This value is bound to a field. Leave it out.', 'easy-fields' ) );
 			continue;
@@ -886,7 +941,7 @@ function check_values( string $name, array $values, string $path, array &$errors
 		}
 		if ( null !== $static ) {
 			$valid = typed_value( $value, $spec, $key );
-			if ( ! is_wp_error( $valid ) && in_array( $key, array( 'content', 'text', 'items' ), true ) ) {
+			if ( ! is_wp_error( $valid ) && in_array( $key, array( 'content', 'text', 'items', 'title' ), true ) ) {
 				$value = safe_value( $value );
 			}
 			$why   = is_wp_error( $valid ) ? array( 'reason' => 'invalid', 'message' => $valid->get_error_message() ) : null;
@@ -900,6 +955,9 @@ function check_values( string $name, array $values, string $path, array &$errors
 			}
 			if ( null === $why && 'core/image' === $name && 'id' === $key && ( ! wp_attachment_is_image( (int) $value ) || ! current_user_can( 'read_post', (int) $value ) ) ) {
 				$why = array( 'reason' => 'invalid', 'message' => __( 'This ID is not a picture in the library.', 'easy-fields' ) );
+			}
+			if ( null === $why && 'core/query' === $name && 'post_type' === $key && ! is_post_type_viewable( (string) $value ) ) {
+				$why = array( 'reason' => 'invalid', 'message' => __( 'Visitors cannot see posts of this type.', 'easy-fields' ), 'allowed' => listed( array_values( array_filter( get_post_types(), 'is_post_type_viewable' ) ) ) );
 			}
 			if ( null === $why && 'core/block' === $name && ! synced_pattern( (int) $value ) ) {
 				$why = array( 'reason' => 'invalid', 'message' => __( 'This ID is not a published synced pattern that you may read.', 'easy-fields' ), 'allowed' => listed( synced_patterns() ) );
@@ -1028,6 +1086,10 @@ function plan_block( $spec, string $path, array &$errors, array &$imports, int $
 			$errors[] = problem_at( $path . '.style', 'invalid', __( 'This block has no such style.', 'easy-fields' ), style_names( $type_of ) );
 		}
 	}
+	if ( 'core/query' === $name ) {
+		// The editor numbers each list, so that turning the page of one leaves the others alone.
+		$attrs['queryId'] = $count;
+	}
 	$kids   = array();
 	if ( 'core/list' === $name && is_array( $attrs['items'] ?? null ) ) {
 		foreach ( $attrs['items'] as $item ) {
@@ -1035,7 +1097,7 @@ function plan_block( $spec, string $path, array &$errors, array &$imports, int $
 		}
 		unset( $attrs['items'] );
 	}
-	$leaf = array( 'core/paragraph', 'core/heading', 'core/list-item', 'core/image', 'core/button', 'core/separator', 'core/list', 'core/block' );
+	$leaf = array( 'core/paragraph', 'core/heading', 'core/list-item', 'core/image', 'core/button', 'core/separator', 'core/list', 'core/block', 'core/accordion-heading' );
 	if ( is_array( $inner ) && array() !== $inner && in_array( $name, $leaf, true ) ) {
 		$errors[] = problem_at( $path . '.inner', 'not_allowed', __( 'This block holds no inner blocks.', 'easy-fields' ) );
 	}
@@ -1045,9 +1107,14 @@ function plan_block( $spec, string $path, array &$errors, array &$imports, int $
 			$kids[] = $plan;
 		}
 	}
-	$wanted = \UnleashWP\Fields\template_breach( $name, $kids );
+	// A kid that was refused is named already.
+	if ( 'core/accordion-item' === $name && count( $kids ) === count( (array) $inner ) && ACCORDION_ITEM !== array_column( $kids, 'name' ) ) {
+		$errors[] = problem_at( $path . '.inner', 'not_allowed', __( 'An accordion item holds one heading and one panel, in this order.', 'easy-fields' ), ACCORDION_ITEM );
+	}
+	$level  = '';
+	$wanted = \UnleashWP\Fields\template_breach( $name, $kids, $level );
 	if ( null !== $wanted ) {
-		$errors[] = problem_at( $path . '.inner', 'not_allowed', __( 'The template of this block is locked. Send its blocks in the order named, or no inner blocks.', 'easy-fields' ), $wanted );
+		$errors[] = problem_at( $path . $level . '.inner', 'not_allowed', __( 'The template of this block is locked. Send its blocks in the order named, or no inner blocks.', 'easy-fields' ), $wanted );
 	}
 	return array( 'name' => $name, 'attrs' => $attrs, 'kids' => $kids );
 }
@@ -1077,6 +1144,10 @@ function block_of( array $plan, array $ids ): array {
 	$set   = null === $make ? array( $attrs, '', '' ) : $make( $attrs );
 	if ( null !== $make ) {
 		$set[1]  = dressed( $set[1], $attrs );
+		if ( isset( $attrs['anchor'] ) && '' !== $set[1] ) {
+			$set[1]  = (string) preg_replace( '~^<[a-z0-9]+(?: role="[a-z]+")?~', '$0 id="' . esc_attr( $attrs['anchor'] ) . '"', $set[1], 1 );
+			$set[0] += array( 'anchor' => $attrs['anchor'] );
+		}
 		$set[0] += array_intersect_key( $attrs, array_flip( array( 'align', 'layout', 'style', 'backgroundColor', 'textColor', 'gradient', 'className' ) ) );
 		// The editor writes the comment in the order the type registers its attributes.
 		$order  = array_keys( (array) \WP_Block_Type_Registry::get_instance()->get_registered( $plan['name'] )?->attributes );

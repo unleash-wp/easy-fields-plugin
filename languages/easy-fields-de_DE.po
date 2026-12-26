@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Easy Fields 1.0.2\n"
+"Project-Id-Version: Easy Fields 1.1.0\n"
 "Language: de_DE\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -17,11 +17,13 @@ msgid "Create custom fields for posts and pages without code. Built on WordPress
 msgstr "Erstelle eigene Felder für Beiträge und Seiten, ganz ohne Code. Das Plugin baut auf dem WordPress-Core auf, ist schnell eingerichtet und leicht anzupassen."
 
 #: easy-fields.php
+#: library/build/fields.js
 msgid "This field is not available on this site."
 msgstr "Dieses Feld ist auf dieser Website nicht verfügbar."
 
 #. translators: %s: field type name
 #: core.php
+#: library/build/fields.js
 msgid "No active plugin adds the field type \"%s\", so only the plain value is shown. Activate the plugin it comes from."
 msgstr "Kein aktives Plugin liefert den Feldtyp „%s“, deshalb siehst du nur den einfachen Wert. Aktiviere das Plugin, aus dem der Feldtyp stammt."
 
@@ -129,46 +131,56 @@ msgid "The page shows this address embedded."
 msgstr "Die Seite zeigt diese Adresse eingebettet."
 
 #: core.php
+#: library/build/options.js
 msgid "Save Changes"
 msgstr "Änderungen speichern"
 
 #: core.php
+#: library/build/options.js
 msgid "Dismiss this notice."
 msgstr "Diese Meldung ausblenden."
 
 #: core.php
+#: library/build/options.js
 msgid "Settings saved."
 msgstr "Einstellungen gespeichert."
 
 #: core.php
+#: library/build/options.js
 msgid "You have unsaved changes."
 msgstr "Du hast ungespeicherte Änderungen."
 
 #: core.php
+#: library/build/options.js
 msgid "Your changes were not saved. Check the fields and try again."
 msgstr "Deine Änderungen wurden nicht gespeichert. Prüfe die Felder und versuche es noch einmal."
 
 #. translators: %s: the field's label
 #: core.php
+#: library/build/options.js
 #, php-format
 msgid "Your changes were not saved: \"%s\" does not hold a valid value. Correct it and save again."
 msgstr "Deine Änderungen wurden nicht gespeichert: „%s“ enthält keinen gültigen Wert. Korrigiere ihn und speichere noch einmal."
 
 #: core.php
+#: library/build/options.js
 msgid "The settings could not be loaded. Reload the page to try again."
 msgstr "Die Einstellungen konnten nicht geladen werden. Lade die Seite neu und versuche es noch einmal."
 
 #. translators: %s: the field's label
 #: core.php
+#: library/build/options.js
 #, php-format
 msgid "Your changes were not saved: WordPress or another plugin already keeps a value where \"%s\" would be stored."
 msgstr "Deine Änderungen wurden nicht gespeichert: WordPress oder ein anderes Plugin speichert schon einen Wert dort, wo „%s“ gespeichert würde."
 
 #: core.php
+#: library/build/options.js
 msgid "WordPress or another plugin manages this value, so there is nothing for you to do here."
 msgstr "Diesen Wert verwaltet WordPress oder ein anderes Plugin, du musst hier nichts tun."
 
 #: core.php
+#: library/build/options.js
 msgid "This value is not valid."
 msgstr "Dieser Wert ist nicht gültig."
 
@@ -616,14 +628,17 @@ msgid "Nothing is saved or sent in a preview."
 msgstr "In einer Vorschau wird nichts gespeichert oder gesendet."
 
 #: core.php
+#: library/build/fields.js
 msgid "Edit fields"
 msgstr "Felder bearbeiten"
 
 #: core.php build/link.js
+#: library/build/fields.js
 msgid "Edit"
 msgstr "Bearbeiten"
 
 #: core.php
+#: library/build/fields.js
 msgid "Fill in the fields to show this block."
 msgstr "Fülle die Felder aus, damit der Block erscheint."
 
@@ -636,26 +651,33 @@ msgid "Where editors fill the fields: \"sidebar\" (the default), \"inline\" in t
 msgstr "Wo Redakteure die Felder ausfüllen: \"sidebar\" (Standard), \"inline\" im Block, \"panel\" daneben oder \"live\" in der Vorschau."
 
 #: core.php
+#: library/build/fields.js
 msgid "Escape discards the change."
 msgstr "Esc verwirft deine Änderung."
 
 #: core.php
+#: library/build/fields.js
 msgid "Settings"
 msgstr "Einstellungen"
 
 #: core.php build/wysiwyg.js
+#: library/build/fields.js
 msgid "Done"
 msgstr "Fertig"
 
 #: core.php
+#: library/build/ui.js
 msgid "Search"
 msgstr "Suchen"
 
 #: core.php
+#: library/build/ui.js
 msgid "Load more"
 msgstr "Mehr laden"
 
 #: core.php library/build/options.js
+#: library/build/options.js
+#: library/build/ui.js
 msgid "Loading…"
 msgstr "Wird geladen …"
 
@@ -705,11 +727,13 @@ msgid "remove render.php, or read the fields in a render_block filter"
 msgstr "entferne render.php oder lies die Felder in einem render_block-Filter"
 
 #: core.php
+#: library/build/fields.js
 #, php-format
 msgid "Saving is paused. Fill in the required fields: %s."
 msgstr "Speichern ist pausiert. Fülle die Pflichtfelder aus: %s."
 
 #: core.php
+#: library/build/options.js
 #, php-format
 msgid "Your changes were not saved. Fill in the required fields: %s."
 msgstr "Deine Änderungen wurden nicht gespeichert. Fülle die Pflichtfelder aus: %s."
@@ -797,32 +821,38 @@ msgstr "\"%1$s\" ist kein Feldtyp, den diese Website kennt; %2$s"
 
 #. translators: %s: the names of the fields a restored revision does not change
 #: core.php
+#: library/build/fields.js
 #, php-format
 msgid "Restoring this revision keeps the current value of: %s. Its own value is not valid now."
 msgstr "Beim Wiederherstellen dieser Revision bleibt der aktuelle Wert erhalten bei: %s. Ihr eigener Wert ist jetzt nicht mehr gültig."
 
 #. translators: %s: the names of the hidden fields that were not saved
 #: core.php
+#: library/build/fields.js
 #, php-format
 msgid "Saved, except for hidden fields whose value is not valid: %s. Show them to correct the value."
 msgstr "Gespeichert, außer ausgeblendeten Feldern mit ungültigem Wert: %s. Blende sie ein, um den Wert zu korrigieren."
 
 #: core.php
+#: library/build/options.js
 msgid "This value could not be loaded from the database. Reload the page to try again."
 msgstr "Dieser Wert konnte nicht aus der Datenbank geladen werden. Lade die Seite neu und versuche es noch einmal."
 
 #: core.php
+#: library/build/options.js
 msgid "Your changes were not saved because of a database error. Save again."
 msgstr "Deine Änderungen wurden wegen eines Datenbankfehlers nicht gespeichert. Speichere noch einmal."
 
 #. translators: %s: the field's label
 #: core.php
+#: library/build/options.js
 #, php-format
 msgid "\"%s\" could not be stored. Save again."
 msgstr "„%s“ konnte nicht gespeichert werden. Speichere noch einmal."
 
 #. translators: 1: the field's label, 2: the names of the fields saved before it
 #: core.php
+#: library/build/options.js
 #, php-format
 msgid "\"%1$s\" could not be stored. These fields were saved: %2$s. Save again."
 msgstr "„%1$s“ konnte nicht gespeichert werden. Diese Felder wurden gespeichert: %2$s. Speichere noch einmal."
@@ -848,8 +878,8 @@ msgstr "Kein aktives Plugin bringt den Feldtyp „%1$s“ mit. %2$s"
 #. translators: 1: the field's name, 2: the option's name
 #: library/options.php
 #, php-format
-msgid "%1$s is not written: the option %2$s exists without the reference Easy Fields keeps for its fields, so it may belong to another plugin. Seed values with easy_fields_update_option() instead of update_option(); to keep this one, delete the option and write it again that way. Delete it only if you are certain no other plugin uses it, and back it up first."
-msgstr "%1$s wurde nicht geschrieben: Die Option %2$s existiert ohne die Referenz, die Easy Fields für seine Felder anlegt, sie kann also einem anderen Plugin gehören. Lege Werte mit easy_fields_update_option() statt update_option() an; um diesen zu behalten, lösche die Option und schreibe sie auf diesem Weg neu. Lösche sie nur, wenn du sicher bist, dass kein anderes Plugin sie nutzt, und sichere sie vorher."
+msgid "%1$s is not written: the option %2$s exists without the reference that is stored with a field, so it may belong to another plugin. Seed values with easy_fields_update_option() instead of update_option(); to keep this one, delete the option and write it again that way. Delete it only if you are certain no other plugin uses it, and back it up first."
+msgstr "%1$s wurde nicht geschrieben: Die Option %2$s existiert ohne die Referenz, die mit einem Feld gespeichert wird, sie kann also einem anderen Plugin gehören. Lege Werte mit easy_fields_update_option() statt update_option() an; um diesen zu behalten, lösche die Option und schreibe sie auf diesem Weg neu. Lösche sie nur, wenn du sicher bist, dass kein anderes Plugin sie nutzt, und sichere sie vorher."
 
 #. translators: %s: the field's name
 #: library/options.php
@@ -1136,8 +1166,8 @@ msgid "The block name, such as core/heading or acme/card."
 msgstr "Der Blockname, zum Beispiel core/heading oder acme/card."
 
 #: fields/abilities/pages.php
-msgid "Blocks inside this one, with the same keys. For core/group, core/columns, core/column, core/buttons and blocks that take inner blocks."
-msgstr "Blöcke in diesem Block, mit denselben Schlüsseln. Für core/group, core/columns, core/column, core/buttons und Blöcke, die innere Blöcke aufnehmen."
+msgid "Blocks inside this one, with the same keys. For core/group, core/columns, core/column, core/buttons, core/accordion, core/query and blocks that take inner blocks."
+msgstr "Blöcke in diesem Block, mit denselben Schlüsseln. Für core/group, core/columns, core/column, core/buttons, core/accordion, core/query und Blöcke, die innere Blöcke aufnehmen."
 
 #: fields/abilities/pages.php
 msgid "Build a page"
@@ -1496,8 +1526,8 @@ msgid "Post types whose posts get the fields."
 msgstr "Inhaltstypen, deren Beiträge die Felder bekommen."
 
 #: screen/abilities.php
-msgid "In the sidebar or below the content."
-msgstr "In der Seitenleiste oder unter dem Inhalt."
+msgid "In the sidebar, below the content, or in a window the sidebar opens."
+msgstr "In der Seitenleiste, unter dem Inhalt oder in einem Fenster, das die Seitenleiste öffnet."
 
 #: screen/abilities.php
 msgid "True hides the whole group in the editor only. Its values stay, and the site shows them as before."
@@ -1786,6 +1816,10 @@ msgid "Meta box"
 msgstr "Metabox"
 
 #: screen/edit.php
+msgid "Window"
+msgstr "Fenster"
+
+#: screen/edit.php
 msgid "Active"
 msgstr "Aktiv"
 
@@ -1994,6 +2028,10 @@ msgid "Copy \"%s\""
 msgstr "„%s“ kopieren"
 
 #: src/screen.jsx
+msgid "To show it, connect \"url\" in an image or a button."
+msgstr "Zum Anzeigen im Bild oder Button „url“ verbinden."
+
+#: src/screen.jsx
 msgid "To show it, connect \"content\" in a paragraph."
 msgstr "Zum Anzeigen im Absatz „content“ verbinden."
 
@@ -2170,8 +2208,8 @@ msgid "Browse all"
 msgstr "Alle durchsuchen"
 
 #: fields/abilities/pages.php
-msgid "The values of the block, by attribute key. core/paragraph: content. core/heading: content, level. core/list: items, ordered. core/image: id or url, alt, size. core/button: text, url. A picture field takes an ID or a public URL. core/group, core/columns, core/column and blocks with the support also take align, layout, spacing, backgroundColor, textColor and gradient, as preset slugs."
-msgstr "Die Werte des Blocks, nach Attributschlüssel. core/paragraph: content. core/heading: content, level. core/list: items, ordered. core/image: id oder url, alt, size. core/button: text, url. Ein Bildfeld nimmt eine ID oder eine öffentliche URL. core/group, core/columns, core/column und Blöcke mit dem passenden Support nehmen auch align, layout, spacing, backgroundColor, textColor und gradient, als Preset-Slugs."
+msgid "The values of the block, by attribute key. core/paragraph: content. core/heading: content, level. core/list: items, ordered. core/image: id or url, alt, size. core/button: text, url. core/accordion: autoclose; inside it core/accordion-item: openByDefault, with core/accordion-heading: title, level and core/accordion-panel, which holds the blocks. core/query: post_type, per_page, offset, order, order_by; inside it core/post-template with core/post-title, core/post-excerpt and the like. core/block: ref, the ID of a synced pattern. Most blocks take anchor. A picture field takes an ID or a public URL. core/group, core/columns, core/column and blocks with the support also take align, layout, spacing, backgroundColor, textColor and gradient, as preset slugs."
+msgstr "Die Werte des Blocks, nach Attributschlüssel. core/paragraph: content. core/heading: content, level. core/list: items, ordered. core/image: id oder url, alt, size. core/button: text, url. core/accordion: autoclose; darin core/accordion-item: openByDefault, mit core/accordion-heading: title, level und core/accordion-panel, das die Blöcke enthält. core/query: post_type, per_page, offset, order, order_by; darin core/post-template mit core/post-title, core/post-excerpt und ähnlichen. core/block: ref, die ID einer synchronisierten Vorlage. Die meisten Blöcke nehmen anchor. Ein Bildfeld nimmt eine ID oder eine öffentliche URL. core/group, core/columns, core/column und Blöcke mit dem passenden Support nehmen auch align, layout, spacing, backgroundColor, textColor und gradient, als Preset-Slugs."
 
 #: fields/abilities/pages.php
 msgid "Creates a page, or a post of another type, with its fields and a list of blocks, and no block markup to write. It can set the featured image, terms, excerpt, date, order and template too. With replace and version it builds an existing page anew under its ID; the old one stays a revision, which holds title, blocks and excerpt, but not fields, terms or the featured image. Every value is checked first; when one is wrong nothing is saved and the reply names its path, the reason and what is allowed. A new page is a draft unless you ask for more and may publish. Send dry_run first for a large page."
@@ -2358,3 +2396,25 @@ msgstr "Code eines Plugins oder des Themes hat diesen Aufruf mit einem Fehler ab
 #: fields/abilities/pages.php
 msgid "Nothing was saved: someone changed, opened or deleted this post while the call ran. Read the post again before you repeat the call."
 msgstr "Es wurde nichts gespeichert: Jemand hat diesen Beitrag geändert, geöffnet oder gelöscht, während der Aufruf lief. Lies den Beitrag neu, bevor du den Aufruf wiederholst."
+
+#. translators: %s: the names of the fields that are not shown
+#: library/post-fields.php
+#, php-format
+msgid "Rename %s so it can be shown here: another field already stores values under this name."
+msgstr "Benenne %s um, damit das Feld hier erscheint: Ein anderes Feld speichert schon Werte unter diesem Namen."
+
+#: fields/abilities/pages.php
+msgid "An anchor is one word without spaces and without #."
+msgstr "Ein Anker ist ein Wort ohne Leerzeichen und ohne #."
+
+#: fields/abilities/pages.php
+msgid "Visitors cannot see posts of this type."
+msgstr "Besucher können Beiträge dieses Typs nicht sehen."
+
+#: fields/abilities/pages.php
+msgid "An accordion item holds one heading and one panel, in this order."
+msgstr "Ein Akkordeon-Eintrag enthält eine Überschrift und einen Bereich, in dieser Reihenfolge."
+
+#: library/build/options.js
+msgid "This option was stored without this form and may belong to another plugin, so it stays as it is. If it is yours, note its value, delete it and store the value with easy_fields_update_option(). If not, give this field another name."
+msgstr "Diese Option wurde ohne dieses Formular gespeichert und gehört vielleicht zu einem anderen Plugin, deshalb bleibt sie unverändert. Wenn sie dir gehört, notiere ihren Wert, lösche sie und speichere den Wert mit easy_fields_update_option(). Wenn nicht, gib diesem Feld einen anderen Namen."

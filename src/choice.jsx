@@ -20,6 +20,8 @@ import { useLayoutEffect, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
 const fields = window.unleashwp && window.unleashwp.fields;
+const linked = ( text ) =>
+	fields && fields.linked ? fields.linked( text ) : text;
 // Experimental in 7.2: the stable name wins once core has it.
 const ToggleGroupControl =
 	StableToggleGroupControl || __experimentalToggleGroupControl;
@@ -493,7 +495,7 @@ function TrueFalseField( props ) {
 			aria-label={
 				message ? props.field.label + ': ' + message : undefined
 			}
-			help={ props.field.help }
+			help={ linked( props.field.help ) }
 			checked={ true === ( props.data || {} )[ props.field.id ] }
 			disabled={ !! props.disabled }
 			onChange={ ( on ) => {

@@ -1202,6 +1202,18 @@ function update_options_values( $input = null ) {
 	$skipped         = (array) ( $data['skipped'] ?? array() );
 	$out['rejected'] = skipped( $skipped, $refused );
 	$out['written']  = array_map( 'strval', array_keys( array_diff_key( $ok, array_flip( $skipped ) ) ) );
+	foreach ( $out['written'] as $at => $key ) {
+		if ( ! Lib\store_default( $page, $key, $ok[ $key ] ) ) {
+			unset( $out['written'][ $at ] );
+			$out['rejected'][] = array(
+				'key'     => $key,
+				'reason'  => 'not_saved',
+				/* translators: %s: the field's name */
+				'message' => sprintf( __( 'WordPress could not store %s. Try again.', 'easy-fields' ), $key ),
+			);
+		}
+	}
+	$out['written'] = array_values( $out['written'] );
 	return fit( $out, (array) ( $data['values'] ?? array() ), $out['written'] );
 }
 

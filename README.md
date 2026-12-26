@@ -40,6 +40,23 @@ return array(
 With `'html' => true` a value comes back escaped. All other values are clean but not escaped, so escape them where
 you print them. More blocks and fields are in [examples](examples).
 
+## Field types
+
+| What you want | `'type' =>` |
+|---|---|
+| One line of text, a longer text, rich text | `string`, `textarea`, `wysiwyg` |
+| Number, whole number | `number`, `integer` |
+| Yes or no | `true_false` |
+| One choice, several choices | `select`, `radio`, `button_group`, `checkbox` |
+| Image, file, embedded video | `image`, `file`, `oembed` |
+| Link, web address, email, phone number | `link`, `url`, `email`, `tel` |
+| Color | `color` |
+| Date, date with time, time | `date_picker`, `date_time_picker`, `time_picker` |
+| Tabs, sections and notes in the form | `tab`, `accordion`, `message` |
+
+With WP-CLI, `wp easy-fields scaffold block acme/card --fields="photo:image,claim:string"` prints a block to start from
+and `wp easy-fields check` finds mistakes in it.
+
 ## Install
 
 Download this repository as a ZIP, or clone it into `wp-content/plugins/easy-fields`, then activate **Easy Fields**.

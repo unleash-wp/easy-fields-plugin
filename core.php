@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EASY_FIELDS_VERSION', '1.0.2' );
+define( 'EASY_FIELDS_VERSION', '1.1.0' );
 
 // Another plugin's newer copy may be the one that loads.
 require_once __DIR__ . '/library/bootstrap.php';
@@ -163,7 +163,7 @@ add_action( 'admin_enqueue_scripts', 'easy_fields_options_texts', 11 );
 
 // The library's scripts use the plugin's text domain.
 function easy_fields_library_translations(): void {
-	foreach ( array( 'unleashwp-fields', 'unleashwp-fields-options' ) as $handle ) {
+	foreach ( array( 'unleashwp-fields', 'unleashwp-fields-ui', 'unleashwp-fields-options' ) as $handle ) {
 		if ( wp_script_is( $handle, 'registered' ) ) {
 			wp_set_script_translations( $handle, 'easy-fields', dirname( EASY_FIELDS_FILE ) . '/languages' );
 		}

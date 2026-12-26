@@ -18,6 +18,8 @@ const OPTION = 'easy_fields_screen_groups';
 // "post type, field ID" => its type, also of fields that were removed: their values are still there, and only this type
 // fits them.
 const SEEN = 'easy_fields_screen_field_types';
+// The size from which WordPress itself no longer loads an option on every request.
+const AUTOLOAD_MAX = 150000;
 
 const TYPES = array( 'string', 'textarea', 'wysiwyg', 'number', 'email', 'tel', 'url', 'link', 'select', 'radio', 'button_group', 'checkbox', 'true_false', 'image', 'file', 'oembed', 'color', 'date_picker', 'date_time_picker', 'time_picker' );
 
@@ -191,7 +193,8 @@ function sync_now(): void {
 		}
 	}
 	update_option( SEEN, $seen, false );
-	update_option( OPTION, $groups, true );
+	// Read on every request, so loaded with the others while it is small; above that it costs one query of its own.
+	update_option( OPTION, $groups, strlen( maybe_serialize( $groups ) ) <= AUTOLOAD_MAX );
 	if ( $first ) {
 		return;
 	}
@@ -325,6 +328,22 @@ function settings( ?bool $hold = null ): array {
 	return $settings;
 }
 
+/**
+ * The types visitors can be shown without a template. An image or a date needs a binding source of its own, so whoever
+ * brings one adds them.
+ *
+ * @return list<string>
+ */
+function public_types(): array {
+	/**
+	 * More field types whose values a field group may show to visitors.
+	 *
+	 * @param list<string> $types
+	 */
+	$types = apply_filters( 'easy_fields_screen_public_types', TEXT_TYPES );
+	return is_array( $types ) ? array_values( array_unique( array_merge( TEXT_TYPES, array_filter( $types, 'is_string' ) ) ) ) : TEXT_TYPES;
+}
+
 /** @return list<string> the types a stored field can have, without those of the theme and other plugins */
 function known_types(): array {
 	return array_values( array_unique( array_merge( TYPES, ...array_values( array_column( settings(), 'types' ) ) ) ) );
@@ -365,7 +384,7 @@ function check_settings( array $field, array $values, array $context = array() )
 function definition( array $field, bool $checked = false ): array {
 	$out = array_intersect_key( $field, array_flip( array( 'type', 'label', 'help', 'required', 'public', 'choices' ) ) );
 	// The form checks this too, but an import or another plugin can write the meta directly.
-	$out['public'] = true === ( $field['public'] ?? false ) && in_array( $field['type'], TEXT_TYPES, true );
+	$out['public'] = true === ( $field['public'] ?? false ) && in_array( $field['type'], public_types(), true );
 	if ( is_array( $out['choices'] ?? null ) ) {
 		$out['choices'] = array_map( __NAMESPACE__ . '\\choice', array_values( array_filter( $out['choices'], 'is_string' ) ) );
 	}
@@ -445,26 +464,46 @@ add_action( 'add_meta_boxes', __NAMESPACE__ . '\\hide_off', 0, 0 );
 add_action( 'enqueue_block_editor_assets', __NAMESPACE__ . '\\hide_off', 0 );
 
 /**
- * Of two IDs that differ only in capitals the first registers; an import can bring the second one.
+ * Of two IDs that differ only in capitals the first registers; an import can bring the second one. The database takes
+ * both for one key, so this also holds against a key of another plugin and the stored keys of rows. The library itself
+ * refuses the same spelling and says so.
  *
  * @param array<string,array<string,mixed>> $fields
  * @return array<string,array<string,mixed>>
  */
 function without_twins( array $fields, string $post_type ): array {
 	$first = array();
+	$holds = array();
 	foreach ( \UnleashWP\Fields\post_groups()[ $post_type ] ?? array() as $group ) {
-		foreach ( array_keys( $group['fields'] ) as $name ) {
+		foreach ( $group['fields'] as $name => $field ) {
+			$first[ key( (string) $name ) ] ??= $name;
+			$holds[ key( (string) $name ) ] ??= \UnleashWP\Fields\composite( $field );
+		}
+	}
+	foreach ( array_keys( get_registered_meta_keys( 'post', $post_type ) + get_registered_meta_keys( 'post' ) ) as $name ) {
+		if ( \UnleashWP\Fields\foreign_meta( $post_type, (string) $name ) ) {
 			$first[ key( (string) $name ) ] ??= $name;
 		}
 	}
-	return array_filter(
-		$fields,
-		static function ( string $name ) use ( &$first ): bool {
-			$first[ key( $name ) ] ??= $name;
-			return $name === $first[ key( $name ) ];
-		},
-		ARRAY_FILTER_USE_KEY
-	);
+	$out = array();
+	foreach ( $fields as $name => $field ) {
+		$name = (string) $name;
+		$low  = key( $name );
+		$rows = \UnleashWP\Fields\composite( $field );
+		if ( $name !== ( $first[ $low ] ??= $name ) || ( $name !== $low && null !== \UnleashWP\Fields\key_clash( $low, $rows, $holds ) ) ) {
+			continue;
+		}
+		$holds[ $low ] ??= $rows;
+		$out[ $name ]    = $field;
+	}
+	return $out;
+}
+
+const POSITIONS = array( 'sidebar', 'main', 'modal' );
+
+/** @param array<string,mixed> $group */
+function position( array $group ): string {
+	return in_array( $group['position'] ?? null, POSITIONS, true ) ? $group['position'] : 'sidebar';
 }
 
 function register(): void {
@@ -490,7 +529,7 @@ function register(): void {
 					array(
 						'title'    => $group['title'],
 						'name'     => group_name( $id ),
-						'position' => 'main' === ( $group['position'] ?? '' ) ? 'main' : 'sidebar',
+						'position' => position( $group ),
 					)
 				);
 			}

@@ -40,6 +40,9 @@ function spent( ?int $set = null ): int {
 
 const NAMES_SAID = 20;
 
+// Every type a site is likely to have fits; one left out of the list reads as one that does not exist.
+const TYPES_SAID = 60;
+
 /** @param list<string> $valid */
 function nearest( string $wrong, array $valid ): ?string {
 	if ( strlen( $wrong ) > NAME_MAX ) {
@@ -73,10 +76,10 @@ function suggest( string $wrong, array $valid ): string {
 	return 'did you mean "' . $near . '"? ';
 }
 
-function quoted( array $names ): string {
-	$rest = count( $names ) - NAMES_SAID;
+function quoted( array $names, int $most = NAMES_SAID ): string {
+	$rest = count( $names ) - $most;
 	// A name past NAME_MAX is shown by its start, so a hint stays small.
-	$said = array_map( static fn( $name ): string => strlen( (string) $name ) > NAME_MAX ? substr( (string) $name, 0, NAME_MAX ) . '...' : (string) $name, array_slice( $names, 0, NAMES_SAID ) );
+	$said = array_map( static fn( $name ): string => strlen( (string) $name ) > NAME_MAX ? substr( (string) $name, 0, NAME_MAX ) . '...' : (string) $name, array_slice( $names, 0, $most ) );
 	return '"' . implode( '", "', $said ) . '"' . ( $rest > 0 ? ' and ' . $rest . ' more' : '' );
 }
 
@@ -243,6 +246,23 @@ const TYPE_ALIASES = array(
 	'toggle' => 'true_false',
 	'switch' => 'true_false',
 	'text'   => 'string',
+	// The words of the readme and of everyday speech.
+	'time'      => 'time_picker',
+	'date'      => 'date_picker',
+	'datetime'  => 'date_time_picker',
+	'date_time' => 'date_time_picker',
+	'rich text' => 'wysiwyg',
+	'richtext'  => 'wysiwyg',
+	'rich_text' => 'wysiwyg',
+	'editor'    => 'wysiwyg',
+	'phone'     => 'tel',
+	'telephone' => 'tel',
+	'phone number' => 'tel',
+	'mail'      => 'email',
+	'dropdown'  => 'select',
+	'embed'     => 'oembed',
+	'video'     => 'oembed',
+	'bool'      => 'boolean',
 );
 
 function type_hint( string $type, array $known ): string {
@@ -256,7 +276,7 @@ function type_hint( string $type, array $known ): string {
 	}
 	$alias = TYPE_ALIASES[ strtolower( $type ) ] ?? null;
 	$guess = null !== $alias && in_array( $alias, $known, true ) ? 'did you mean "' . $alias . '"? ' : suggest( $type, $known );
-	return $guess . 'use one of ' . quoted( $known );
+	return $guess . 'use one of ' . quoted( $known, TYPES_SAID );
 }
 
 // Codes the check says without failing: nothing is broken, a promise is only not kept.
@@ -325,7 +345,7 @@ const REST_SCHEMA_KEYS = array( 'title', 'description', 'default', 'type', 'form
 
 /** @return list<string> */
 function core_field_keys( string $type ): array {
-	$ours = array_merge( \UnleashWP\Fields\ATTRIBUTE_KEYS, \UnleashWP\Fields\COMMON_OPTIONS, array( \UnleashWP\Fields\RULE_OPTION, \UnleashWP\Fields\OUTPUT_OPTION, \UnleashWP\Fields\TAB_OPTION, \UnleashWP\Fields\EDIT_IN_OPTION ) );
+	$ours = array_merge( \UnleashWP\Fields\ATTRIBUTE_KEYS, \UnleashWP\Fields\COMMON_OPTIONS, array( \UnleashWP\Fields\RULE_OPTION, \UnleashWP\Fields\OUTPUT_OPTION, \UnleashWP\Fields\TAB_OPTION, \UnleashWP\Fields\EDIT_IN_OPTION, \UnleashWP\Fields\WIDTH_OPTION, \UnleashWP\Fields\GLOBAL_OPTION ) );
 	foreach ( catalogue_core() as $entry ) {
 		if ( $entry['name'] === $type ) {
 			$ours = array_merge( array_keys( describe( $type, array( $entry ) )['schema']['properties'] ?? array() ), $ours );
@@ -356,7 +376,7 @@ function core_field_problems( array $field ): array {
 	$type     = (string) $field['type'];
 	$valid    = core_field_keys( $type );
 	$problems = array();
-	foreach ( array( 'help', 'required', 'validate', 'dynamic', 'tab', \UnleashWP\Fields\EDIT_IN_OPTION, \UnleashWP\Fields\OUTPUT_OPTION ) as $key ) {
+	foreach ( array( 'help', 'required', 'validate', 'dynamic', 'tab', \UnleashWP\Fields\EDIT_IN_OPTION, \UnleashWP\Fields\WIDTH_OPTION, \UnleashWP\Fields\GLOBAL_OPTION, \UnleashWP\Fields\OUTPUT_OPTION ) as $key ) {
 		// An object's "required" may be the JSON Schema list of its keys.
 		if ( ! array_key_exists( $key, $field ) || ( 'required' === $key && 'object' === $type && is_array( $field[ $key ] ) ) ) {
 			continue;
@@ -508,6 +528,12 @@ function describe( string $name, ?array $catalogue = null ): ?array {
 				'type' => 'string',
 				'enum' => array( 'sidebar' ),
 			);
+			$props[ \UnleashWP\Fields\WIDTH_OPTION ] = array(
+				'type'    => 'integer',
+				'minimum' => \UnleashWP\Fields\WIDTH_LEAST,
+				'maximum' => 100,
+			);
+			$props[ \UnleashWP\Fields\GLOBAL_OPTION ] = array( 'type' => 'string' );
 		}
 		$props['conditions'] = array(
 			'type'  => 'array',

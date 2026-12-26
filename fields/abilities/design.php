@@ -230,7 +230,7 @@ function dressed( string $markup, array $attrs ): string {
 		return $markup;
 	}
 	return (string) preg_replace_callback(
-		'~^<([a-z0-9]+)(?: class="([^"]*)")?~',
+		'~^<([a-z0-9]+(?: role="[a-z]+")?)(?: class="([^"]*)")?~',
 		static fn( array $m ): string => '<' . $m[1] . ( '' === trim( ( $m[2] ?? '' ) . implode( ' ', $classes ) ) ? '' : ' class="' . esc_attr( trim( ( $m[2] ?? '' ) . ' ' . implode( ' ', $classes ) ) ) . '"' ) . ( '' === $css ? '' : ' style="' . esc_attr( rtrim( $css, ';' ) ) . '"' ),
 		$markup,
 		1

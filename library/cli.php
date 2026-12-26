@@ -291,6 +291,15 @@ function block_file( string $file, string $namespace, ?string $render, array &$n
 		return array_merge( $first, with_file( $short, array( \UnleashWP\Fields\folder_problem( 'folder_name_taken', $file, $name ) ) ) );
 	}
 	$names[ $name ] = true;
+	$theirs         = \UnleashWP\Fields\theme_render_folder( $args, $name );
+	$made_for       = $args[ \UnleashWP\Fields\THEME_RENDER_KEY ] ?? null;
+	unset( $args[ \UnleashWP\Fields\THEME_RENDER_KEY ] );
+	if ( null !== $theirs && null !== \UnleashWP\Fields\child_file( $theirs, 'render.php' ) ) {
+		$render = $theirs . '/render.php';
+		$old    = \UnleashWP\Fields\theme_render_old( $made_for, $render );
+		$first  = null === $old ? $first : array_merge( $first, with_file( \UnleashWP\Fields\short_path( $render ), array( $old ) ) );
+		unset( $args['render_callback'] );
+	}
 	if ( null !== $render && ! isset( $args['render_callback'] ) ) {
 		$args['render_callback'] = \UnleashWP\Fields\render_file( $render );
 	}
@@ -383,6 +392,12 @@ function code( array $folder_blocks, array &$looked ): array {
 			$inner = \UnleashWP\Fields\inner_blocks()[ $name ] ?? null;
 			// "help" or "toolbar" alone draw a block of core types too, which no marker shows.
 			if ( null === $mode && null === $inner && ! isset( \UnleashWP\Fields\recorded()[ $name ] ) && ! ours( is_array( $type->attributes ) ? $type->attributes : array() ) ) {
+				$by_hand = hand_settings( $type );
+				if ( array() !== $by_hand ) {
+					++$looked['code'];
+					$out = array_merge( $out, with_file( 'block:' . $name, $by_hand ) );
+					continue;
+				}
 				if ( ! str_starts_with( $name, 'core/' ) ) {
 					$looked['skipped'][] = $name;
 				}
@@ -410,6 +425,23 @@ function code( array $folder_blocks, array &$looked ): array {
 		foreach ( $groups as $name => $group ) {
 			++$looked['groups'];
 			$out = array_merge( $out, with_file( 'options:' . $slug . '/' . $name, validate\group( $group['fields'] ) ) );
+		}
+	}
+	return $out;
+}
+
+/**
+ * "help" or "toolbar" on an attribute written by hand: WordPress draws the field and reads neither.
+ *
+ * @return list<array<string,mixed>>
+ */
+function hand_settings( \WP_Block_Type $type ): array {
+	$out = array();
+	foreach ( empty( $type->supports['autoRegister'] ) || ! is_array( $type->attributes ) ? array() : $type->attributes as $key => $attribute ) {
+		foreach ( array( 'help', 'toolbar' ) as $setting ) {
+			if ( is_array( $attribute ) && ! empty( $attribute[ $setting ] ) ) {
+				$out[] = validate\problem( 'attributes.' . $key . '.' . $setting, 'settings_without_fields', '"' . $setting . '" does nothing here, as WordPress draws the fields of this block', 'define the fields under "' . \UnleashWP\Fields\FIELDS_KEY . '"' );
+			}
 		}
 	}
 	return $out;
@@ -490,7 +522,108 @@ function render( array $args, array $assoc ): void {
 	\WP_CLI::line( (string) $html['html'] );
 }
 
+/**
+ * Prints the starting files of a block, of fields, of an options page or of a field type, or writes them.
+ *
+ * ## OPTIONS
+ *
+ * <what>
+ * : block, fields, options-page or field-type.
+ *
+ * <name>
+ * : The block ("acme/card"), the post type, the menu slug or the field type ("acme/stars").
+ *
+ * [--title=<title>]
+ * : The title of the block or of the options page.
+ *
+ * [--fields=<fields>]
+ * : "photo:image,claim:string" or a JSON list of { name, type, label, ... }. wp easy-fields check names the types.
+ *
+ * [--data-type=<type>]
+ * : Of a field type: string (default), integer, number or boolean.
+ *
+ * [--dir=<folder>]
+ * : Write the files below this folder, such as your theme. A file that exists is never touched. Without it they are printed.
+ *
+ * ## EXAMPLES
+ *
+ *     wp easy-fields scaffold block acme/card --title="Card" --fields="photo:image,claim:string"
+ *     wp easy-fields scaffold fields page --fields="lead:textarea" --dir=wp-content/themes/my-theme
+ *
+ * @param list<string>        $args
+ * @param array<string,mixed> $assoc
+ */
+function scaffold( array $args, array $assoc ): void {
+	$name  = (string) ( $args[1] ?? '' );
+	$title = $assoc['title'] ?? null;
+	$list  = field_words( $assoc['fields'] ?? null );
+	$makes = array(
+		'block'        => static fn(): array => \UnleashWP\Fields\scaffold\block( array( 'name' => $name, 'title' => $title ?? ucfirst( str_replace( '-', ' ', (string) substr( (string) strrchr( '/' . $name, '/' ), 1 ) ) ), 'fields' => $list, 'namespace' => function_exists( 'get_template' ) ? \UnleashWP\Fields\block_namespace( get_template() ) : 'theme' ) ),
+		'fields'       => static fn(): array => \UnleashWP\Fields\scaffold\fields( array( 'post_type' => $name, 'fields' => $list ) ),
+		'options-page' => static fn(): array => \UnleashWP\Fields\scaffold\options_page( array( 'menu_slug' => $name, 'page_title' => $title ?? ucfirst( str_replace( '-', ' ', $name ) ), 'fields' => $list ) ),
+		'field-type'   => static fn(): array => \UnleashWP\Fields\scaffold\field_type( array( 'name' => $name, 'data_type' => $assoc['data-type'] ?? 'string' ) ),
+	);
+	$make = $makes[ $args[0] ?? '' ] ?? null;
+	if ( null === $make || 2 !== count( $args ) || array() !== array_diff_key( $assoc, array_flip( array( 'title', 'fields', 'data-type', 'dir' ) ) ) ) {
+		\WP_CLI::error( 'Say what to make and its name: wp easy-fields scaffold block|fields|options-page|field-type <name> [--title=] [--fields=] [--data-type=] [--dir=].', 2 );
+		return;
+	}
+	$made = $make();
+	foreach ( $made['problems'] as $p ) {
+		\WP_CLI::line( ( '' === $p['path'] ? '' : $p['path'] . ' ' ) . $p['code'] . ' ' . $p['message'] . ( '' === $p['hint'] ? '' : ' (' . $p['hint'] . ')' ) );
+	}
+	if ( array() !== $made['problems'] ) {
+		\WP_CLI::halt( 1 );
+		return;
+	}
+	if ( ! isset( $assoc['dir'] ) ) {
+		foreach ( $made['files'] as $file ) {
+			\WP_CLI::line( '=== ' . $file['path'] );
+			\WP_CLI::line( $file['content'] );
+		}
+		return;
+	}
+	$dir = is_string( $assoc['dir'] ) ? realpath( $assoc['dir'] ) : false;
+	if ( false === $dir || ! is_dir( $dir ) ) {
+		\WP_CLI::error( 'The folder of --dir does not exist.', 2 );
+		return;
+	}
+	// All or nothing: half a block beside someone's own file helps nobody.
+	foreach ( $made['files'] as $file ) {
+		if ( file_exists( $dir . '/' . $file['path'] ) || is_link( $dir . '/' . $file['path'] ) ) {
+			\WP_CLI::error( $file['path'] . ' exists already, so nothing was written. Choose another name or folder.', 1 );
+			return;
+		}
+	}
+	foreach ( $made['files'] as $file ) {
+		$path = $dir . '/' . $file['path'];
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- a developer's own shell, as wp scaffold.
+		if ( ! wp_mkdir_p( dirname( $path ) ) || false === file_put_contents( $path, $file['content'] ) ) {
+			\WP_CLI::error( $file['path'] . ' could not be written.', 1 );
+			return;
+		}
+		\WP_CLI::line( 'Wrote ' . $file['path'] );
+	}
+}
+
+/** @return mixed a list of fields; what is no list goes on as it is, and the scaffold says what is wrong */
+function field_words( mixed $words ): mixed {
+	if ( ! is_string( $words ) ) {
+		return null === $words ? array() : $words;
+	}
+	if ( str_starts_with( ltrim( $words ), '[' ) ) {
+		return json_decode( $words, true );
+	}
+	$out = array();
+	foreach ( array_filter( array_map( 'trim', explode( ',', $words ) ), 'strlen' ) as $word ) {
+		$parts = array_map( 'trim', explode( ':', $word, 2 ) );
+		$out[] = array( 'name' => $parts[0], 'type' => $parts[1] ?? 'string' );
+	}
+	return $out;
+}
+
 if ( class_exists( '\WP_CLI' ) ) {
 	\WP_CLI::add_command( 'easy-fields check', __NAMESPACE__ . '\\command' );
 	\WP_CLI::add_command( 'easy-fields render', __NAMESPACE__ . '\\render' );
+	\WP_CLI::add_command( 'easy-fields scaffold', __NAMESPACE__ . '\\scaffold' );
 }

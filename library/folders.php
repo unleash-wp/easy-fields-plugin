@@ -20,6 +20,12 @@ const FOLDERS_OLDER = 'easy_fields_folders_older';
 // A filter may differ between the front end, admin and REST.
 const FOLDERS_KEEP = 4;
 
+// Seconds a current set stays before an older one in use may take its place.
+const FOLDERS_TURN = 3600;
+
+// In block.php: true, or the version of its render.php a theme's copy is checked against.
+const THEME_RENDER_KEY = 'theme_render';
+
 const FOLDERS_GROUP = 'folders';
 
 // A definition is far smaller; a larger file is not read.
@@ -205,7 +211,10 @@ function found_folders( bool $reset = false ): array {
 			}
 		}
 		if ( $fresh && found_inside( $cached['found'], $roots ) ) {
-			if ( array() === $store ) {
+			// Taken from the older sets, which cost a query. It becomes the current one, but at most once an hour: a filter
+			// that differs between the front end and REST must not write on every request.
+			$current = array_values( $store )[0] ?? null;
+			if ( null !== $older && ( null === $current || (int) ( $current['at'] ?? 0 ) < time() - FOLDERS_TURN || (int) ( $current['at'] ?? 0 ) > time() ) ) {
 				keep_folder_set( $key, $cached, $store, (array) $older );
 			}
 			skip_code( '', $cached['found']['codes'] ?? array() );
@@ -242,6 +251,7 @@ function keep_folder_set( string $key, array $set, array $store, array $older ):
 	}
 	unset( $older[ $key ] );
 	$older = array_slice( $older, -( FOLDERS_KEEP - 1 ), null, true );
+	$set['at'] = time();
 	if ( function_exists( 'update_option' ) ) {
 		update_option( FOLDERS_OPTION, array( $key => $set ), true );
 		update_option( FOLDERS_OLDER, $older, false );
@@ -291,6 +301,9 @@ function scan_folders( array $roots, array &$times ): array {
 			$slug             = basename( $folder );
 			if ( ! is_file( $folder . '/block.php' ) ) {
 				$entry = null === $parent ? null : child_override( $folder, $parent . '/' . $slug, $namespace, $slug );
+				if ( null === $entry && holds_theme_renders( $folder ) ) {
+					continue;
+				}
 				if ( null === $entry ) {
 					$found[ foreign_folder( $folder ) ? 'foreign' : 'problems' ][] = short_path( $folder ) . ' has no block.php; shared CSS belongs in the theme\'s assets';
 					continue;
@@ -385,6 +398,46 @@ function child_override( string $folder, string $parent, string $namespace, stri
 		'slug'      => $slug,
 		'override'  => $folder,
 	);
+}
+
+/**
+ * A block of a plugin says with "theme_render" that the theme may bring its render.php and assets, from
+ * blocks/<namespace>/<slug>/ of the child theme, then of the parent. Asked only for such a block, so nothing is cached.
+ *
+ * @param array<string,mixed> $args of its block.php
+ * @return string|null the theme's folder for it
+ */
+function theme_render_folder( array $args, string $name ): ?string {
+	$may = $args[ THEME_RENDER_KEY ] ?? null;
+	if ( ( true !== $may && ! is_string( $may ) ) || '' === $may || ! function_exists( 'get_stylesheet_directory' ) || ! function_exists( 'get_template_directory' ) ) {
+		return null;
+	}
+	foreach ( array_unique( array( get_stylesheet_directory(), get_template_directory() ) ) as $theme ) {
+		$folder = $theme . '/blocks/' . $name;
+		$base   = is_dir( $folder ) ? realpath( $theme . '/blocks' ) : false;
+		$real   = realpath( $folder );
+		if ( false !== $base && false !== $real && str_starts_with( $real, $base . DIRECTORY_SEPARATOR ) ) {
+			return $folder;
+		}
+	}
+	return null;
+}
+
+/** blocks/<namespace>/ of a theme: folders for blocks of a plugin and no file of its own. */
+function holds_theme_renders( string $folder ): bool {
+	$inside = listed( $folder );
+	return array() !== $inside && array() === array_filter( (array) glob( $folder . '/*' ), 'is_file' )
+		&& array() === array_filter( $inside, static fn( string $one ): bool => is_file( $one . '/block.php' ) );
+}
+
+/** @return array{path:string,code:string,message:string,hint:string}|null */
+function theme_render_old( mixed $made_for, string $file ): ?array {
+	if ( ! is_string( $made_for ) || '' === $made_for ) {
+		return null;
+	}
+	$head = (string) file_get_contents( $file, false, null, 0, 4096 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- a local PHP file, read as text.
+	$has  = 1 === preg_match( '/@version\s+([0-9][0-9A-Za-z.-]*)/', $head, $found ) ? $found[1] : '';
+	return '' !== $has && version_compare( $has, $made_for, '>=' ) ? null : validate\problem( '', 'theme_render_old', '' === $has ? 'does not say which version of the block it was made for; the block is at ' . $made_for : 'was made for version ' . $has . ' of the block, which is at ' . $made_for, 'compare it with the render.php of the plugin, then write "@version ' . $made_for . '" in its first comment' );
 }
 
 // A file of the child's folder only when it is one inside the child theme's blocks folder: a link that leads out is not.
@@ -752,10 +805,16 @@ function register_folder_blocks(): void {
 			report_folder( folder_problem( 'folder_name_taken', $entry['file'], $name ) );
 			continue;
 		}
+		$theirs = theme_render_folder( $args, $name );
+		unset( $args[ THEME_RENDER_KEY ] );
+		if ( null !== $theirs && null !== child_file( $theirs, 'render.php' ) ) {
+			$entry['render'] = $theirs . '/render.php';
+			unset( $args['render_callback'] );
+		}
 		if ( null !== $entry['render'] && ! isset( $args['render_callback'] ) ) {
 			$args['render_callback'] = render_file( $entry['render'] );
 		}
-		$args = resolve_folder_assets( $args, $name, $entry['file'], $entry['override'] ?? null );
+		$args = resolve_folder_assets( $args, $name, $entry['file'], $theirs ?? $entry['override'] ?? null );
 		$registered = register_block_type( $name, $args );
 		// A folder block is not registered at all without Easy Fields, so it needs no copy.
 		copied_blocks( $name, array() );

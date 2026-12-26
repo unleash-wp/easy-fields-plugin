@@ -298,7 +298,7 @@ function field_attributes( array $fields ): array {
 }
 
 function core_lacks( array $attribute ): bool {
-	return true === ( $attribute['required'] ?? null ) || ! empty( $attribute['help'] ) || ! empty( $attribute['toolbar'] ) || ! empty( $attribute['dynamic'] );
+	return true === ( $attribute['required'] ?? null ) || ! empty( $attribute['help'] ) || ! empty( $attribute['toolbar'] ) || ! empty( $attribute['dynamic'] ) || isset( $attribute[ WIDTH_OPTION ] ) || isset( $attribute[ GLOBAL_OPTION ] );
 }
 
 function render_reported( string $block, bool $mark = false ): bool {

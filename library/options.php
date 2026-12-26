@@ -431,7 +431,7 @@ function save_options( string $slug, array $values, ?array $locked = null, ?arra
 		if ( isset( $locked[ $name ] ) ) {
 			if ( 'foreign' === $locked[ $name ] ) {
 				/* translators: 1: the field's name, 2: the option's name */
-				return options_error( sprintf( __( '%1$s is not written: the option %2$s exists without the reference Easy Fields keeps for its fields, so it may belong to another plugin. Seed values with easy_fields_update_option() instead of update_option(); to keep this one, delete the option and write it again that way. Delete it only if you are certain no other plugin uses it, and back it up first.', 'easy-fields' ), $name, option_name( $page['post_id'], $name ) ), $name, 'foreign' );
+				return options_error( sprintf( __( '%1$s is not written: the option %2$s exists without the reference that is stored with a field, so it may belong to another plugin. Seed values with easy_fields_update_option() instead of update_option(); to keep this one, delete the option and write it again that way. Delete it only if you are certain no other plugin uses it, and back it up first.', 'easy-fields' ), $name, option_name( $page['post_id'], $name ) ), $name, 'foreign' );
 			}
 			/* translators: %s: the field's name */
 			return options_error( sprintf( __( '%s is stored where WordPress or another plugin keeps a value.', 'easy-fields' ), $name ), $name, $locked[ $name ] );
@@ -493,11 +493,7 @@ function save_options( string $slug, array $values, ?array $locked = null, ?arra
 			/* translators: %s: the field's name */
 			return new \WP_Error( 'unleashwp_fields_not_saved', sprintf( __( 'WordPress could not store %s. Try again.', 'easy-fields' ), $name ), array( 'status' => 500, 'field' => $name, 'reason' => 'not_saved', 'written' => $written ) );
 		}
-		// A field is found by its reference, and the next registration recognizes the option as a field's through it.
-		$reference = page_references( $slug )[ $name ] ?? ( null === $was ? OPTION_MARK . substr( md5( option_name( $page['post_id'], $name ) ), 0, 13 ) : null );
-		if ( null !== $reference && null !== stored_raw( $page['post_id'], $name ) ) {
-			add_option( option_name( $page['post_id'], $name, true ), $reference, '', $page['autoload'] );
-		}
+		note_option( $slug, $name, null === $was );
 		$written[] = $name;
 	}
 	return true;
@@ -529,6 +525,32 @@ function update_options_field( string $name, $value, string $post_id = 'options'
 		return options_error( sprintf( __( '%s was not written: its type cannot be written or the value is not valid.', 'easy-fields' ), $name ), $name );
 	}
 	return $saved;
+}
+
+// A field is found by its reference, and the next registration recognizes the option as a field's through it.
+function note_option( string $slug, string $name, bool $new ): void {
+	$page      = options_pages()[ $slug ];
+	$reference = page_references( $slug )[ $name ] ?? ( $new ? OPTION_MARK . substr( md5( option_name( $page['post_id'], $name ) ), 0, 13 ) : null );
+	if ( null !== $reference && null !== stored_raw( $page['post_id'], $name ) ) {
+		add_option( option_name( $page['post_id'], $name, true ), $reference, '', $page['autoload'] );
+	}
+}
+
+/**
+ * Stores the default a caller sent on purpose. The form leaves it out, as it sends every field, also those nobody
+ * touched; a caller that names one wants it to stay when the default in the code changes.
+ *
+ * @return bool false when the database kept nothing
+ */
+function store_default( string $slug, string $name, mixed $value ): bool {
+	$page  = options_pages()[ $slug ];
+	$field = page_fields( $slug )[ $name ] ?? null;
+	if ( null === $field || in_array( $value, array( null, '', array() ), true ) || ( $field['default'] ?? null ) !== $value || null !== composite( $field ) || ! editable( $field ) || null !== stored_raw( $page['post_id'], $name ) || true !== check_value( $field, $value, 'option', $name, null ) ) {
+		return true;
+	}
+	$done = save_option_value( $page['post_id'], $name, $field, $value, $page['autoload'] );
+	note_option( $slug, $name, true );
+	return $done;
 }
 
 // The field is included so the form can name it by its label in the user's language.

@@ -5,6 +5,8 @@
 import { TextareaControl } from '@wordpress/components';
 
 const fields = window.unleashwp && window.unleashwp.fields;
+const linked = ( text ) =>
+	fields && fields.linked ? fields.linked( text ) : text;
 
 function fit( text, max ) {
 	if ( 'string' !== typeof text ) {
@@ -31,7 +33,7 @@ function TextareaField( props ) {
 				: { label: props.field.label, hideLabelFromVision: true } ) }
 			help={
 				'string' === typeof props.field.help
-					? props.field.help
+					? linked( props.field.help )
 					: undefined
 			}
 			value={ 'string' === typeof value ? value : '' }

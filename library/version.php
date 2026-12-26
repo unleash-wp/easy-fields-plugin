@@ -5,4 +5,4 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-return '1.53.8';
+return '1.54.1';

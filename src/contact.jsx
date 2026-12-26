@@ -9,6 +9,8 @@ import { useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
 const fields = window.unleashwp && window.unleashwp.fields;
+const linked = ( text ) =>
+	fields && fields.linked ? fields.linked( text ) : text;
 
 // The same rules as contact.php, so the editor and the server agree on what an address is.
 const LABEL = '[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?';
@@ -94,7 +96,7 @@ function ContactField( kind, props ) {
 				? { id: props.inputId }
 				: { label: props.field.label, hideLabelFromVision: true } ) }
 			{ ...input }
-			help={ help }
+			help={ linked( help ) }
 			aria-invalid={ showError ? true : undefined }
 			value={ shown }
 			disabled={ !! props.disabled }

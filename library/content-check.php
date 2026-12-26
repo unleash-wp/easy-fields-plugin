@@ -258,6 +258,12 @@ function stored( array $field, $raw, string $path, string $what ): array {
 	return '' === $raw ? array() : judge( $field, Lib\typed( $raw, $type ), $path, $what, false );
 }
 
+// "09:00" is a time to a reader and none to the field, so the format is said by an example.
+function allowed_hint( string $component ): string {
+	$sample = in_array( $component, array( 'date_picker', 'date_time_picker', 'time_picker' ), true ) ? \UnleashWP\Fields\samples\SAMPLES[ $component ] : '';
+	return 'give a value the field allows' . ( '' === $sample ? '' : ', written as "' . $sample . '"' );
+}
+
 /**
  * @param mixed $value
  * @return list<array>
@@ -273,7 +279,7 @@ function judge( array $attribute, $value, string $path, string $what, bool $stri
 	$resolved = Lib\resolve_field( $attribute );
 	if ( null !== Lib\schema_refusal( $attribute, $value, '' ) ) {
 		return array( $given
-			? validate\problem( $path, 'value_invalid', $what . ' is given a value its "' . $resolved['component'] . '" field does not accept', 'give a value the field allows' )
+			? validate\problem( $path, 'value_invalid', $what . ' is given a value its "' . $resolved['component'] . '" field does not accept', allowed_hint( $resolved['component'] ) )
 			: validate\problem( $path, 'value_invalid', $what . ' holds a value its "' . $resolved['component'] . '" field no longer accepts', 'pick a value the field allows, or add the old one back to its definition' ) );
 	}
 	$sanitize = $resolved['type']['sanitize'] ?? null;
@@ -295,7 +301,7 @@ function judge( array $attribute, $value, string $path, string $what, bool $stri
 	}
 	// A value passed in now (wp easy-fields render) was never stored.
 	if ( $given ) {
-		return array( validate\problem( $path, 'value_invalid', $what . ' is given a value its "' . $resolved['component'] . '" field does not accept', 'give a value the field allows' ) );
+		return array( validate\problem( $path, 'value_invalid', $what . ' is given a value its "' . $resolved['component'] . '" field does not accept', allowed_hint( $resolved['component'] ) ) );
 	}
 	return array( validate\problem( $path, 'value_invalid', $what . ' holds a value its "' . $resolved['component'] . '" field no longer accepts', 'pick a value the field allows, or add the old one back to its definition' ) );
 }

@@ -323,7 +323,7 @@ function PlainField( props ) {
 		return (
 			<SelectControl
 				{ ...named }
-				help={ props.field.help }
+				help={ linked( props.field.help ) }
 				value={
 					undefined === value || null === value ? '' : String( value )
 				}
@@ -355,7 +355,7 @@ function PlainField( props ) {
 							label
 						)
 					}
-					help={ props.field.help }
+					help={ linked( props.field.help ) }
 					checked={ !! value }
 					onChange={ set }
 					disabled={ !! props.disabled }
@@ -370,7 +370,7 @@ function PlainField( props ) {
 					<RangeControl
 						label={ label }
 						hideLabelFromVision={ !! props.hideLabel }
-						help={ props.field.help }
+						help={ linked( props.field.help ) }
 						value={ 'number' === typeof value ? value : undefined }
 						min={ props.range.min }
 						max={ props.range.max }
@@ -396,7 +396,7 @@ function PlainField( props ) {
 			return (
 				<NumberInput
 					{ ...named }
-					help={ props.field.help }
+					help={ linked( props.field.help ) }
 					type="number"
 					step={ 'integer' === props.attributeType ? 1 : 'any' }
 					value={
@@ -423,7 +423,7 @@ function PlainField( props ) {
 			return (
 				<TextControl
 					{ ...named }
-					help={ props.field.help }
+					help={ linked( props.field.help ) }
 					value={ 'string' === typeof value ? value : '' }
 					disabled={ !! props.disabled }
 					onChange={ set }
@@ -460,6 +460,68 @@ function isBlank( value, nested ) {
 
 function needed( options ) {
 	return !! options && true === options.required;
+}
+
+const LINK = /<a\s([^<>]*)>([^<>]+)<\/a>/gi;
+const LINK_PART = /\s*(href|target|rel)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi;
+
+// Read as a browser reads it: controls and spaces inside an address do not hide its scheme.
+function linkOf( written ) {
+	const parts = {};
+	const rest = written.replace( LINK_PART, ( all, name, one, two ) => {
+		parts[ name.toLowerCase() ] = undefined === one ? two : one;
+		return '';
+	} );
+	const href = plainText( parts.href || '' ).replace(
+		/[\u0000-\u0020]+/g,
+		''
+	);
+	return '' === rest.trim() &&
+		/^(?:https?:\/\/[^/\\]|mailto:|tel:|#|\/(?![/\\]))/i.test( href )
+		? { href, blank: '_blank' === parts.target }
+		: null;
+}
+
+function plainText( text ) {
+	return text
+		.replace( /&quot;/g, '"' )
+		.replace( /&#0?39;/g, "'" )
+		.replace( /&lt;/g, '<' )
+		.replace( /&gt;/g, '>' )
+		.replace( /&amp;/g, '&' );
+}
+
+// A text of help or a message with its links drawn from their parts, never as HTML; any other tag stays text.
+function linked( text ) {
+	if ( 'string' !== typeof text || text.indexOf( '<a' ) < 0 ) {
+		return text;
+	}
+	const out = [];
+	let from = 0;
+	text.replace( LINK, ( all, written, label, at ) => {
+		const link = linkOf( written );
+		if ( link ) {
+			out.push( text.slice( from, at ) );
+			out.push(
+				<a
+					key={ at }
+					href={ link.href }
+					{ ...( link.blank
+						? { target: '_blank', rel: 'noopener noreferrer' }
+						: {} ) }
+				>
+					{ plainText( label ) }
+				</a>
+			);
+			from = at + all.length;
+		}
+		return all;
+	} );
+	if ( ! out.length ) {
+		return text;
+	}
+	out.push( text.slice( from ) );
+	return out;
 }
 
 function marked( label, options ) {
@@ -569,6 +631,7 @@ root.fields.toSend = toSend;
 root.fields.isBlank = isBlank;
 root.fields.describe = describe;
 root.fields.marked = marked;
+root.fields.linked = linked;
 root.fields.requiredMessage = requiredMessage;
 root.fields.Checked = Checked;
 
@@ -599,9 +662,17 @@ function MissingNotice( props ) {
 		type && ! typeInfo( type )
 			? (
 					texts.lockedType ||
-					'The field type "%s" is not available on this site.'
+					/* translators: %s: field type name */
+					__(
+						'No active plugin adds the field type "%s", so only the plain value is shown. Activate the plugin it comes from.',
+						'easy-fields'
+					)
 				).replace( '%s', type )
-			: texts.locked || 'This field is not available on this site.';
+			: texts.locked ||
+				__(
+					'This field is not available on this site.',
+					'easy-fields'
+				);
 	return (
 		<Notice status="info" isDismissible={ false } actions={ actions }>
 			{ why.message || ours }
@@ -617,7 +688,7 @@ function LockedField( props ) {
 		// eslint-disable-next-line @wordpress/no-base-control-with-label-without-id
 		<BaseControl
 			label={ props.label }
-			help={ props.help }
+			help={ linked( props.help ) }
 			__nextHasNoMarginBottom={ true }
 		>
 			<Flex
@@ -863,6 +934,7 @@ function FieldPanels( props ) {
 					: null;
 			fields.push( {
 				key: attribute,
+				width: widthOf( fieldProps.field.options ),
 				label: fieldProps.field.label,
 				locked: ! scalar,
 				node: (
@@ -942,7 +1014,7 @@ function FieldPanels( props ) {
 			control = (
 				<BaseControl
 					id={ id }
-					help={ help }
+					help={ linked( help ) }
 					__nextHasNoMarginBottom={ true }
 				>
 					{ root.fields.namesItself(
@@ -1003,6 +1075,7 @@ function FieldPanels( props ) {
 		if ( ! bar || false !== bar.sidebar ) {
 			fields.push( {
 				key: attribute,
+				width: widthOf( fieldProps.field.options ),
 				label: fieldProps.field.label,
 				locked: !! fieldProps.disabled,
 				node: (
@@ -1018,8 +1091,14 @@ function FieldPanels( props ) {
 		}
 	} );
 	const laid = Array.isArray( props.layout ) && props.layout.length;
+	// A layout whose fields all sit in the toolbar would draw an empty panel; a message in it still counts.
+	const holds =
+		laid &&
+		props.layout.some( ( section ) =>
+			section.items.some( ( item ) => ! item.field )
+		);
 	let panel = null;
-	if ( laid || fields.length ) {
+	if ( holds || fields.length ) {
 		const body = (
 			<div data-uwpf-client={ props.clientId }>
 				{ laid ? (
@@ -1032,7 +1111,9 @@ function FieldPanels( props ) {
 					stack(
 						fields.map( ( f ) => {
 							return (
-								<Fragment key={ f.key }>{ f.node }</Fragment>
+								<Cell key={ f.key } width={ f.width }>
+									{ f.node }
+								</Cell>
 							);
 						} )
 					)
@@ -1044,7 +1125,10 @@ function FieldPanels( props ) {
 		) : (
 			<PanelBody
 				className="unleashwp-fields-settings"
-				title={ props.title || said( 'settings', 'Settings' ) }
+				title={
+					props.title ||
+					said( 'settings', __( 'Settings', 'easy-fields' ) )
+				}
 			>
 				{ body }
 			</PanelBody>
@@ -1090,7 +1174,11 @@ function LaidOut( props ) {
 	const nodes = {};
 	const loose = [];
 	props.fields.forEach( ( f ) => {
-		const node = <Fragment key={ f.key }>{ f.node }</Fragment>;
+		const node = (
+			<Cell key={ f.key } width={ f.width }>
+				{ f.node }
+			</Cell>
+		);
 		nodes[ f.key ] = node;
 		if ( first.indexOf( f.key ) >= 0 || ! named[ f.key ] ) {
 			loose.push( node );
@@ -1123,7 +1211,7 @@ function Message( props ) {
 		return (
 			<Fragment key={ i }>
 				{ i ? <br /> : null }
-				{ line }
+				{ linked( line ) }
 			</Fragment>
 		);
 	} );
@@ -1139,7 +1227,60 @@ function Message( props ) {
 	);
 }
 
-function stack( nodes ) {
+// Carries the field's width; the row around it is built by inRows.
+function Cell( props ) {
+	return props.children;
+}
+
+const widthOf = ( options ) => {
+	const width = ( options || {} ).field_width;
+	return 'number' === typeof width && width >= 10 && width < 100
+		? width
+		: undefined;
+};
+
+// Neighbours with a width share a row; the row falls into one column where it is too narrow (ui.css).
+function inRows( nodes ) {
+	const out = [];
+	let row = null;
+	nodes.forEach( ( node ) => {
+		const width = node && node.type === Cell ? node.props.width : undefined;
+		if ( ! width ) {
+			row = null;
+			out.push( node );
+			return;
+		}
+		if ( ! row ) {
+			row = [];
+			out.push( row );
+		}
+		row.push( node );
+	} );
+	return out.map( ( one ) =>
+		Array.isArray( one ) ? (
+			<div key={ 'row-' + one[ 0 ].key } className="unleashwp-fields-row">
+				<div className="unleashwp-fields-row__cells">
+					{ one.map( ( node ) => (
+						<div
+							key={ node.key }
+							className="unleashwp-fields-row__cell"
+							style={ {
+								'--unleashwp-field-width': node.props.width,
+							} }
+						>
+							{ node }
+						</div>
+					) ) }
+				</div>
+			</div>
+		) : (
+			one
+		)
+	);
+}
+
+function stack( list ) {
+	const nodes = inRows( list );
 	return VStack ? (
 		<VStack className="unleashwp-fields-stack" spacing={ 4 }>
 			{ nodes }
@@ -1239,7 +1380,7 @@ function Sections( props ) {
 		);
 	// Core reads the tab or panel to open only on mounting, so a new key mounts it again.
 	const turned = ( key, turn ) => ( turn ? key + '-' + turn : key );
-	const pile = props.bare ? ( nodes ) => nodes : stack;
+	const pile = props.bare ? inRows : stack;
 	function items( section ) {
 		return section.items
 			.map( ( item ) => {
@@ -1259,7 +1400,7 @@ function Sections( props ) {
 							.map( ( line, i ) => (
 								<Fragment key={ i }>
 									{ i ? <br /> : null }
-									{ line }
+									{ linked( line ) }
 								</Fragment>
 							) ) }
 					</p>
@@ -1366,7 +1507,11 @@ function Sections( props ) {
 				out.push( props.wrap( stack( list ), 'plain' ) );
 			}
 		} else {
-			out.push( ...items( section ) );
+			out.push(
+				...( props.bare
+					? inRows( items( section ) )
+					: items( section ) )
+			);
 		}
 	} );
 	closeTabs();
@@ -1384,6 +1529,9 @@ root.fields.sectionShown = ( sections, name, values ) =>
 
 root.fields.Message = Message;
 root.fields.Sections = Sections;
+root.fields.Cell = Cell;
+root.fields.widthOf = widthOf;
+root.fields.inRows = inRows;
 
 /** @param {Object} props group (title, sections, plain), specs and conditions by "meta.<key>", meta, onChange. */
 function GroupFields( props ) {
@@ -1472,6 +1620,17 @@ function GroupFields( props ) {
 				</div>
 			);
 		} );
+	} );
+	Object.keys( nodes ).forEach( ( name ) => {
+		const spec = specs[ 'meta.' + name ];
+		nodes[ name ] = (
+			<Cell
+				key={ name }
+				width={ widthOf( spec ? spec.options : group.plain[ name ] ) }
+			>
+				{ nodes[ name ] }
+			</Cell>
+		);
 	} );
 	const drawn = Sections( {
 		sections: group.sections,
@@ -1601,6 +1760,131 @@ function PostGroupMainFields( props ) {
 	return fields || null;
 }
 
+// What a refused save waits for is named beside the button, as the fields themselves are out of sight.
+function missingLabels( props, meta ) {
+	const conditions = props.conditions || {};
+	const out = [];
+	props.group.sections.forEach( ( section ) => {
+		if ( ! root.fields.shown( section.conditions, meta ) ) {
+			return;
+		}
+		section.items.forEach( ( { field: name } ) => {
+			const id = 'meta.' + name;
+			const spec = ( props.specs || {} )[ id ];
+			const own = ( props.group.plain || {} )[ name ];
+			if (
+				name &&
+				( spec || own ) &&
+				needed( spec ? spec.options : own ) &&
+				( ! conditions[ id ] ||
+					root.fields.shown( conditions[ id ], meta ) ) &&
+				isBlank( meta[ name ] )
+			) {
+				out.push( ( spec || own ).label );
+			}
+		} );
+	} );
+	return out;
+}
+
+const roomy = ( group, specs ) =>
+	group.sections.some( ( section ) =>
+		section.items.some( ( item ) => {
+			const spec = ( specs || {} )[ 'meta.' + item.field ];
+			return !! spec && root.fields.roomyTypes.indexOf( spec.type ) >= 0;
+		} )
+	);
+
+function PostGroupModal( props ) {
+	const [ open, setOpen ] = useState( false );
+	const meta =
+		useSelect(
+			( store ) =>
+				store( 'core/editor' ).getEditedPostAttribute( 'meta' ),
+			[]
+		) || {};
+	const DocumentPanel = props.Panel;
+	const title =
+		props.group.title ||
+		said( 'settings', __( 'Settings', 'easy-fields' ) );
+	const missing = missingLabels( props, meta );
+	const close = () => setOpen( false );
+	return (
+		<Fragment>
+			<DocumentPanel
+				name={ props.name }
+				title={ title }
+				className="unleashwp-post-group is-plain"
+			>
+				{ () => (
+					<Fragment>
+						<Heading
+							className="unleashwp-post-group__title"
+							level={ 2 }
+						>
+							{ title }
+						</Heading>
+						<Button
+							variant="secondary"
+							className="unleashwp-fields-edit-button"
+							aria-haspopup="dialog"
+							aria-label={ root.fields.named(
+								title,
+								said(
+									'editFields',
+									__( 'Edit fields', 'easy-fields' )
+								)
+							) }
+							onClick={ () => setOpen( true ) }
+						>
+							{ said(
+								'editFields',
+								__( 'Edit fields', 'easy-fields' )
+							) }
+						</Button>
+						{ missing.length ? (
+							<p className="components-base-control__help">
+								{ missing.join( ', ' ) }:{ ' ' }
+								{ requiredMessage( null ) }
+							</p>
+						) : null }
+					</Fragment>
+				) }
+			</DocumentPanel>
+			{ open ? (
+				<Modal
+					title={ title }
+					className="unleashwp-fields-modal"
+					size={
+						roomy( props.group, props.specs ) ? 'large' : 'medium'
+					}
+					focusOnMount="firstContentElement"
+					onRequestClose={ close }
+				>
+					<ModalBody
+						footer={
+							<Flex justify="flex-end">
+								<Button
+									variant="primary"
+									__next40pxDefaultSize={ true }
+									onClick={ close }
+								>
+									{ said(
+										'done',
+										__( 'Done', 'easy-fields' )
+									) }
+								</Button>
+							</Flex>
+						}
+					>
+						<PostGroupMainFields { ...props } />
+					</ModalBody>
+				</Modal>
+			) : null }
+		</Fragment>
+	);
+}
+
 // The meta box mounts before the editor holds the post, and a control like LinkControl opens as a form for good when first drawn empty.
 function PostGroupMain( props ) {
 	const loaded = useSelect(
@@ -1674,6 +1958,18 @@ root.fields.postPanels = ( postType ) => {
 				{ ids.map( ( id ) => {
 					const group = groups[ id ];
 					const style = group.style || 'plain';
+					if ( 'modal' === group.position ) {
+						return (
+							<PostGroupModal
+								key={ id }
+								name={ id }
+								Panel={ DocumentPanel }
+								group={ group }
+								specs={ specs }
+								conditions={ conditions }
+							/>
+						);
+					}
 					if ( 'panel' === style ) {
 						return (
 							<PostGroupPanel
@@ -1807,11 +2103,11 @@ function EmptyBlock( props ) {
 			label={ type.title || props.name }
 			instructions={ said(
 				'emptyBlock',
-				'Fill in the fields to show this block.'
+				__( 'Fill in the fields to show this block.', 'easy-fields' )
 			) }
 		>
 			<Button variant="primary" onClick={ props.onEdit }>
-				{ said( 'edit', 'Edit' ) }
+				{ said( 'edit', __( 'Edit', 'easy-fields' ) ) }
 			</Button>
 		</Placeholder>
 	);
@@ -2202,7 +2498,10 @@ function holdHint( doc, step ) {
 		hint = doc.createElement( 'span' );
 		hint.id = HINT;
 		hint.hidden = true;
-		hint.textContent = said( 'liveHint', 'Escape discards the change.' );
+		hint.textContent = said(
+			'liveHint',
+			__( 'Escape discards the change.', 'easy-fields' )
+		);
 		doc.body.appendChild( hint );
 	}
 	if ( hint ) {
@@ -2672,12 +2971,12 @@ function FieldsEdit( props ) {
 					__next40pxDefaultSize={ true }
 					onClick={ onClick }
 				>
-					{ said( 'done', 'Done' ) }
+					{ said( 'done', __( 'Done', 'easy-fields' ) ) }
 				</Button>
 			</Flex>
 		);
 	};
-	const label = said( 'editFields', 'Edit fields' );
+	const label = said( 'editFields', __( 'Edit fields', 'easy-fields' ) );
 	const hosted = ( getBlockType( props.name ) || {} ).edit === PreviewEdit;
 	const placeholder =
 		empty && ! open && ! ServerSideRender ? (
@@ -3048,7 +3347,11 @@ function skippedText( labels ) {
 	return sprintf(
 		said(
 			'skippedNotice',
-			'Saved, except for hidden fields whose value is not valid: %s. Show them to correct the value.'
+			/* translators: %s: the names of the fields */
+			__(
+				'Saved, except for hidden fields whose value is not valid: %s. Show them to correct the value.',
+				'easy-fields'
+			)
 		),
 		labels.join( ', ' )
 	);
@@ -3070,7 +3373,11 @@ function sayHeld( names ) {
 		sprintf(
 			said(
 				'heldNotice',
-				'Restoring this revision keeps the current value of: %s. Its own value is not valid now.'
+				/* translators: %s: the field's label */
+				__(
+					'Restoring this revision keeps the current value of: %s. Its own value is not valid now.',
+					'easy-fields'
+				)
 			),
 			names
 				.map(
@@ -3151,7 +3458,11 @@ function syncRequired() {
 			sprintf(
 				said(
 					'requiredNotice',
-					'Saving is paused. Fill in the required fields: %s.'
+					/* translators: %s: the names of the fields */
+					__(
+						'Saving is paused. Fill in the required fields: %s.',
+						'easy-fields'
+					)
 				),
 				found.join( ', ' )
 			),

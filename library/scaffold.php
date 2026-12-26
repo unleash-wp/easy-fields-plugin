@@ -747,7 +747,7 @@ function field_type( array $input, ?array $known = null ): array {
 	if ( ! is_array( $options ) || ! array_is_list( $options ) || count( $options ) > OPTIONS_MAX ) {
 		return $fail( 'options', 'bad_options', 'options must be a list of at most ' . OPTIONS_MAX . ' names', 'send [ "max" ]' );
 	}
-	$taken = array_merge( \UnleashWP\Fields\COMMON_OPTIONS, \UnleashWP\Fields\FIELD_KEYS, array( \UnleashWP\Fields\RULE_OPTION, \UnleashWP\Fields\OUTPUT_OPTION, \UnleashWP\Fields\TAB_OPTION, \UnleashWP\Fields\EDIT_IN_OPTION, 'component' ) );
+	$taken = array_merge( \UnleashWP\Fields\COMMON_OPTIONS, \UnleashWP\Fields\FIELD_KEYS, array( \UnleashWP\Fields\RULE_OPTION, \UnleashWP\Fields\OUTPUT_OPTION, \UnleashWP\Fields\TAB_OPTION, \UnleashWP\Fields\EDIT_IN_OPTION, \UnleashWP\Fields\WIDTH_OPTION, \UnleashWP\Fields\GLOBAL_OPTION, 'component' ) );
 	foreach ( $options as $i => $option ) {
 		if ( ! is_string( $option ) || 1 !== preg_match( '/^[a-z][a-z0-9_]{0,63}$/D', $option ) ) {
 			return $fail( 'options[' . $i . ']', 'bad_option', 'an option name must start with a letter and hold only lowercase letters, digits and "_"', 'use a name such as "max" or "unit"' );

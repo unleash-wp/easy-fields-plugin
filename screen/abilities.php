@@ -19,7 +19,7 @@ function register_abilities(): void {
 	$group = array(
 		'title'      => array( 'type' => 'string', 'description' => __( 'The name of the field group.', 'easy-fields' ) ),
 		'post_types' => $list( array( 'type' => 'string' ), __( 'Post types whose posts get the fields.', 'easy-fields' ) ),
-		'position'   => array( 'type' => 'string', 'enum' => array( 'sidebar', 'main' ), 'description' => __( 'In the sidebar or below the content.', 'easy-fields' ) ),
+		'position'   => array( 'type' => 'string', 'enum' => POSITIONS, 'description' => __( 'In the sidebar, below the content, or in a window the sidebar opens.', 'easy-fields' ) ),
 		'off'        => array( 'type' => 'boolean', 'description' => __( 'True hides the whole group in the editor only. Its values stay, and the site shows them as before.', 'easy-fields' ) ),
 		'fields'     => $list(
 			array(

@@ -83,7 +83,7 @@ function form_fields( int $post_id ): array {
 		'position'   => array(
 			'type'    => 'radio',
 			'label'   => __( 'Position', 'easy-fields' ),
-			'choices' => array( 'sidebar' => __( 'Sidebar', 'easy-fields' ), 'main' => __( 'Meta box', 'easy-fields' ) ),
+			'choices' => array( 'sidebar' => __( 'Sidebar', 'easy-fields' ), 'main' => __( 'Meta box', 'easy-fields' ), 'modal' => __( 'Window', 'easy-fields' ) ),
 		),
 		'on'         => array( 'type' => 'true_false', 'label' => __( 'Active', 'easy-fields' ), 'help' => __( 'Shows these fields in the editor.', 'easy-fields' ) ),
 	);
@@ -116,7 +116,7 @@ function form_fields( int $post_id ): array {
 			'type'       => 'true_false',
 			'label'      => __( 'Internal', 'easy-fields' ),
 			'help'       => __( 'Keeps the value private. Otherwise anyone can read it once the post is published.', 'easy-fields' ),
-			'conditions' => $only( TEXT_TYPES ),
+			'conditions' => $only( public_types() ),
 		),
 	);
 	return array_map( static fn( array $fields ): array => \UnleashWP\Fields\field_attributes( $fields )['fields'], compact( 'group', 'field' ) );

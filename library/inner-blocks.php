@@ -132,12 +132,13 @@ function template_data( array $template ): array {
  * With these locks the editor swaps every inner block that differs from the template as soon as the page is opened.
  *
  * @param list<array{name:string,kids:array<mixed>}> $kids
+ * @param string $level set to where below $block it does not fit, as ".inner[0].inner[2]"
  * @return list<string>|null the names the template asks for, or null when the blocks fit it
  */
-function template_breach( string $block, array $kids ): ?array {
+function template_breach( string $block, array $kids, string &$level = '' ): ?array {
 	$settings = inner_blocks()[ $block ] ?? array();
 	$template = in_array( $settings['template_lock'] ?? false, array( 'all', 'contentOnly' ), true ) ? ( $settings['template'] ?? null ) : null;
-	return null === $template ? null : breach( $kids, $template );
+	return null === $template ? null : breach( $kids, $template, $level );
 }
 
 /**
@@ -145,13 +146,14 @@ function template_breach( string $block, array $kids ): ?array {
  * @param list<array<int,mixed>> $template
  * @return list<string>|null
  */
-function breach( array $kids, array $template ): ?array {
+function breach( array $kids, array $template, string &$level = '' ): ?array {
 	foreach ( $kids as $i => $kid ) {
 		if ( ( $template[ $i ][0] ?? null ) !== $kid['name'] ) {
 			return array_column( $template, 0 );
 		}
-		$deeper = empty( $template[ $i ][2] ) ? null : breach( $kid['kids'], $template[ $i ][2] );
+		$deeper = empty( $template[ $i ][2] ) ? null : breach( $kid['kids'], $template[ $i ][2], $level );
 		if ( null !== $deeper ) {
+			$level = ".inner[{$i}]" . $level;
 			return $deeper;
 		}
 	}

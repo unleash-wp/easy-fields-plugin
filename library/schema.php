@@ -117,6 +117,19 @@ const TAB_VALUES = array( 'content', 'settings' );
 // A field of a block whose "edit_mode" is not "sidebar" may stay in the sidebar.
 const EDIT_IN_OPTION = 'edit_in';
 
+// How much of a row the field takes in the editor, in percent. "width" is the player's in an oembed field.
+const WIDTH_OPTION = 'field_width';
+const WIDTH_LEAST  = 10;
+
+// The options field whose value shows while this one is empty: "phone", or "<post_id>:phone". Filled in by a plugin that knows how.
+const GLOBAL_OPTION = 'global';
+const GLOBAL_NAME   = '/^(?:[A-Za-z0-9_-]+:)?[A-Za-z0-9_-]+$/D';
+
+/** @param mixed $width */
+function valid_width( $width ): bool {
+	return is_int( $width ) && $width >= WIDTH_LEAST && $width <= 100;
+}
+
 const DYNAMIC_SOURCES = array( 'post', 'options', 'site' );
 
 const RULE_OPTION = 'validate';
@@ -274,7 +287,7 @@ function extend_type( string $name, array $type ): array {
 		return $type;
 	}
 	// multiple and with_title change the attribute's type for every type that declares them, so only the type may.
-	$taken   = array_merge( $type['options'], COMMON_OPTIONS, FIELD_KEYS, array( RULE_OPTION, OUTPUT_OPTION, TAB_OPTION, EDIT_IN_OPTION, 'component', 'multiple', 'with_title' ) );
+	$taken   = array_merge( $type['options'], COMMON_OPTIONS, FIELD_KEYS, array( RULE_OPTION, OUTPUT_OPTION, TAB_OPTION, EDIT_IN_OPTION, WIDTH_OPTION, GLOBAL_OPTION, 'component', 'multiple', 'with_title' ) );
 	$added   = array();
 	$scripts = array();
 	foreach ( is_array( $more['options'] ?? null ) ? $more['options'] : array() as $option => $schema ) {
@@ -430,6 +443,12 @@ function common_problems( array $options, bool $has_toolbar, array $type_options
 	if ( array_key_exists( EDIT_IN_OPTION, $options ) && 'sidebar' !== $options[ EDIT_IN_OPTION ] ) {
 		$problems[] = '"edit_in" must be "sidebar"';
 	}
+	if ( array_key_exists( GLOBAL_OPTION, $options ) && ( ! is_string( $options[ GLOBAL_OPTION ] ) || 1 !== preg_match( GLOBAL_NAME, $options[ GLOBAL_OPTION ] ) ) ) {
+		$problems[] = '"global" must name a field of an options page: "phone", or "<post_id>:phone"';
+	}
+	if ( array_key_exists( WIDTH_OPTION, $options ) && ! valid_width( $options[ WIDTH_OPTION ] ) ) {
+		$problems[] = '"field_width" must be a whole number from ' . WIDTH_LEAST . ' to 100, the percent of a row the field takes';
+	}
 	if ( array_key_exists( 'required', $options ) && ! is_bool( $options['required'] ) ) {
 		$problems[] = '"required" must be true or false';
 	}
@@ -575,7 +594,7 @@ function parse( array $attribute, ?array $types = null ): ?array {
 
 	$options = $marker;
 	unset( $options['component'] );
-	$valid = array_merge( $type['options'], COMMON_OPTIONS, array( RULE_OPTION, OUTPUT_OPTION, TAB_OPTION, EDIT_IN_OPTION ) );
+	$valid = array_merge( $type['options'], COMMON_OPTIONS, array( RULE_OPTION, OUTPUT_OPTION, TAB_OPTION, EDIT_IN_OPTION, WIDTH_OPTION, GLOBAL_OPTION ) );
 	foreach ( array_keys( $options ) as $key ) {
 		if ( ! in_array( $key, $valid, true ) ) {
 			$problems[] = validate\problem( 'unleashwp.' . $key, 'unknown_option', 'unknown option "' . (string) $key . '"', validate\suggest( (string) $key, $valid ) . validate\article( $component ) . ' "' . $component . '" takes ' . validate\quoted( $valid ) );
@@ -585,7 +604,7 @@ function parse( array $attribute, ?array $types = null ): ?array {
 		$problems[] = validate\problem( 'unleashwp.dynamic', 'dynamic_not_bindable', 'a "' . $component . '" field cannot take a bound value, so "dynamic" does nothing', 'remove "dynamic"; text, textarea, image and link fields can be bound' );
 	}
 	foreach ( common_problems( $options, ! empty( $type['toolbar'] ), $type['options'] ) as $one ) {
-		$problems[] = validate\problem( 'unleashwp.' . ( 1 === preg_match( '/^"(help|required|validate|dynamic|output|tab|edit_in)"/', $one ) ? substr( $one, 1, (int) strpos( $one, '"', 1 ) - 1 ) : 'toolbar' ), 'bad_option_value', $one );
+		$problems[] = validate\problem( 'unleashwp.' . ( 1 === preg_match( '/^"(help|required|validate|dynamic|output|tab|edit_in|field_width|global)"/', $one ) ? substr( $one, 1, (int) strpos( $one, '"', 1 ) - 1 ) : 'toolbar' ), 'bad_option_value', $one );
 	}
 	// A type's own check judges its values. The schema only checks a type without one, and options an extension added.
 	$added = array_flip( $type['added_options'] ?? array() );

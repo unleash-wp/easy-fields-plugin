@@ -254,7 +254,7 @@ function clean( array $sent, int $id ): array|\WP_Error {
 			continue;
 		}
 		$from  = stored_name( $one );
-		$field = with_settings( $field, $one['settings'] ?? null, null === $from ? null : $stored[ $from ]['settings'] ?? null, $at, array_column( $list, 'name' ) );
+		$field = with_settings( $field, $one['settings'] ?? null, null === $from ? null : $stored[ $from ]['settings'] ?? null, $at, array_column( $list, 'name' ), $types );
 		if ( is_wp_error( $field ) ) {
 			$errors[] = $field;
 			continue;
@@ -270,7 +270,7 @@ function clean( array $sent, int $id ): array|\WP_Error {
 	}
 	$group = array(
 		'post_types' => $types,
-		'position'   => 'main' === ( $sent['position'] ?? null ) ? 'main' : 'sidebar',
+		'position'   => position( $sent ),
 		'fields'     => array_values( $fields ),
 	);
 	if ( true === ( $sent['off'] ?? false ) ) {
@@ -373,7 +373,7 @@ function clean_field( array $one, int $at, array $saved, array $offered, array $
 		'label'    => $label,
 		'help'     => text( $one['help'] ?? null ),
 		'required' => 'true_false' !== $type && true === ( $one['required'] ?? false ),
-		'public'   => in_array( $type, TEXT_TYPES, true ) && true === ( $one['public'] ?? false ),
+		'public'   => in_array( $type, public_types(), true ) && true === ( $one['public'] ?? false ),
 	);
 	if ( in_array( $type, CHOICE_TYPES, true ) ) {
 		$choices = array_values( array_unique( array_filter( array_map( __NAMESPACE__ . '\\text', is_array( $one['choices'] ?? null ) ? $one['choices'] : array() ), 'strlen' ) ) );
@@ -403,15 +403,16 @@ function clean_field( array $one, int $at, array $saved, array $offered, array $
  *
  * @param array<string,mixed> $field
  * @param list<mixed>         $names Of all fields of the group.
+ * @param list<string>        $post_types
  * @return array<string,mixed>|\WP_Error
  */
-function with_settings( array $field, mixed $sent, mixed $stored, int $at, array $names ): array|\WP_Error {
+function with_settings( array $field, mixed $sent, mixed $stored, int $at, array $names, array $post_types ): array|\WP_Error {
 	$stored  = is_array( $stored ) ? $stored : array();
 	$all     = settings();
 	$offered = array_filter( $all, static fn( array $one ): bool => false !== ( $one['offered'] ?? true ) );
 	$kept    = array_diff_key( $stored, $offered );
 	// One that was not sent is checked too, as a type can need it.
-	$checked = check_settings( $field, array_intersect_key( is_array( $sent ) ? $sent : $stored, $offered ) + $kept + array_fill_keys( array_keys( $offered ), null ), compact( 'names', 'stored' ) );
+	$checked = check_settings( $field, array_intersect_key( is_array( $sent ) ? $sent : $stored, $offered ) + $kept + array_fill_keys( array_keys( $offered ), null ), compact( 'names', 'stored', 'post_types' ) );
 	$errors  = array();
 	foreach ( array_intersect_key( $checked['errors'], $offered ) as $id => $error ) {
 		$errors[] = refuse( $error->get_error_message(), $at, SETTING . $id );

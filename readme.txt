@@ -4,7 +4,7 @@ Tags: blocks, custom fields, block editor, options page, fields
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -190,6 +190,17 @@ The abilities `import-media`, `build-page` and `set-block-values` can take the p
 6. An options page with the tabs on the left and an image field.
 
 == Changelog ==
+
+= 1.1.0 =
+* Fields can stand side by side in the editor: give them a width in percent with `field_width`.
+* A post field group can open in a window instead of filling the sidebar, with `'position' => 'modal'`.
+* Help texts and messages can hold links.
+* A theme can draw the block of a plugin that allows it, without copying the block.
+* `wp easy-fields scaffold` prints or writes the files of a new block, post fields, options page or field type. It never overwrites a file.
+* `wp easy-fields check` understands everyday names such as "date" or "dropdown" and says how dates and times are written.
+* Building pages through the Abilities API: accordions and query loops, and a default value that was sent is stored.
+* A block whose fields all stand in its toolbar no longer shows an empty "Settings" panel.
+* Fewer database queries after a plugin with block folders was switched off.
 
 = 1.0.2 =
 * Field values are saved again in blocks that use `autoRegister` of WordPress and also have Easy Fields fields. The Save button turns on as soon as you change such a field.

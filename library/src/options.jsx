@@ -62,7 +62,10 @@ function failure( error ) {
 		return {
 			text: text(
 				'optionsSaveFailed',
-				'Your changes were not saved. Check the fields and try again.'
+				__(
+					'Your changes were not saved. Check the fields and try again.',
+					'easy-fields'
+				)
 			),
 		};
 	}
@@ -75,7 +78,11 @@ function failure( error ) {
 				? sprintf(
 						text(
 							'optionsPartStored',
-							'"%1$s" could not be stored. These fields were saved: %2$s. Save again.'
+							/* translators: 1: the field's label, 2: the names of the fields saved before it */
+							__(
+								'"%1$s" could not be stored. These fields were saved: %2$s. Save again.',
+								'easy-fields'
+							)
 						),
 						named( field.name ),
 						written.map( named ).join( ', ' )
@@ -83,7 +90,11 @@ function failure( error ) {
 				: sprintf(
 						text(
 							'optionsNotStored',
-							'"%s" could not be stored. Save again.'
+							/* translators: %s: the field's label */
+							__(
+								'"%s" could not be stored. Save again.',
+								'easy-fields'
+							)
 						),
 						named( field.name )
 					),
@@ -93,7 +104,10 @@ function failure( error ) {
 		return {
 			text: text(
 				'optionsNoAnswer',
-				'Your changes were not saved because of a database error. Save again.'
+				__(
+					'Your changes were not saved because of a database error. Save again.',
+					'easy-fields'
+				)
 			),
 		};
 	}
@@ -103,7 +117,11 @@ function failure( error ) {
 			text: sprintf(
 				text(
 					'optionsRequired',
-					'Your changes were not saved. Fill in the required fields: %s.'
+					/* translators: %s: the names of the fields */
+					__(
+						'Your changes were not saved. Fill in the required fields: %s.',
+						'easy-fields'
+					)
 				),
 				field.label || field.name
 			),
@@ -116,7 +134,11 @@ function failure( error ) {
 			text: sprintf(
 				text(
 					'optionsFieldFailed',
-					'Your changes were not saved: "%s" does not hold a valid value. Correct it and save again.'
+					/* translators: %s: the field's label */
+					__(
+						'Your changes were not saved: "%s" does not hold a valid value. Correct it and save again.',
+						'easy-fields'
+					)
 				),
 				field.label || field.name
 			),
@@ -128,11 +150,19 @@ function failure( error ) {
 	const message = taken
 		? text(
 				'optionsFieldTaken',
-				'Your changes were not saved: WordPress or another plugin already keeps a value where "%s" would be stored.'
+				/* translators: %s: the field's label */
+				__(
+					'Your changes were not saved: WordPress or another plugin already keeps a value where "%s" would be stored.',
+					'easy-fields'
+				)
 			)
 		: text(
 				'optionsFieldFailed',
-				'Your changes were not saved: "%s" does not hold a valid value. Correct it and save again.'
+				/* translators: %s: the field's label */
+				__(
+					'Your changes were not saved: "%s" does not hold a valid value. Correct it and save again.',
+					'easy-fields'
+				)
 			);
 	return {
 		field: field.name,
@@ -140,9 +170,15 @@ function failure( error ) {
 		help: taken
 			? text(
 					'optionsLocked',
-					'WordPress or another plugin manages this value, so there is nothing for you to do here.'
+					__(
+						'WordPress or another plugin manages this value, so there is nothing for you to do here.',
+						'easy-fields'
+					)
 				)
-			: text( 'optionsInvalid', 'This value is not valid.' ),
+			: text(
+					'optionsInvalid',
+					__( 'This value is not valid.', 'easy-fields' )
+				),
 	};
 }
 
@@ -213,23 +249,32 @@ function Field( props ) {
 	if ( 'unread' === props.locked ) {
 		note = text(
 			'optionsUnread',
-			'This value could not be loaded from the database. Reload the page to try again.'
+			__(
+				'This value could not be loaded from the database. Reload the page to try again.',
+				'easy-fields'
+			)
 		);
 	} else if ( 'foreign' === props.locked ) {
 		note = text(
 			'optionsForeign',
-			'This option may belong to another plugin, so Easy Fields does not change it. To store values from PHP, use easy_fields_update_option().'
+			__(
+				'This option was stored without this form and may belong to another plugin, so it stays as it is. If it is yours, note its value, delete it and store the value with easy_fields_update_option(). If not, give this field another name.',
+				'easy-fields'
+			)
 		);
 	} else if ( props.locked ) {
 		note = text(
 			'optionsLocked',
-			'WordPress or another plugin manages this value, so there is nothing for you to do here.'
+			__(
+				'WordPress or another plugin manages this value, so there is nothing for you to do here.',
+				'easy-fields'
+			)
 		);
 	}
 	const help = props.error ? (
 		<Text isDestructive>{ props.error }</Text>
 	) : (
-		note || undefined
+		root.fields.linked( note ) || undefined
 	);
 
 	useEffect( () => {
@@ -409,7 +454,10 @@ function Form() {
 					status: 'error',
 					text: text(
 						'optionsLoadFailed',
-						'The settings could not be loaded. Reload the page to try again.'
+						__(
+							'The settings could not be loaded. Reload the page to try again.',
+							'easy-fields'
+						)
 					),
 				} );
 			} );
@@ -464,7 +512,11 @@ function Form() {
 				text: sprintf(
 					text(
 						'optionsRequired',
-						'Your changes were not saved. Fill in the required fields: %s.'
+						/* translators: %s: the names of the fields */
+						__(
+							'Your changes were not saved. Fill in the required fields: %s.',
+							'easy-fields'
+						)
 					),
 					absent.map( ( f ) => f.label || f.name ).join( ', ' )
 				),
@@ -503,7 +555,10 @@ function Form() {
 							}
 						: {
 								status: 'success',
-								text: text( 'optionsSaved', 'Settings saved.' ),
+								text: text(
+									'optionsSaved',
+									__( 'Settings saved.', 'easy-fields' )
+								),
 							}
 				);
 			} )
@@ -567,7 +622,14 @@ function Form() {
 					return root.fields.shown( f.conditions, ruled );
 				} )
 				.map( ( f ) => {
-					nodes[ f.name ] = fieldNode( f );
+					nodes[ f.name ] = (
+						<root.fields.Cell
+							key={ f.name }
+							width={ root.fields.widthOf( f.options ) }
+						>
+							{ fieldNode( f ) }
+						</root.fields.Cell>
+					);
 					return nodes[ f.name ];
 				} );
 			function fieldNode( f ) {
@@ -612,7 +674,7 @@ function Form() {
 					{ group.title ? (
 						<h2 className="title">{ group.title }</h2>
 					) : null }
-					{ laid || fields }
+					{ laid || root.fields.inRows( fields ) }
 				</Fragment>
 			);
 		} );
@@ -640,7 +702,10 @@ function Form() {
 						} }
 					>
 						<span className="screen-reader-text">
-							{ text( 'optionsDismiss', 'Dismiss this notice.' ) }
+							{ text(
+								'optionsDismiss',
+								__( 'Dismiss this notice.', 'easy-fields' )
+							) }
 						</span>
 					</button>
 				</div>
@@ -654,14 +719,20 @@ function Form() {
 							type="submit"
 							className="button button-primary"
 							disabled={ busy }
-							value={ text( 'optionsSave', 'Save Changes' ) }
+							value={ text(
+								'optionsSave',
+								__( 'Save Changes', 'easy-fields' )
+							) }
 						/>
 						{ /* Always there, so screen readers hear the note when it appears. */ }
 						<span className="description" role="status">
 							{ dirty
 								? text(
 										'optionsUnsaved',
-										'You have unsaved changes.'
+										__(
+											'You have unsaved changes.',
+											'easy-fields'
+										)
 									)
 								: '' }
 						</span>

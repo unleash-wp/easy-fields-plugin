@@ -11,7 +11,9 @@ import {
 	Button,
 	Spinner,
 } from '@wordpress/components';
+import { useViewportMatch } from '@wordpress/compose';
 import { useState, useEffect } from '@wordpress/element';
+import { __ } from '@wordpress/i18n';
 
 const root = ( window.unleashwp = window.unleashwp || {} );
 
@@ -37,6 +39,9 @@ function Chevron() {
 	);
 }
 
+// With many tabs the chosen one can sit outside the scrolled list.
+const intoView = ( tab ) => tab?.scrollIntoView( { block: 'nearest' } );
+
 /**
  * @param {Object}   props
  * @param {string}   props.title       Modal title.
@@ -52,13 +57,15 @@ function Chevron() {
  */
 function LibraryModal( props ) {
 	const tabs = props.tabs || [];
+	// Core puts the tabs above the items below this width.
+	const stacked = useViewportMatch( 'medium', '<' );
 	const list = tabs.length ? (
 		<Composite
 			orientation="vertical"
 			role="tablist"
 			aria-orientation="vertical"
 			aria-label={ props.tabsLabel || props.title }
-			className={ B + '__tabs' }
+			className={ B + '__tabs' + ( stacked ? ' is-stacked' : '' ) }
 		>
 			{ tabs.map( ( tab ) => {
 				const selected = tab.name === props.selected;
@@ -67,6 +74,7 @@ function LibraryModal( props ) {
 						key={ tab.name }
 						render={
 							<button
+								ref={ selected ? intoView : undefined }
 								type="button"
 								role="tab"
 								className={ B + '__tab' }
@@ -94,8 +102,10 @@ function LibraryModal( props ) {
 			isFullScreen={ true }
 			onRequestClose={ props.onClose }
 		>
+			{ /* Expanded, a column takes the window's whole height: on small screens the panel then starts below the edge. */ }
 			<Flex
 				direction="column"
+				expanded={ false }
 				gap={ 4 }
 				justify="flex-start"
 				className={ B + '__sidebar ' + K + '-sidebar' }
@@ -105,7 +115,8 @@ function LibraryModal( props ) {
 						value={ props.search || '' }
 						onChange={ props.onSearch }
 						label={
-							props.searchLabel || said( 'search', 'Search' )
+							props.searchLabel ||
+							said( 'search', __( 'Search', 'easy-fields' ) )
 						}
 						__nextHasNoMarginBottom={ true }
 					/>
@@ -208,7 +219,11 @@ function ItemGrid( props ) {
 							limit[ 1 ]( limit[ 0 ] + size );
 						} }
 					>
-						{ props.moreLabel || said( 'loadMore', 'Load more' ) }
+						{ props.moreLabel ||
+							said(
+								'loadMore',
+								__( 'Load more', 'easy-fields' )
+							) }
 					</Button>
 				</div>
 			) : null }
@@ -221,7 +236,10 @@ function Loading( props ) {
 		<div
 			className={ B + '__loading ' + K + '-loading' }
 			role="status"
-			aria-label={ props.label || said( 'loading', 'Loading…' ) }
+			aria-label={
+				props.label ||
+				said( 'loading', __( 'Loading…', 'easy-fields' ) )
+			}
 		>
 			<Spinner />
 		</div>
